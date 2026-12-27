@@ -35,9 +35,7 @@ class _Picker extends FilePicker {
 }
 
 void main() {
-  test(
-    'picker accepts any file without enabling byte buffering',
-    () async {
+  test('picker accepts any file without enabling byte buffering', () async {
       final picker = _Picker();
       FilePicker.platform = picker;
       final service = FileUploadService(
