@@ -1,5 +1,13 @@
 {
   "avatarInputInvalid": "請輸入有效的圖示名稱或 HTTP(S) 圖片連結。",
+  "appAccessTitle": "存取驗證",
+  "appAccessBody": "請輸入 32 位存取權杖，雲端驗證通過後才能進入 Kelivo。",
+  "appAccessHint": "32 位存取權杖",
+  "appAccessVerify": "驗證並進入",
+  "appAccessChecking": "正在驗證…",
+  "appAccessRequired": "請輸入存取權杖",
+  "appAccessInvalid": "權杖無效，請檢查後重試",
+  "appAccessNetworkError": "無法連線驗證伺服器，請檢查網路後重試",
   "modelAvatarTitle": "模型圖示",
   "avatarColor": "彩色",
   "avatarMonochrome": "單色",

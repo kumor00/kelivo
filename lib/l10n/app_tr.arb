@@ -1,5 +1,13 @@
 {
   "avatarInputInvalid": "Geçerli bir simge adı veya HTTP(S) görsel URL'si girin.",
+  "appAccessTitle": "Erişim Doğrulaması",
+  "appAccessBody": "32 karakterlik erişim belirtecini girin. Kelivo, bulut doğrulaması başarılı olduktan sonra açılır.",
+  "appAccessHint": "32 karakterlik erişim belirteci",
+  "appAccessVerify": "Doğrula ve Devam Et",
+  "appAccessChecking": "Doğrulanıyor…",
+  "appAccessRequired": "Erişim belirtecini girin",
+  "appAccessInvalid": "Belirteç geçersiz. Kontrol edip yeniden deneyin.",
+  "appAccessNetworkError": "Doğrulama sunucusuna ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.",
   "modelAvatarTitle": "Model simgesi",
   "avatarColor": "Renkli",
   "avatarMonochrome": "Tek renk",

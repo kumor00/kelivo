@@ -1,5 +1,13 @@
 {
   "avatarInputInvalid": "Введите корректное имя значка или URL изображения HTTP(S).",
+  "appAccessTitle": "Проверка доступа",
+  "appAccessBody": "Введите 32-символьный токен доступа. Kelivo откроется после успешной облачной проверки.",
+  "appAccessHint": "32-символьный токен доступа",
+  "appAccessVerify": "Проверить и продолжить",
+  "appAccessChecking": "Проверка…",
+  "appAccessRequired": "Введите токен доступа",
+  "appAccessInvalid": "Неверный токен. Проверьте его и повторите попытку.",
+  "appAccessNetworkError": "Не удалось связаться с сервером проверки. Проверьте подключение и повторите попытку.",
   "modelAvatarTitle": "Значок модели",
   "avatarColor": "Цветной",
   "avatarMonochrome": "Монохромный",

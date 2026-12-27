@@ -13,6 +13,33 @@ class AppLocalizationsTr extends AppLocalizations {
       'Geçerli bir simge adı veya HTTP(S) görsel URL\'si girin.';
 
   @override
+  String get appAccessTitle => 'Erişim Doğrulaması';
+
+  @override
+  String get appAccessBody =>
+      '32 karakterlik erişim belirtecini girin. Kelivo, bulut doğrulaması başarılı olduktan sonra açılır.';
+
+  @override
+  String get appAccessHint => '32 karakterlik erişim belirteci';
+
+  @override
+  String get appAccessVerify => 'Doğrula ve Devam Et';
+
+  @override
+  String get appAccessChecking => 'Doğrulanıyor…';
+
+  @override
+  String get appAccessRequired => 'Erişim belirtecini girin';
+
+  @override
+  String get appAccessInvalid =>
+      'Belirteç geçersiz. Kontrol edip yeniden deneyin.';
+
+  @override
+  String get appAccessNetworkError =>
+      'Doğrulama sunucusuna ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.';
+
+  @override
   String get modelAvatarTitle => 'Model simgesi';
 
   @override

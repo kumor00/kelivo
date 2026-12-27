@@ -1,3 +1,5 @@
+import { CONFIG } from '../../config';
+import { AccessService } from '../../core/access.service';
 import { ConfigRequestError, ConfigService } from '../../core/config.service';
 import type { Logger } from '../../logger/index';
 
@@ -10,6 +12,15 @@ export async function handleConfig(
   env: Env,
   logger: Logger,
 ): Promise<Response> {
+  const token = request.headers.get(CONFIG.appTokenHeader) ?? '';
+  if (!(await new AccessService(env).verifyAppToken(token))) {
+    logger.warn('云端配置请求应用令牌无效', {
+      class: 'ApiConfig',
+      method: 'handleConfig',
+      data: { method: request.method, status: 401 },
+    });
+    return jsonError('unauthorized', 401);
+  }
   const service = new ConfigService(env);
   try {
     switch (request.method) {

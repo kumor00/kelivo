@@ -12,6 +12,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get avatarInputInvalid => '유효한 아이콘 이름 또는 HTTP(S) 이미지 URL을 입력하세요.';
 
   @override
+  String get appAccessTitle => '접근 확인';
+
+  @override
+  String get appAccessBody =>
+      '32자리 액세스 토큰을 입력하세요. 클라우드 확인을 통과해야 Kelivo에 들어갈 수 있습니다.';
+
+  @override
+  String get appAccessHint => '32자리 액세스 토큰';
+
+  @override
+  String get appAccessVerify => '확인하고 계속';
+
+  @override
+  String get appAccessChecking => '확인 중…';
+
+  @override
+  String get appAccessRequired => '액세스 토큰을 입력하세요';
+
+  @override
+  String get appAccessInvalid => '토큰이 유효하지 않습니다. 확인 후 다시 시도하세요.';
+
+  @override
+  String get appAccessNetworkError => '확인 서버에 연결할 수 없습니다. 네트워크를 확인하고 다시 시도하세요.';
+
+  @override
   String get modelAvatarTitle => '모델 아이콘';
 
   @override

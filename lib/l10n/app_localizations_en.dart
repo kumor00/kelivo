@@ -13,6 +13,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter a valid icon name or an HTTP(S) image URL.';
 
   @override
+  String get appAccessTitle => 'Access Verification';
+
+  @override
+  String get appAccessBody =>
+      'Enter the 32-character access token. Kelivo opens after the cloud verification succeeds.';
+
+  @override
+  String get appAccessHint => '32-character access token';
+
+  @override
+  String get appAccessVerify => 'Verify and Continue';
+
+  @override
+  String get appAccessChecking => 'Verifying…';
+
+  @override
+  String get appAccessRequired => 'Enter the access token';
+
+  @override
+  String get appAccessInvalid => 'Invalid token. Check it and try again.';
+
+  @override
+  String get appAccessNetworkError =>
+      'Could not reach the verification server. Check your connection and try again.';
+
+  @override
   String get modelAvatarTitle => 'Model icon';
 
   @override

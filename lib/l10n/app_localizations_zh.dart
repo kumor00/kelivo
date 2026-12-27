@@ -12,6 +12,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get avatarInputInvalid => '请输入有效的图标名称或 HTTP(S) 图片链接。';
 
   @override
+  String get appAccessTitle => '访问验证';
+
+  @override
+  String get appAccessBody => '请输入 32 位访问令牌，云端校验通过后才能进入 Kelivo。';
+
+  @override
+  String get appAccessHint => '32 位访问令牌';
+
+  @override
+  String get appAccessVerify => '验证并进入';
+
+  @override
+  String get appAccessChecking => '正在验证…';
+
+  @override
+  String get appAccessRequired => '请输入访问令牌';
+
+  @override
+  String get appAccessInvalid => '令牌无效，请检查后重试';
+
+  @override
+  String get appAccessNetworkError => '无法连接验证服务器，请检查网络后重试';
+
+  @override
   String get modelAvatarTitle => '模型图标';
 
   @override
@@ -20337,6 +20361,30 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get avatarInputInvalid => '请输入有效的图标名称或 HTTP(S) 图片链接。';
 
   @override
+  String get appAccessTitle => '访问验证';
+
+  @override
+  String get appAccessBody => '请输入 32 位访问令牌，云端校验通过后才能进入 Kelivo。';
+
+  @override
+  String get appAccessHint => '32 位访问令牌';
+
+  @override
+  String get appAccessVerify => '验证并进入';
+
+  @override
+  String get appAccessChecking => '正在验证…';
+
+  @override
+  String get appAccessRequired => '请输入访问令牌';
+
+  @override
+  String get appAccessInvalid => '令牌无效，请检查后重试';
+
+  @override
+  String get appAccessNetworkError => '无法连接验证服务器，请检查网络后重试';
+
+  @override
   String get modelAvatarTitle => '模型图标';
 
   @override
@@ -40660,6 +40708,30 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get avatarInputInvalid => '請輸入有效的圖示名稱或 HTTP(S) 圖片連結。';
+
+  @override
+  String get appAccessTitle => '存取驗證';
+
+  @override
+  String get appAccessBody => '請輸入 32 位存取權杖，雲端驗證通過後才能進入 Kelivo。';
+
+  @override
+  String get appAccessHint => '32 位存取權杖';
+
+  @override
+  String get appAccessVerify => '驗證並進入';
+
+  @override
+  String get appAccessChecking => '正在驗證…';
+
+  @override
+  String get appAccessRequired => '請輸入存取權杖';
+
+  @override
+  String get appAccessInvalid => '權杖無效，請檢查後重試';
+
+  @override
+  String get appAccessNetworkError => '無法連線驗證伺服器，請檢查網路後重試';
 
   @override
   String get modelAvatarTitle => '模型圖示';

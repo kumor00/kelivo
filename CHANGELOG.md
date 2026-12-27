@@ -1,15 +1,17 @@
 # 更新日志
 
-## [1.3.12-fork.1] - 2026-12-27
+## [1.3.13-fork.1] - 2026-12-27
 ### 新增
+- 应用启动访问门禁：首次启动要求输入 32 位访问令牌，经 Cloudflare Worker 校验通过后才进入；后续所有 Worker 请求自动携带该令牌。
+- GitHub Actions 构建 Android APK 后自动生成版本清单并上传到 Cloudflare R2，无需本地手动发布。
 - 自建应用更新系统：版本清单和 APK 上传到 Cloudflare R2（`updates.telebotkit.cc/kelivo/`），应用启动时自动检查并从自建地址下载更新。
-- 备份与恢复页新增「上传配置到云端」「从云端下载配置」和 Cloudflare Access 服务令牌设置，配置备份存放在 Cloudflare R2 私有桶。
+- 备份与恢复页新增「上传配置到云端」「从云端下载配置」，配置备份存放在 Cloudflare R2 私有桶，由 Cloudflare Access 服务令牌和应用访问令牌保护。
 - 备份与恢复页新增「导出所有配置」「导入所有配置」，一键备份或覆盖恢复除聊天记录、文件与图片、创作和记忆外的全部配置。
 - 聊天附件支持 zip 压缩包：普通对话会列出压缩包条目并读取其中的文本文件，支持代码执行沙箱的模型直接接收原 zip 文件。
 
 ### 改进
 - 更新检查改用自建云端版本清单，启动时自动检查，关于页保留手动检查；移除上游的自动更新开关。
-- 云端配置接口由 Cloudflare Access 服务令牌校验（`CF-Access-Client-Id` 和 `CF-Access-Client-Secret`），移除 Worker 内的自制令牌鉴权。
+- 云端 Worker 接口采用双层校验：Cloudflare Access 服务令牌（构建时注入）+ 32 位应用访问令牌（Worker 内部校验）。
 - 文件选择器改为允许选择任意类型文件，不再按内置扩展名白名单过滤。
 - Android 构建工作流自动写入固定签名证书，缺少签名密钥时直接失败，不再产出无法安装的未签名 APK。
 - Android 构建工作流仅编译并上传 `arm64-v8a` APK，不再构建 `armeabi-v7a` 和 `x86_64`。

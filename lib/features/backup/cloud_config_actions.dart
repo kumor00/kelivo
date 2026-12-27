@@ -8,9 +8,9 @@ import 'package:provider/provider.dart';
 import '../../core/models/backup.dart';
 import '../../core/providers/backup_provider.dart';
 import '../../core/providers/settings_provider.dart';
+import '../../core/services/access/app_access_token_store.dart';
 import '../../core/services/backup/backup_cancel_token.dart';
 import '../../core/services/backup/cloud_config_service.dart';
-import '../../core/services/backup/cloud_config_token_store.dart';
 import '../../core/services/backup/data_sync.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/snackbar.dart';
@@ -40,113 +40,14 @@ String _cloudConfigErrorMessage(AppLocalizations l10n, Object error) {
   return l10n.backupCloudFailed(backupRestoreErrorMessage(l10n, error));
 }
 
-Future<bool> editCloudConfigToken(BuildContext context) async {
-  final l10n = AppLocalizations.of(context)!;
-  const store = CloudConfigTokenStore();
-  final existing = await store.read();
-  if (!context.mounted) return false;
-  final idController = TextEditingController(text: existing?.clientId ?? '');
-  final secretController = TextEditingController(
-    text: existing?.clientSecret ?? '',
-  );
-  final credentials = await showDialog<CloudConfigCredentials>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      backgroundColor: dialogContext.overlaySurface,
-      title: Text(l10n.backupCloudToken),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TextField(
-            controller: idController,
-            autofocus: true,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(labelText: l10n.backupCloudClientId),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: secretController,
-            obscureText: true,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(
-              labelText: l10n.backupCloudClientSecret,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            l10n.backupCloudTokenHint,
-            style: TextStyle(
-              fontSize: 12,
-              color: Theme.of(dialogContext).colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(dialogContext).pop(),
-          child: Text(l10n.backupPageCancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(dialogContext).pop(
-            CloudConfigCredentials(
-              clientId: idController.text.trim(),
-              clientSecret: secretController.text.trim(),
-            ),
-          ),
-          child: Text(l10n.multiKeyPageSave),
-        ),
-      ],
-    ),
-  );
-  idController.dispose();
-  secretController.dispose();
-  if (credentials == null ||
-      credentials.clientId.isEmpty ||
-      credentials.clientSecret.isEmpty) {
-    if (credentials != null && context.mounted) {
-      showAppSnackBar(
-        context,
-        message: l10n.backupCloudTokenRequired,
-        type: NotificationType.info,
-      );
-    }
-    return false;
-  }
-  try {
-    await store.save(credentials);
-  } catch (error) {
-    if (context.mounted) {
-      showAppSnackBar(
-        context,
-        message: _cloudConfigErrorMessage(l10n, error),
-        type: NotificationType.error,
-      );
-    }
-    return false;
-  }
-  if (context.mounted) {
-    showAppSnackBar(
-      context,
-      message: l10n.backupCloudTokenSaved,
-      type: NotificationType.success,
-    );
-  }
-  return true;
-}
-
 Future<void> runCloudConfigUpload(BuildContext context) async {
   final l10n = AppLocalizations.of(context)!;
-  const store = CloudConfigTokenStore();
-  final credentials = await store.read();
+  final token = await const AppAccessTokenStore().read();
   if (!context.mounted) return;
-  if (credentials == null) {
+  if (token == null) {
     showAppSnackBar(
       context,
-      message: l10n.backupCloudTokenRequired,
+      message: l10n.appAccessRequired,
       type: NotificationType.info,
     );
     return;
@@ -169,8 +70,7 @@ Future<void> runCloudConfigUpload(BuildContext context) async {
         persist: (exported) async {
           handle.cancelToken.throwIfCancelled();
           await CloudConfigService().upload(
-            clientId: credentials.clientId,
-            clientSecret: credentials.clientSecret,
+            token: token,
             file: exported,
             onProgress: handle.report,
             cancelToken: handle.cancelToken,
@@ -215,13 +115,12 @@ Future<bool?> _confirmCloudDownload(
 
 Future<void> runCloudConfigDownload(BuildContext context) async {
   final l10n = AppLocalizations.of(context)!;
-  const store = CloudConfigTokenStore();
-  final credentials = await store.read();
+  final token = await const AppAccessTokenStore().read();
   if (!context.mounted) return;
-  if (credentials == null) {
+  if (token == null) {
     showAppSnackBar(
       context,
-      message: l10n.backupCloudTokenRequired,
+      message: l10n.appAccessRequired,
       type: NotificationType.info,
     );
     return;
@@ -248,8 +147,7 @@ Future<void> runCloudConfigDownload(BuildContext context) async {
       );
       try {
         await CloudConfigService().download(
-          clientId: credentials.clientId,
-          clientSecret: credentials.clientSecret,
+          token: token,
           destination: file,
           onProgress: handle.report,
           cancelToken: handle.cancelToken,

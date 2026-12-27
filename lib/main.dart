@@ -1,3 +1,4 @@
+import 'features/access/app_access_gate.dart';
 import 'features/update/pages/update_details.dart';
 import 'features/update/widgets/update_restart_overlay.dart';
 import 'core/services/media/media_file_store.dart';
@@ -1442,9 +1443,11 @@ class MyApp extends StatelessWidget {
                 darkTheme: themedDark,
                 themeMode: settings.themeMode,
                 navigatorObservers: <NavigatorObserver>[routeObserver],
-                home: RestoreOutcomeNotice(
-                  outcome: restoreOutcome,
-                  child: _selectHome(safeChat),
+                home: AppAccessGate(
+                  child: RestoreOutcomeNotice(
+                    outcome: restoreOutcome,
+                    child: _selectHome(safeChat),
+                  ),
                 ),
                 builder: (ctx, child) {
                   final appTheme = Theme.of(ctx);

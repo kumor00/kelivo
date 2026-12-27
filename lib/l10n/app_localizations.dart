@@ -112,6 +112,54 @@ abstract class AppLocalizations {
   /// **'Enter a valid icon name or an HTTP(S) image URL.'**
   String get avatarInputInvalid;
 
+  /// Title on the full-screen access gate shown before the app opens when the device needs to enter the 32-character access token.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Verification'**
+  String get appAccessTitle;
+
+  /// Body text on the access gate explaining that the 32-character token is verified by the cloud Worker before Kelivo opens.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 32-character access token. Kelivo opens after the cloud verification succeeds.'**
+  String get appAccessBody;
+
+  /// Label and hint for the 32-character access token input field on the access gate.
+  ///
+  /// In en, this message translates to:
+  /// **'32-character access token'**
+  String get appAccessHint;
+
+  /// Primary button on the access gate that verifies the entered token and opens Kelivo.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and Continue'**
+  String get appAccessVerify;
+
+  /// Status text on the access gate while the token is being verified by the cloud Worker.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying…'**
+  String get appAccessChecking;
+
+  /// Inline error shown on the access gate when the user tries to verify with an empty token, and when a cloud action needs the stored token but none exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the access token'**
+  String get appAccessRequired;
+
+  /// Inline error shown on the access gate when the cloud Worker rejects the access token.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid token. Check it and try again.'**
+  String get appAccessInvalid;
+
+  /// Inline error shown on the access gate when the verification request fails due to network or server errors.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the verification server. Check your connection and try again.'**
+  String get appAccessNetworkError;
+
   /// Row label in the model spec form's avatar field, opening the model icon picker; the Chinese 模型图标 means 'model icon'.
   ///
   /// In en, this message translates to:

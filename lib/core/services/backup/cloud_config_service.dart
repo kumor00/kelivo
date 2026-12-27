@@ -59,21 +59,11 @@ class CloudConfigService {
   final Dio _dio;
   final Uri _endpoint;
 
-  Map<String, String> _headers(
-    String clientId,
-    String clientSecret, {
-    Map<String, String>? extra,
-  }) => kelivoCloudHeaders(
-    extra: {
-      'cf-access-client-id': clientId,
-      'cf-access-client-secret': clientSecret,
-      ...?extra,
-    },
-  );
+  Map<String, String> _headers(String token, {Map<String, String>? extra}) =>
+      kelivoCloudHeaders(appToken: token, extra: extra);
 
   Future<CloudConfigMetadata> upload({
-    required String clientId,
-    required String clientSecret,
+    required String token,
     required File file,
     BackupProgressSink? onProgress,
     BackupCancelToken? cancelToken,
@@ -103,8 +93,7 @@ class CloudConfigService {
         data: stream,
         options: Options(
           headers: _headers(
-            clientId,
-            clientSecret,
+            token,
             extra: {
               'content-type': 'application/octet-stream',
               'content-length': '$length',
@@ -137,8 +126,7 @@ class CloudConfigService {
   }
 
   Future<CloudConfigMetadata> download({
-    required String clientId,
-    required String clientSecret,
+    required String token,
     required File destination,
     BackupProgressSink? onProgress,
     BackupCancelToken? cancelToken,
@@ -149,8 +137,7 @@ class CloudConfigService {
         _endpoint,
         options: Options(
           headers: _headers(
-            clientId,
-            clientSecret,
+            token,
             extra: {'accept': 'application/octet-stream'},
           ),
           responseType: ResponseType.stream,

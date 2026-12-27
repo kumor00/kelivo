@@ -1,3 +1,4 @@
+import { handleAuth } from './api/v1/auth';
 import { handleConfig } from './api/v1/config';
 import { CONFIG } from './config';
 import { Logger, LogLevel } from './logger/index';
@@ -22,6 +23,9 @@ export default {
       },
     });
     try {
+      if (url.pathname === CONFIG.authPath) {
+        return await handleAuth(request, env, logger);
+      }
       if (url.pathname === CONFIG.configPath) {
         return await handleConfig(request, env, logger);
       }

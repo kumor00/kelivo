@@ -1,5 +1,37 @@
 {
   "avatarInputInvalid": "Enter a valid icon name or an HTTP(S) image URL.",
+  "appAccessTitle": "Access Verification",
+  "@appAccessTitle": {
+    "description": "Title on the full-screen access gate shown before the app opens when the device needs to enter the 32-character access token."
+  },
+  "appAccessBody": "Enter the 32-character access token. Kelivo opens after the cloud verification succeeds.",
+  "@appAccessBody": {
+    "description": "Body text on the access gate explaining that the 32-character token is verified by the cloud Worker before Kelivo opens."
+  },
+  "appAccessHint": "32-character access token",
+  "@appAccessHint": {
+    "description": "Label and hint for the 32-character access token input field on the access gate."
+  },
+  "appAccessVerify": "Verify and Continue",
+  "@appAccessVerify": {
+    "description": "Primary button on the access gate that verifies the entered token and opens Kelivo."
+  },
+  "appAccessChecking": "Verifying…",
+  "@appAccessChecking": {
+    "description": "Status text on the access gate while the token is being verified by the cloud Worker."
+  },
+  "appAccessRequired": "Enter the access token",
+  "@appAccessRequired": {
+    "description": "Inline error shown on the access gate when the user tries to verify with an empty token, and when a cloud action needs the stored token but none exists."
+  },
+  "appAccessInvalid": "Invalid token. Check it and try again.",
+  "@appAccessInvalid": {
+    "description": "Inline error shown on the access gate when the cloud Worker rejects the access token."
+  },
+  "appAccessNetworkError": "Could not reach the verification server. Check your connection and try again.",
+  "@appAccessNetworkError": {
+    "description": "Inline error shown on the access gate when the verification request fails due to network or server errors."
+  },
   "modelAvatarTitle": "Model icon",
   "avatarColor": "Color",
   "avatarMonochrome": "Monochrome",

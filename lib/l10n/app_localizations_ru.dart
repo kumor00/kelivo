@@ -13,6 +13,33 @@ class AppLocalizationsRu extends AppLocalizations {
       'Введите корректное имя значка или URL изображения HTTP(S).';
 
   @override
+  String get appAccessTitle => 'Проверка доступа';
+
+  @override
+  String get appAccessBody =>
+      'Введите 32-символьный токен доступа. Kelivo откроется после успешной облачной проверки.';
+
+  @override
+  String get appAccessHint => '32-символьный токен доступа';
+
+  @override
+  String get appAccessVerify => 'Проверить и продолжить';
+
+  @override
+  String get appAccessChecking => 'Проверка…';
+
+  @override
+  String get appAccessRequired => 'Введите токен доступа';
+
+  @override
+  String get appAccessInvalid =>
+      'Неверный токен. Проверьте его и повторите попытку.';
+
+  @override
+  String get appAccessNetworkError =>
+      'Не удалось связаться с сервером проверки. Проверьте подключение и повторите попытку.';
+
+  @override
   String get modelAvatarTitle => 'Значок модели';
 
   @override

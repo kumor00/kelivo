@@ -123,7 +123,10 @@ jobs:
           echo "storeType=PKCS12" >> android/key.properties
           echo "✅ 签名配置已写入"
       - name: 🏗️ 构建 APK (arm64-v8a)
-        run: flutter build apk --release --split-per-abi --target-platform android-arm64
+        run: |
+          flutter build apk --release --split-per-abi --target-platform android-arm64 \
+            --dart-define=KELIVO_CF_ACCESS_CLIENT_ID="${{ secrets.KELIVO_CF_ACCESS_CLIENT_ID }}" \
+            --dart-define=KELIVO_CF_ACCESS_CLIENT_SECRET="${{ secrets.KELIVO_CF_ACCESS_CLIENT_SECRET }}"
 
       - name: 📦 重命名 APK
         run: |
@@ -132,6 +135,16 @@ jobs:
             abi=$(echo "$file" | sed -E 's/app-(.*)-release\.apk/\1/')
             mv "$file" "Kelivo_android_${VERSION}_${abi}.apk"
           done
+
+      - name: ☁️ 上传更新到 Cloudflare R2
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: https://ec345dbfba85902078a9192a88fc09f6.r2.cloudflarestorage.com
+        run: |
+          python3 -m pip install --quiet boto3
+          python3 tool/publish_update.py --apk "build/app/outputs/flutter-apk/Kelivo_android_${VERSION}_arm64-v8a.apk"
+
       - name: 🚀 发布到 Release
         if: ${{ github.event.inputs.publish_release == 'true' && github.event.inputs.release_tag != '' }}
         uses: softprops/action-gh-release@v2

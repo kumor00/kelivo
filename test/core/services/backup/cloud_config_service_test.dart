@@ -57,11 +57,9 @@ void main() {
     final endpoint = Uri.parse(
       'http://127.0.0.1:${server.port}$kelivoConfigApiPath',
     );
-    final meta = await CloudConfigService(endpoint: endpoint).upload(
-      clientId: 'client-id.access',
-      clientSecret: 'client-secret',
-      file: file,
-    );
+    final meta = await CloudConfigService(
+      endpoint: endpoint,
+    ).upload(token: '0123456789abcdef0123456789abcdef', file: file);
     expect(meta.size, payload.length);
     expect(meta.updatedAt, DateTime.parse('2026-12-27T13:00:00.000Z'));
     expect(captured!.method, 'PUT');
@@ -70,8 +68,10 @@ void main() {
       captured!.headers.value('authorization'),
       kelivoTelebotkitEdgeAuthorization,
     );
-    expect(captured!.headers.value('cf-access-client-id'), 'client-id.access');
-    expect(captured!.headers.value('cf-access-client-secret'), 'client-secret');
+    expect(
+      captured!.headers.value('x-kelivo-token'),
+      '0123456789abcdef0123456789abcdef',
+    );
     expect(captured!.headers.value('content-length'), '${payload.length}');
     expect(captured!.body, payload);
   });
@@ -100,15 +100,16 @@ void main() {
             'http://127.0.0.1:${server.port}$kelivoConfigApiPath',
           ),
         ).download(
-          clientId: 'client-id.access',
-          clientSecret: 'client-secret',
+          token: '0123456789abcdef0123456789abcdef',
           destination: destination,
         );
     expect(meta.size, payload.length);
     expect(meta.updatedAt, DateTime.parse('2026-12-27T13:00:00.000Z'));
     expect(destination.readAsBytesSync(), payload);
-    expect(requestHeaders!.value('cf-access-client-id'), 'client-id.access');
-    expect(requestHeaders!.value('cf-access-client-secret'), 'client-secret');
+    expect(
+      requestHeaders!.value('x-kelivo-token'),
+      '0123456789abcdef0123456789abcdef',
+    );
     expect(
       requestHeaders!.value('authorization'),
       kelivoTelebotkitEdgeAuthorization,
@@ -135,8 +136,7 @@ void main() {
     );
     await expectLater(
       service.download(
-        clientId: 'bad',
-        clientSecret: 'bad',
+        token: 'bad-token',
         destination: File('${directory.path}/nope.zip'),
       ),
       throwsA(
@@ -147,8 +147,7 @@ void main() {
     );
     await expectLater(
       service.upload(
-        clientId: 'bad',
-        clientSecret: 'bad',
+        token: 'bad-token',
         file: File('${directory.path}/config.zip')..writeAsBytesSync([1, 2, 3]),
       ),
       throwsA(

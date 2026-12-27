@@ -751,12 +751,6 @@ class _DesktopBackupPaneState extends State<DesktopBackupPane> {
                 onTap: busy ? null : () => runCloudConfigDownload(context),
               ),
               _DeskIosButton(
-                label: l10n.backupCloudToken,
-                filled: false,
-                dense: true,
-                onTap: busy ? null : () => editCloudConfigToken(context),
-              ),
-              _DeskIosButton(
                 label: l10n.backupPageImportFromCherryStudio,
                 filled: false,
                 dense: true,

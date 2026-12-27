@@ -13,8 +13,9 @@ Kelivo 自建更新与云端配置使用的 Cloudflare Worker。
 ## 鉴权
 
 - `*.telebotkit.cc` 边缘要求请求携带固定的 `Authorization` 头（App 端已内置）。
-- 配置接口由 Cloudflare Access 应用「Kelivo 云端配置（updates.telebotkit.cc /kelivo/api）」保护，采用服务令牌策略（`non_identity`）；Worker 内部不再做应用层鉴权。
-- 调用方需带 Cloudflare Access 服务令牌请求头 `CF-Access-Client-Id` 和 `CF-Access-Client-Secret`；App 在「备份与恢复 → 云端配置 → Cloudflare Access 服务令牌」中填写。
+- 配置接口由 Cloudflare Access 应用「Kelivo 云端配置（updates.telebotkit.cc /kelivo/api）」保护，采用服务令牌策略（`non_identity`）；App 构建时通过 `KELIVO_CF_ACCESS_CLIENT_ID` 和 `KELIVO_CF_ACCESS_CLIENT_SECRET` 注入 `CF-Access-Client-Id` / `CF-Access-Client-Secret`。
+- Worker 内再校验 32 位应用访问令牌：请求头 `X-Kelivo-Token` 对应 Secret `KELIVO_APP_TOKEN`。`POST /kelivo/api/v1/auth` 用于 App 首次启动验证，配置接口同样校验该令牌。
+- 生成新令牌：`openssl rand -hex 16`，写入 `npx wrangler secret put KELIVO_APP_TOKEN`，并保存到本地供 App 首次启动输入。
 
 ## 部署
 
@@ -31,10 +32,10 @@ npm run 测试
 
 ## 发布 App 更新
 
-在仓库根目录执行：
+GitHub Actions 构建完 APK 后会自动执行 `tool/publish_update.py` 上传。本地手动发布需要安装 `boto3` 并配置 R2 凭据（环境变量 `R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`、`R2_ENDPOINT`，或 `~/.config/kelivo/r2-credentials.json`）：
 
 ```bash
-node tool/publish_update.mjs --apk <Kelivo_android_<版本>_arm64-v8a.apk>
+python tool/publish_update.py --apk <Kelivo_android_<版本>_arm64-v8a.apk>
 ```
 
 脚本会读取 `pubspec.yaml` 的版本号和 `CHANGELOG.md` 当前版本块，生成 `release.json` 并连同 APK 上传到 `updates-telebotkit/kelivo/`。
