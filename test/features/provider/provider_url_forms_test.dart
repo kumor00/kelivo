@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -527,25 +526,9 @@ void main() {
   });
   for (final desktop in [false, true]) {
     final platform = desktop ? 'desktop' : 'mobile';
-    formTest('$platform LAYSO AI links to signup and restores its API URL', (
-      tester,
-    ) async {
-      String? launchedUrl;
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        const MethodChannel('plugins.flutter.io/url_launcher'),
-        (call) async {
-          launchedUrl = (call.arguments as Map)['url'] as String?;
-          return true;
-        },
-      );
+    formTest('$platform LAYSO AI restores its API URL', (tester) async {
       await mount(tester, desktop, key: 'LAYSO AI');
-      expect(find.textContaining('1🍪', findRichText: true), findsOneWidget);
-      final link = desktop
-          ? find.textContaining('https://layso.ai', findRichText: true)
-          : find.text('layso.ai');
-      await tester.tap(link);
-      await tester.pumpAndSettle();
-      expect(launchedUrl, 'https://layso.ai');
+      expect(find.textContaining('1🍪', findRichText: true), findsNothing);
       expect(value(tester), 'https://saved.example.com');
 
       await edit(tester, '');
