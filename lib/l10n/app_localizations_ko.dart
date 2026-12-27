@@ -2264,7 +2264,13 @@ class AppLocalizationsKo extends AppLocalizations {
       '클라우드 설정을 다운로드해 이 기기 설정을 덮어쓰며 채팅 기록, 파일 및 이미지, 창작물, 메모리는 변경하지 않음';
 
   @override
-  String get backupCloudToken => '클라우드 서비스 토큰';
+  String get backupCloudToken => 'Cloudflare Access 서비스 토큰';
+
+  @override
+  String get backupCloudClientId => 'Client ID';
+
+  @override
+  String get backupCloudClientSecret => 'Client Secret';
 
   @override
   String get backupCloudTokenSet => '설정됨';
@@ -2273,7 +2279,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupCloudTokenUnset => '설정되지 않음';
 
   @override
-  String get backupCloudTokenHint => '클라우드 서비스 토큰 입력';
+  String get backupCloudTokenHint =>
+      'Cloudflare Zero Trust → Access → 서비스 인증에서 서비스 토큰을 만든 뒤 Client ID와 Client Secret을 입력하세요.';
 
   @override
   String get backupCloudTokenSaved => '클라우드 서비스 토큰이 저장되었습니다';

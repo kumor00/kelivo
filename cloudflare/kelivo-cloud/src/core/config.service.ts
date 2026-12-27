@@ -1,8 +1,6 @@
-import { CONFIG, readServiceToken } from '../config';
+import { CONFIG } from '../config';
 import { ConfigBucket } from '../data/configBucket';
 import type { ConfigDownload, ConfigMetadata } from '../types';
-
-const encoder = new TextEncoder();
 
 export class ConfigRequestError extends Error {
   constructor(
@@ -38,15 +36,6 @@ function normalizeContentType(value: string | null): string {
 
 export class ConfigService {
   constructor(private readonly env: Env) {}
-
-  async isAuthorized(provided: string): Promise<boolean> {
-    const expected = readServiceToken(this.env);
-    const [providedHash, expectedHash] = await Promise.all([
-      crypto.subtle.digest('SHA-256', encoder.encode(provided)),
-      crypto.subtle.digest('SHA-256', encoder.encode(expected)),
-    ]);
-    return crypto.subtle.timingSafeEqual(providedHash, expectedHash);
-  }
 
   private get bucket(): ConfigBucket {
     return new ConfigBucket(this.env.KELIVO_CONFIG_BUCKET);

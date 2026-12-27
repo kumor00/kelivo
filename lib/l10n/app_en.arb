@@ -1184,21 +1184,29 @@
   "@backupCloudDownloadSubtitle": {
     "description": "Subtitle of Download Configuration from Cloud explaining that cloud configuration overwrites local configuration only."
   },
-  "backupCloudToken": "Cloud Service Token",
+  "backupCloudToken": "Cloudflare Access Service Token",
   "@backupCloudToken": {
-    "description": "Action row label and dialog title for entering the service token used to authenticate cloud configuration upload and download."
+    "description": "Action row label and dialog title for entering the Cloudflare Access service token client ID and client secret used to authenticate cloud configuration upload and download."
+  },
+  "backupCloudClientId": "Client ID",
+  "@backupCloudClientId": {
+    "description": "Label of the Client ID text field in the Cloudflare Access service token dialog."
+  },
+  "backupCloudClientSecret": "Client Secret",
+  "@backupCloudClientSecret": {
+    "description": "Label of the Client Secret text field in the Cloudflare Access service token dialog."
   },
   "backupCloudTokenSet": "Set",
   "@backupCloudTokenSet": {
-    "description": "Detail text on the Cloud Service Token row when a service token is stored on this device."
+    "description": "Detail text on the Cloudflare Access Service Token row when credentials are stored on this device."
   },
   "backupCloudTokenUnset": "Not set",
   "@backupCloudTokenUnset": {
-    "description": "Detail text on the Cloud Service Token row when no service token is stored on this device."
+    "description": "Detail text on the Cloudflare Access Service Token row when no credentials are stored on this device."
   },
-  "backupCloudTokenHint": "Enter the cloud service token",
+  "backupCloudTokenHint": "Create a service token in Cloudflare Zero Trust → Access → Service Auth, then enter its Client ID and Client Secret.",
   "@backupCloudTokenHint": {
-    "description": "Placeholder hint in the Cloud Service Token dialog input."
+    "description": "Helper text in the Cloudflare Access service token dialog explaining where to create the service token and which two fields to enter."
   },
   "backupCloudTokenSaved": "Cloud service token saved",
   "@backupCloudTokenSaved": {

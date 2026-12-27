@@ -32,7 +32,7 @@ void main() {
   setUp(() => directory = Directory.systemTemp.createTempSync('kelivo_cloud_'));
   tearDown(() => directory.deleteSync(recursive: true));
 
-  test('upload sends token headers and exact bytes', () async {
+  test('upload sends Access headers and exact bytes', () async {
     final payload = List<int>.generate(2048, (i) => i % 251);
     final file = File('${directory.path}/config.zip')
       ..writeAsBytesSync(payload);
@@ -57,9 +57,11 @@ void main() {
     final endpoint = Uri.parse(
       'http://127.0.0.1:${server.port}$kelivoConfigApiPath',
     );
-    final meta = await CloudConfigService(
-      endpoint: endpoint,
-    ).upload(token: 'service-token', file: file);
+    final meta = await CloudConfigService(endpoint: endpoint).upload(
+      clientId: 'client-id.access',
+      clientSecret: 'client-secret',
+      file: file,
+    );
     expect(meta.size, payload.length);
     expect(meta.updatedAt, DateTime.parse('2026-12-27T13:00:00.000Z'));
     expect(captured!.method, 'PUT');
@@ -68,7 +70,8 @@ void main() {
       captured!.headers.value('authorization'),
       kelivoTelebotkitEdgeAuthorization,
     );
-    expect(captured!.headers.value('x-kelivo-token'), 'service-token');
+    expect(captured!.headers.value('cf-access-client-id'), 'client-id.access');
+    expect(captured!.headers.value('cf-access-client-secret'), 'client-secret');
     expect(captured!.headers.value('content-length'), '${payload.length}');
     expect(captured!.body, payload);
   });
@@ -91,15 +94,21 @@ void main() {
         await request.response.close();
       }
     }());
-    final meta = await CloudConfigService(
-      endpoint: Uri.parse(
-        'http://127.0.0.1:${server.port}$kelivoConfigApiPath',
-      ),
-    ).download(token: 'service-token', destination: destination);
+    final meta =
+        await CloudConfigService(
+          endpoint: Uri.parse(
+            'http://127.0.0.1:${server.port}$kelivoConfigApiPath',
+          ),
+        ).download(
+          clientId: 'client-id.access',
+          clientSecret: 'client-secret',
+          destination: destination,
+        );
     expect(meta.size, payload.length);
     expect(meta.updatedAt, DateTime.parse('2026-12-27T13:00:00.000Z'));
     expect(destination.readAsBytesSync(), payload);
-    expect(requestHeaders!.value('x-kelivo-token'), 'service-token');
+    expect(requestHeaders!.value('cf-access-client-id'), 'client-id.access');
+    expect(requestHeaders!.value('cf-access-client-secret'), 'client-secret');
     expect(
       requestHeaders!.value('authorization'),
       kelivoTelebotkitEdgeAuthorization,
@@ -126,7 +135,8 @@ void main() {
     );
     await expectLater(
       service.download(
-        token: 'bad',
+        clientId: 'bad',
+        clientSecret: 'bad',
         destination: File('${directory.path}/nope.zip'),
       ),
       throwsA(
@@ -137,7 +147,8 @@ void main() {
     );
     await expectLater(
       service.upload(
-        token: 'bad',
+        clientId: 'bad',
+        clientSecret: 'bad',
         file: File('${directory.path}/config.zip')..writeAsBytesSync([1, 2, 3]),
       ),
       throwsA(

@@ -13,15 +13,13 @@ Kelivo 自建更新与云端配置使用的 Cloudflare Worker。
 ## 鉴权
 
 - `*.telebotkit.cc` 边缘要求请求携带固定的 `Authorization` 头（App 端已内置）。
-- 配置接口额外校验请求头 `X-Kelivo-Token`，对应 Worker Secret `KELIVO_SERVICE_TOKEN`；App 在「备份与恢复 → 云端配置 → 云端服务令牌」中填写同一个值。
+- 配置接口由 Cloudflare Access 应用「Kelivo 云端配置（updates.telebotkit.cc /kelivo/api）」保护，采用服务令牌策略（`non_identity`）；Worker 内部不再做应用层鉴权。
+- 调用方需带 Cloudflare Access 服务令牌请求头 `CF-Access-Client-Id` 和 `CF-Access-Client-Secret`；App 在「备份与恢复 → 云端配置 → Cloudflare Access 服务令牌」中填写。
 
 ## 部署
 
-首次部署前在项目目录写入本地开发令牌 `.dev.vars`（已忽略），并执行：
-
 ```bash
 npm install
-npx wrangler secret put KELIVO_SERVICE_TOKEN < 令牌文件
 npm run 部署到远程服务器
 ```
 

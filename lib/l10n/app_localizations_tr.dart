@@ -2342,7 +2342,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bulut yapılandırmasını indirip yerel yapılandırmanın üzerine yaz; sohbetler, dosyalar ve görseller, oluşturmalar ve anılar etkilenmez';
 
   @override
-  String get backupCloudToken => 'Bulut Hizmet Belirteci';
+  String get backupCloudToken => 'Cloudflare Access Hizmet Belirteci';
+
+  @override
+  String get backupCloudClientId => 'Client ID';
+
+  @override
+  String get backupCloudClientSecret => 'Client Secret';
 
   @override
   String get backupCloudTokenSet => 'Ayarlı';
@@ -2351,7 +2357,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupCloudTokenUnset => 'Ayarlı değil';
 
   @override
-  String get backupCloudTokenHint => 'Bulut hizmet belirtecini girin';
+  String get backupCloudTokenHint =>
+      'Cloudflare Zero Trust → Access → Hizmet Kimlik Doğrulaması bölümünde bir hizmet belirteci oluşturup Client ID ve Client Secret değerlerini girin.';
 
   @override
   String get backupCloudTokenSaved => 'Bulut hizmet belirteci kaydedildi';

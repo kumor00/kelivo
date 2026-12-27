@@ -4264,28 +4264,40 @@ abstract class AppLocalizations {
   /// **'Download the cloud configuration and replace local configuration without affecting chats, files, creations, or memories'**
   String get backupCloudDownloadSubtitle;
 
-  /// Action row label and dialog title for entering the service token used to authenticate cloud configuration upload and download.
+  /// Action row label and dialog title for entering the Cloudflare Access service token client ID and client secret used to authenticate cloud configuration upload and download.
   ///
   /// In en, this message translates to:
-  /// **'Cloud Service Token'**
+  /// **'Cloudflare Access Service Token'**
   String get backupCloudToken;
 
-  /// Detail text on the Cloud Service Token row when a service token is stored on this device.
+  /// Label of the Client ID text field in the Cloudflare Access service token dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Client ID'**
+  String get backupCloudClientId;
+
+  /// Label of the Client Secret text field in the Cloudflare Access service token dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Client Secret'**
+  String get backupCloudClientSecret;
+
+  /// Detail text on the Cloudflare Access Service Token row when credentials are stored on this device.
   ///
   /// In en, this message translates to:
   /// **'Set'**
   String get backupCloudTokenSet;
 
-  /// Detail text on the Cloud Service Token row when no service token is stored on this device.
+  /// Detail text on the Cloudflare Access Service Token row when no credentials are stored on this device.
   ///
   /// In en, this message translates to:
   /// **'Not set'**
   String get backupCloudTokenUnset;
 
-  /// Placeholder hint in the Cloud Service Token dialog input.
+  /// Helper text in the Cloudflare Access service token dialog explaining where to create the service token and which two fields to enter.
   ///
   /// In en, this message translates to:
-  /// **'Enter the cloud service token'**
+  /// **'Create a service token in Cloudflare Zero Trust → Access → Service Auth, then enter its Client ID and Client Secret.'**
   String get backupCloudTokenHint;
 
   /// Success notification after saving the cloud service token.

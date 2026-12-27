@@ -1,4 +1,3 @@
-import { CONFIG } from '../../config';
 import { ConfigRequestError, ConfigService } from '../../core/config.service';
 import type { Logger } from '../../logger/index';
 
@@ -12,16 +11,6 @@ export async function handleConfig(
   logger: Logger,
 ): Promise<Response> {
   const service = new ConfigService(env);
-  const providedToken = request.headers.get(CONFIG.authHeader) ?? '';
-  if (!(await service.isAuthorized(providedToken))) {
-    logger.warn('云端配置请求令牌无效', {
-      class: 'ApiConfig',
-      method: 'handleConfig',
-      data: { method: request.method, status: 401 },
-    });
-    return jsonError('unauthorized', 401);
-  }
-
   try {
     switch (request.method) {
       case 'GET': {

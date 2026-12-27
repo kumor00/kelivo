@@ -2319,7 +2319,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Download the cloud configuration and replace local configuration without affecting chats, files, creations, or memories';
 
   @override
-  String get backupCloudToken => 'Cloud Service Token';
+  String get backupCloudToken => 'Cloudflare Access Service Token';
+
+  @override
+  String get backupCloudClientId => 'Client ID';
+
+  @override
+  String get backupCloudClientSecret => 'Client Secret';
 
   @override
   String get backupCloudTokenSet => 'Set';
@@ -2328,7 +2334,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupCloudTokenUnset => 'Not set';
 
   @override
-  String get backupCloudTokenHint => 'Enter the cloud service token';
+  String get backupCloudTokenHint =>
+      'Create a service token in Cloudflare Zero Trust → Access → Service Auth, then enter its Client ID and Client Secret.';
 
   @override
   String get backupCloudTokenSaved => 'Cloud service token saved';

@@ -59,11 +59,21 @@ class CloudConfigService {
   final Dio _dio;
   final Uri _endpoint;
 
-  Map<String, String> _headers(String token, {Map<String, String>? extra}) =>
-      kelivoCloudHeaders(extra: {'x-kelivo-token': token, ...?extra});
+  Map<String, String> _headers(
+    String clientId,
+    String clientSecret, {
+    Map<String, String>? extra,
+  }) => kelivoCloudHeaders(
+    extra: {
+      'cf-access-client-id': clientId,
+      'cf-access-client-secret': clientSecret,
+      ...?extra,
+    },
+  );
 
   Future<CloudConfigMetadata> upload({
-    required String token,
+    required String clientId,
+    required String clientSecret,
     required File file,
     BackupProgressSink? onProgress,
     BackupCancelToken? cancelToken,
@@ -93,7 +103,8 @@ class CloudConfigService {
         data: stream,
         options: Options(
           headers: _headers(
-            token,
+            clientId,
+            clientSecret,
             extra: {
               'content-type': 'application/octet-stream',
               'content-length': '$length',
@@ -126,7 +137,8 @@ class CloudConfigService {
   }
 
   Future<CloudConfigMetadata> download({
-    required String token,
+    required String clientId,
+    required String clientSecret,
     required File destination,
     BackupProgressSink? onProgress,
     BackupCancelToken? cancelToken,
@@ -137,7 +149,8 @@ class CloudConfigService {
         _endpoint,
         options: Options(
           headers: _headers(
-            token,
+            clientId,
+            clientSecret,
             extra: {'accept': 'application/octet-stream'},
           ),
           responseType: ResponseType.stream,
@@ -216,6 +229,12 @@ class CloudConfigService {
   }
 
   CloudConfigException _errorFromJsonResponse(Response<Object?> response) {
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      return CloudConfigException(
+        'unauthorized',
+        statusCode: response.statusCode,
+      );
+    }
     final data = response.data;
     if (data is Map && data['error'] is String) {
       return CloudConfigException(
@@ -241,6 +260,9 @@ class CloudConfigService {
       }
     } catch (_) {
       // Keep the HTTP status fallback when the error body is unreadable.
+    }
+    if (response.statusCode == 401 || response.statusCode == 403) {
+      code = 'unauthorized';
     }
     return CloudConfigException(code, statusCode: response.statusCode);
   }

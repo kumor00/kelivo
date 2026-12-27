@@ -2362,7 +2362,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Скачать облачные настройки и заменить локальные, не затрагивая чаты, файлы и изображения, творения и память';
 
   @override
-  String get backupCloudToken => 'Облачный сервисный токен';
+  String get backupCloudToken => 'Сервисный токен Cloudflare Access';
+
+  @override
+  String get backupCloudClientId => 'Client ID';
+
+  @override
+  String get backupCloudClientSecret => 'Client Secret';
 
   @override
   String get backupCloudTokenSet => 'Установлен';
@@ -2371,7 +2377,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupCloudTokenUnset => 'Не установлен';
 
   @override
-  String get backupCloudTokenHint => 'Введите облачный сервисный токен';
+  String get backupCloudTokenHint =>
+      'Создайте сервисный токен в Cloudflare Zero Trust → Access → Аутентификация сервисов и укажите его Client ID и Client Secret.';
 
   @override
   String get backupCloudTokenSaved => 'Облачный сервисный токен сохранён';

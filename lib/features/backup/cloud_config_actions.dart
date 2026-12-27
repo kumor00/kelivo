@@ -45,19 +45,45 @@ Future<bool> editCloudConfigToken(BuildContext context) async {
   const store = CloudConfigTokenStore();
   final existing = await store.read();
   if (!context.mounted) return false;
-  final controller = TextEditingController(text: existing ?? '');
-  final token = await showDialog<String>(
+  final idController = TextEditingController(text: existing?.clientId ?? '');
+  final secretController = TextEditingController(
+    text: existing?.clientSecret ?? '',
+  );
+  final credentials = await showDialog<CloudConfigCredentials>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       backgroundColor: dialogContext.overlaySurface,
       title: Text(l10n.backupCloudToken),
-      content: TextField(
-        controller: controller,
-        autofocus: true,
-        obscureText: true,
-        autocorrect: false,
-        enableSuggestions: false,
-        decoration: InputDecoration(hintText: l10n.backupCloudTokenHint),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: idController,
+            autofocus: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            decoration: InputDecoration(labelText: l10n.backupCloudClientId),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: secretController,
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            decoration: InputDecoration(
+              labelText: l10n.backupCloudClientSecret,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.backupCloudTokenHint,
+            style: TextStyle(
+              fontSize: 12,
+              color: Theme.of(dialogContext).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
       actions: [
         TextButton(
@@ -65,17 +91,33 @@ Future<bool> editCloudConfigToken(BuildContext context) async {
           child: Text(l10n.backupPageCancel),
         ),
         TextButton(
-          onPressed: () =>
-              Navigator.of(dialogContext).pop(controller.text.trim()),
+          onPressed: () => Navigator.of(dialogContext).pop(
+            CloudConfigCredentials(
+              clientId: idController.text.trim(),
+              clientSecret: secretController.text.trim(),
+            ),
+          ),
           child: Text(l10n.multiKeyPageSave),
         ),
       ],
     ),
   );
-  controller.dispose();
-  if (token == null || token.isEmpty) return false;
+  idController.dispose();
+  secretController.dispose();
+  if (credentials == null ||
+      credentials.clientId.isEmpty ||
+      credentials.clientSecret.isEmpty) {
+    if (credentials != null && context.mounted) {
+      showAppSnackBar(
+        context,
+        message: l10n.backupCloudTokenRequired,
+        type: NotificationType.info,
+      );
+    }
+    return false;
+  }
   try {
-    await store.save(token);
+    await store.save(credentials);
   } catch (error) {
     if (context.mounted) {
       showAppSnackBar(
@@ -99,9 +141,9 @@ Future<bool> editCloudConfigToken(BuildContext context) async {
 Future<void> runCloudConfigUpload(BuildContext context) async {
   final l10n = AppLocalizations.of(context)!;
   const store = CloudConfigTokenStore();
-  final token = await store.read();
+  final credentials = await store.read();
   if (!context.mounted) return;
-  if (token == null) {
+  if (credentials == null) {
     showAppSnackBar(
       context,
       message: l10n.backupCloudTokenRequired,
@@ -127,7 +169,8 @@ Future<void> runCloudConfigUpload(BuildContext context) async {
         persist: (exported) async {
           handle.cancelToken.throwIfCancelled();
           await CloudConfigService().upload(
-            token: token,
+            clientId: credentials.clientId,
+            clientSecret: credentials.clientSecret,
             file: exported,
             onProgress: handle.report,
             cancelToken: handle.cancelToken,
@@ -173,9 +216,9 @@ Future<bool?> _confirmCloudDownload(
 Future<void> runCloudConfigDownload(BuildContext context) async {
   final l10n = AppLocalizations.of(context)!;
   const store = CloudConfigTokenStore();
-  final token = await store.read();
+  final credentials = await store.read();
   if (!context.mounted) return;
-  if (token == null) {
+  if (credentials == null) {
     showAppSnackBar(
       context,
       message: l10n.backupCloudTokenRequired,
@@ -205,7 +248,8 @@ Future<void> runCloudConfigDownload(BuildContext context) async {
       );
       try {
         await CloudConfigService().download(
-          token: token,
+          clientId: credentials.clientId,
+          clientSecret: credentials.clientSecret,
           destination: file,
           onProgress: handle.report,
           cancelToken: handle.cancelToken,

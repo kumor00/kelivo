@@ -65,7 +65,7 @@ class BackupPage extends StatefulWidget {
 class _BackupPageState extends State<BackupPage> {
   List<BackupFileItem> _remote = const <BackupFileItem>[];
   List<BackupFileItem> _remoteS3 = const <BackupFileItem>[];
-  String? _cloudConfigToken;
+  CloudConfigCredentials? _cloudConfigToken;
 
   @override
   void initState() {

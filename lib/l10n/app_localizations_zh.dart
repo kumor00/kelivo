@@ -2209,7 +2209,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupCloudDownloadSubtitle => '下载云端配置并覆盖本机配置，不影响聊天记录、文件与图片、创作和记忆';
 
   @override
-  String get backupCloudToken => '云端服务令牌';
+  String get backupCloudToken => 'Cloudflare Access 服务令牌';
+
+  @override
+  String get backupCloudClientId => 'Client ID';
+
+  @override
+  String get backupCloudClientSecret => 'Client Secret';
 
   @override
   String get backupCloudTokenSet => '已设置';
@@ -2218,7 +2224,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupCloudTokenUnset => '未设置';
 
   @override
-  String get backupCloudTokenHint => '输入云端服务令牌';
+  String get backupCloudTokenHint =>
+      '在 Cloudflare Zero Trust → Access → 服务认证 中创建服务令牌，然后填入 Client ID 和 Client Secret。';
 
   @override
   String get backupCloudTokenSaved => '云端服务令牌已保存';
@@ -22527,7 +22534,13 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get backupCloudDownloadSubtitle => '下载云端配置并覆盖本机配置，不影响聊天记录、文件与图片、创作和记忆';
 
   @override
-  String get backupCloudToken => '云端服务令牌';
+  String get backupCloudToken => 'Cloudflare Access 服务令牌';
+
+  @override
+  String get backupCloudClientId => 'Client ID';
+
+  @override
+  String get backupCloudClientSecret => 'Client Secret';
 
   @override
   String get backupCloudTokenSet => '已设置';
@@ -22536,7 +22549,8 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get backupCloudTokenUnset => '未设置';
 
   @override
-  String get backupCloudTokenHint => '输入云端服务令牌';
+  String get backupCloudTokenHint =>
+      '在 Cloudflare Zero Trust → Access → 服务认证 中创建服务令牌，然后填入 Client ID 和 Client Secret。';
 
   @override
   String get backupCloudTokenSaved => '云端服务令牌已保存';
@@ -42861,7 +42875,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get backupCloudDownloadSubtitle => '下載雲端設定並覆蓋本機設定，不影響聊天記錄、檔案與圖片、創作和記憶';
 
   @override
-  String get backupCloudToken => '雲端服務權杖';
+  String get backupCloudToken => 'Cloudflare Access 服務權杖';
+
+  @override
+  String get backupCloudClientId => 'Client ID';
+
+  @override
+  String get backupCloudClientSecret => 'Client Secret';
 
   @override
   String get backupCloudTokenSet => '已設定';
@@ -42870,7 +42890,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get backupCloudTokenUnset => '未設定';
 
   @override
-  String get backupCloudTokenHint => '輸入雲端服務權杖';
+  String get backupCloudTokenHint =>
+      '在 Cloudflare Zero Trust → Access → 服務驗證 中建立服務權杖，然後填入 Client ID 和 Client Secret。';
 
   @override
   String get backupCloudTokenSaved => '雲端服務權杖已儲存';
