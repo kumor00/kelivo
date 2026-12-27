@@ -4197,11 +4197,14 @@ class ChatActions {
       );
     } else if (!oauthFailure && contextProvider.mounted) {
       if (AppLocalizations.of(contextProvider) case final l10n?) {
-        errorText = formatImageGenerationError(
+        final formatted = formatImageGenerationError(
           e,
           config: state.ctx.config,
           l10n: l10n,
         );
+        if (e is! ProviderHttpException || formatted != e.toString()) {
+          errorText = formatted;
+        }
         if (e is UsageLimitException &&
             state.ctx.config.oauthProvider == OAuthProvider.chatgpt) {
           final time = oauthDisplayTime(contextProvider, e.resetsAt);
