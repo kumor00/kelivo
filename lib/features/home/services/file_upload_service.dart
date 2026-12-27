@@ -29,7 +29,6 @@ class FileUploadService {
     required this.mediaController,
     required this.isImageCropperEnabled,
     required this.getImageCompressConfig,
-    this.hasWorkspace,
   });
 
   /// 媒体控制器，用于添加图片和文件到输入栏
@@ -39,7 +38,6 @@ class FileUploadService {
   final BuildContext Function() getContext;
   final bool Function() isImageCropperEnabled;
   final ImageCompressConfig Function() getImageCompressConfig;
-  final bool Function()? hasWorkspace;
 
   static const supportedExtensions = [
     'png',
@@ -306,12 +304,10 @@ class FileUploadService {
     if (mediaController.restoringDraft) return;
     final target = mediaController.capture();
     try {
-      final anyFile = hasWorkspace?.call() ?? false;
       final res = await FilePicker.platform.pickFiles(
         allowMultiple: true,
         withData: false,
-        type: anyFile ? FileType.any : FileType.custom,
-        allowedExtensions: anyFile ? null : supportedExtensions,
+        type: FileType.any,
       );
       if (res == null || res.files.isEmpty) return;
       final docs = <DocumentAttachment>[];

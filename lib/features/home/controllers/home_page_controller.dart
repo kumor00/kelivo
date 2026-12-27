@@ -30,8 +30,6 @@ import '../../../core/models/chat_message.dart';
 import '../../../core/models/message_part.dart';
 import '../../../core/models/conversation.dart';
 import '../../../core/models/reasoning_request.dart';
-import '../../../core/models/workspace_binding.dart';
-import '../../../core/providers/workspace_provider.dart';
 import '../../../core/models/quick_phrase.dart';
 import '../../../core/models/assistant_regex.dart';
 import '../../../core/providers/assistant_provider.dart';
@@ -889,7 +887,6 @@ class HomePageController extends ChangeNotifier {
           _context.read<SettingsProvider>().imageCropperEnabled,
       getImageCompressConfig: () =>
           _context.read<SettingsProvider>().resolveImageCompressConfig(),
-      hasWorkspace: () => hasWorkspace,
     );
     _messageBuilderService = MessageBuilderService(
       documentCache: _mediaController.documentCache,
@@ -1736,17 +1733,6 @@ class HomePageController extends ChangeNotifier {
   // ============================================================================
   // Public Methods - Message Actions
   // ============================================================================
-
-  bool get hasWorkspace {
-    final provider = _context.read<WorkspaceProvider?>();
-    final id = currentConversation?.id;
-    return id != null &&
-        provider != null &&
-        WorkspaceBinding.extrasHaveWorkspace(
-          _chatService.getConversation(id)?.extras,
-          (id) => provider.byId(id) != null,
-        );
-  }
 
   Future<ChatInputSubmissionResult> sendMessage(ChatInputData input) async {
     final submission = input.draftSubmission;

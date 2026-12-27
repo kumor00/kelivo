@@ -36,36 +36,16 @@ class _Picker extends FilePicker {
 
 void main() {
   test(
-    'picker follows workspace binding without enabling byte buffering',
+    'picker accepts any file without enabling byte buffering',
     () async {
       final picker = _Picker();
       FilePicker.platform = picker;
-      var bound = false;
       final service = FileUploadService(
         getContext: () => throw StateError('Cancelled picker needs no UI'),
         mediaController: ChatInputBarController(),
         isImageCropperEnabled: () => false,
         getImageCompressConfig: () => throw StateError('No images selected'),
-        hasWorkspace: () => bound,
       );
-      await service.onPickFiles();
-      expect(picker.type, FileType.custom);
-      expect(
-        picker.extensions,
-        containsAll([
-          'pdf',
-          'docx',
-          'txt',
-          'm4a',
-          'aac',
-          'flac',
-          'ogg',
-          'opus',
-          'aiff',
-        ]),
-      );
-      expect(picker.extensions, isNot(contains('apk')));
-      bound = true;
       await service.onPickFiles();
       expect(picker.type, FileType.any);
       expect(picker.extensions, isNull);

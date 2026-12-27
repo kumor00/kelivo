@@ -5,10 +5,8 @@ import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/providers/settings_provider.dart';
 import '../../../core/providers/update_provider.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../../shared/widgets/ios_switch.dart';
 import '../../../shared/widgets/ios_tactile.dart';
 import '../../../shared/widgets/ios_text_button.dart';
 import '../../../shared/widgets/section_card.dart';
@@ -57,7 +55,6 @@ class UpdateSettingsSection extends StatelessWidget {
     if (u == null) return const SizedBox.shrink();
     final l = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
-    final auto = context.select((SettingsProvider s) => s.autoCheckAppUpdates);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -75,51 +72,7 @@ class UpdateSettingsSection extends StatelessWidget {
         SectionCard(
           radius: 16,
           padding: EdgeInsets.zero,
-          child: Column(
-            children: [
-              _CheckRow(check: u.check, update: u),
-              Divider(height: 1, color: context.appColors.hairline),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l.appUpdateAuto,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          Text(
-                            l.appUpdateAutoHint,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: cs.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    IosSwitch(
-                      value: auto,
-                      onChanged: context
-                          .read<SettingsProvider>()
-                          .setAutoCheckAppUpdates,
-                      semanticLabel: l.appUpdateAuto,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          child: _CheckRow(check: u.check, update: u),
         ),
       ],
     );
