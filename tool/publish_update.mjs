@@ -73,19 +73,13 @@ function readNotes() {
 }
 
 function runWrangler(args) {
-  const binary = path.join(
-    workerDir,
-    'node_modules',
-    '.bin',
-    process.platform === 'win32' ? 'wrangler.cmd' : 'wrangler',
-  );
-  if (!fs.existsSync(binary)) {
+  const entry = path.join(workerDir, 'node_modules', 'wrangler', 'bin', 'wrangler.js');
+  if (!fs.existsSync(entry)) {
     fail('缺少 wrangler，请先在 cloudflare/kelivo-cloud 运行 npm install');
   }
-  const result = spawnSync(binary, args, {
+  const result = spawnSync(process.execPath, [entry, ...args], {
     cwd: workerDir,
     stdio: 'inherit',
-    shell: process.platform === 'win32',
   });
   if (result.status !== 0) fail(`wrangler 执行失败（退出码 ${result.status}）`);
 }
