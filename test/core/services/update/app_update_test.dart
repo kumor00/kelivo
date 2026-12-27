@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:Kelivo/core/database/business_migration_engine.dart';
 import 'package:Kelivo/core/database/business_startup_gate.dart';
 import 'package:Kelivo/core/providers/update_provider.dart';
+import 'package:Kelivo/core/services/cloud/kelivo_cloud.dart';
 import 'package:Kelivo/core/services/update/update_manifest.dart';
 import 'package:Kelivo/core/services/update/update_downloader.dart';
 import 'package:Kelivo/core/services/update/update_installer.dart';
@@ -210,9 +211,14 @@ void main() {
       for (final t in [UpdateTarget.appStore, UpdateTarget.releasePage]) {
         expect(release.filename(UpdatePlatform(t)), isNull);
       }
-      expect(urls.map((u) => u.scheme), ['https', 'https']);
-      expect(urls.last.host, 'github.com');
-      expect(urls.first.pathSegments.last, 'Kelivo_macos_1.3.7+89.dmg');
+      expect(urls.map((u) => u.scheme), ['https']);
+      expect(urls.single.host, kelivoCloudHost);
+      expect(urls.single.pathSegments, [
+        'kelivo',
+        'dl',
+        'v1.3.7',
+        'Kelivo_macos_1.3.7+89.dmg',
+      ]);
     },
   );
   test(
@@ -247,21 +253,23 @@ void main() {
     },
   );
   test(
-    'HEAD follows secure redirects, falls back for missing mirrored assets, rejects missing size',
+    'HEAD follows secure redirects, sends the edge token, rejects missing size',
     () async {
       final adapter = _Adapter(
-        (o) => switch (o.uri.host) {
-          'kelivo.psycheas.top' => body('', 404),
-          'github.com' => body('', 302, {
-            'location': ['https://cdn.example/file'],
-          }),
-          _ => body('', 200, {
-            'content-length': ['12'],
-          }),
-        },
+        (o) => o.uri.host == kelivoCloudHost
+            ? body('', 302, {
+                'location': ['https://cdn.example/file'],
+              })
+            : body('', 200, {
+                'content-length': ['12'],
+              }),
       );
       expect(await UpdateSource(_network(adapter)).packageSize(urls), 12);
-      expect(adapter.requests.map((o) => o.method), ['HEAD', 'HEAD', 'HEAD']);
+      expect(adapter.requests.map((o) => o.method), ['HEAD', 'HEAD']);
+      expect(
+        adapter.requests.first.headers['authorization'],
+        kelivoTelebotkitEdgeAuthorization,
+      );
       expect(
         UpdateSource(_network(_Adapter((_) => body('')))).packageSize(urls),
         throwsA(isA<HttpException>()),
@@ -358,19 +366,16 @@ void main() {
       }
     },
   );
-  test('mirror HTML fallback applies to GET and preserves Range', () async {
+  test('HTML fallback responses are not written into the partial', () async {
     await part.writeAsString('abc');
     final a = _Adapter(
-      (o) => o.uri.host == urls.first.host
-          ? body('unavailable', 200, {
-              'content-type': ['text/html'],
-            })
-          : body('def', 206, {
-              'content-range': ['bytes 3-5/6'],
-            }),
+      (_) => body('unavailable', 200, {
+        'content-type': ['text/html'],
+      }),
     );
-    expect(await (await fetch(a)).readAsString(), 'abcdef');
-    expect(a.requests.last.headers['range'], 'bytes=3-');
+    await expectLater(fetch(a), throwsA(isA<HttpException>()));
+    expect(await part.readAsString(), 'abc');
+    expect(a.requests.single.headers['range'], 'bytes=3-');
   });
   test(
     'provider checks without downloading, restores offline, guards restart, and consumes successful update once',
@@ -378,7 +383,7 @@ void main() {
       final business = await createBusinessTestHarness();
       version('1.3.6');
       final a = _Adapter(
-        (o) => o.uri.path == '/release.json'
+        (o) => o.uri.path == '/kelivo/release.json'
             ? body(jsonEncode(manifestJson))
             : o.method == 'HEAD'
             ? body('', 200, {
@@ -489,7 +494,7 @@ void main() {
       await offline.initialize();
       expect(offline.installed!.toJson(), release.toJson());
       expect(offline.previousVersion, isNull);
-      expect(adapter.requests.single.uri.path, '/release.json');
+      expect(adapter.requests.single.uri.path, '/kelivo/release.json');
       offline.dispose();
 
       version('1.3.8');
@@ -527,7 +532,7 @@ void main() {
       final started = Completer<void>(), finish = Completer<void>();
       var first = true;
       final a = _Adapter((o) async {
-        if (o.uri.path == '/release.json') {
+        if (o.uri.path == '/kelivo/release.json') {
           return body(jsonEncode(manifestJson));
         }
         if (o.method == 'HEAD') {
@@ -569,8 +574,8 @@ void main() {
       version('1.3.6');
       var mirrored = false;
       final adapter = _Adapter((o) {
-        expect(o.uri.host, 'kelivo.psycheas.top');
-        if (o.uri.path == '/release.json') {
+        expect(o.uri.host, kelivoCloudHost);
+        if (o.uri.path == '/kelivo/release.json') {
           return body(jsonEncode(manifestJson));
         }
         expect(o.uri.pathSegments.last, 'Kelivo_linux_1.3.7+89_arm64.deb');
@@ -628,7 +633,7 @@ void main() {
       var available = false;
       final http = _network(
         _Adapter(
-          (o) => o.uri.path == '/release.json'
+          (o) => o.uri.path == '/kelivo/release.json'
               ? body(jsonEncode(manifestJson))
               : available
               ? body('', 200, {
@@ -659,7 +664,7 @@ void main() {
       version('1.3.6');
       final http = _network(
         _Adapter(
-          (o) => o.uri.path == '/release.json'
+          (o) => o.uri.path == '/kelivo/release.json'
               ? body(jsonEncode(manifestJson))
               : o.method == 'HEAD'
               ? body('', 200, {
@@ -709,7 +714,7 @@ void main() {
       final ranges = <String?>[];
       final http = _network(
         _Adapter((o) {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path == '/kelivo/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -750,7 +755,7 @@ void main() {
       var calls = 0, bytes = 0;
       final http = _network(
         _Adapter((o) async {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path == '/kelivo/release.json') {
             calls++;
             if (calls == 2) {
               entered.complete();
@@ -809,7 +814,7 @@ void main() {
       final http = _network(
         _Adapter((o) {
           if (offline) throw const SocketException('Offline');
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path == '/kelivo/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -846,7 +851,7 @@ void main() {
       var gets = 0;
       final http = _network(
         _Adapter((o) {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path == '/kelivo/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -888,7 +893,7 @@ void main() {
       final entered = Completer<void>(), wait = Completer<void>();
       final http = _network(
         _Adapter((o) async {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path == '/kelivo/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -927,7 +932,7 @@ void main() {
       var size = 6;
       final http = _network(
         _Adapter((o) {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path == '/kelivo/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {
@@ -987,7 +992,7 @@ void main() {
       var gets = 0;
       final http = _network(
         _Adapter((o) {
-          if (o.uri.path == '/release.json') {
+          if (o.uri.path == '/kelivo/release.json') {
             return body(jsonEncode(manifestJson));
           }
           if (o.method == 'HEAD') {

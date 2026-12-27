@@ -2247,6 +2247,68 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupConfigImportConfirmAction => '가져오기';
 
   @override
+  String get backupCloudSection => '클라우드 설정';
+
+  @override
+  String get backupCloudUpload => '설정을 클라우드에 업로드';
+
+  @override
+  String get backupCloudUploadSubtitle =>
+      '모든 설정을 클라우드에 업로드하여 다른 기기에서 한 번에 다운로드';
+
+  @override
+  String get backupCloudDownload => '클라우드에서 설정 다운로드';
+
+  @override
+  String get backupCloudDownloadSubtitle =>
+      '클라우드 설정을 다운로드해 이 기기 설정을 덮어쓰며 채팅 기록, 파일 및 이미지, 창작물, 메모리는 변경하지 않음';
+
+  @override
+  String get backupCloudToken => '클라우드 서비스 토큰';
+
+  @override
+  String get backupCloudTokenSet => '설정됨';
+
+  @override
+  String get backupCloudTokenUnset => '설정되지 않음';
+
+  @override
+  String get backupCloudTokenHint => '클라우드 서비스 토큰 입력';
+
+  @override
+  String get backupCloudTokenSaved => '클라우드 서비스 토큰이 저장되었습니다';
+
+  @override
+  String get backupCloudTokenRequired => '먼저 클라우드 서비스 토큰을 설정하세요';
+
+  @override
+  String get backupCloudUploaded => '설정이 클라우드에 업로드되었습니다';
+
+  @override
+  String get backupCloudDownloadConfirmTitle => '클라우드 설정을 다운로드할까요?';
+
+  @override
+  String get backupCloudDownloadConfirmBody =>
+      '클라우드에 저장된 설정을 다운로드해 이 기기의 해당 설정을 대체합니다. 채팅 기록, 파일 및 이미지, 창작물, 메모리는 영향을 받지 않습니다.';
+
+  @override
+  String get backupCloudDownloadConfirmAction => '다운로드';
+
+  @override
+  String get backupCloudUnauthorized => '클라우드 서비스 토큰이 유효하지 않습니다';
+
+  @override
+  String get backupCloudNotFound => '클라우드에 아직 업로드된 설정이 없습니다';
+
+  @override
+  String get backupCloudTooLarge => '설정 백업이 클라우드 크기 제한을 초과합니다';
+
+  @override
+  String backupCloudFailed(Object reason) {
+    return '클라우드 설정 작업 실패: $reason';
+  }
+
+  @override
   String get backupPageImportFromOtherApps => '다른 앱에서 가져오기';
 
   @override

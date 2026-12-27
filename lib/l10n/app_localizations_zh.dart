@@ -2194,6 +2194,66 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupConfigImportConfirmAction => '导入';
 
   @override
+  String get backupCloudSection => '云端配置';
+
+  @override
+  String get backupCloudUpload => '上传配置到云端';
+
+  @override
+  String get backupCloudUploadSubtitle => '将全部配置上传到云端，供其他设备一键下载';
+
+  @override
+  String get backupCloudDownload => '从云端下载配置';
+
+  @override
+  String get backupCloudDownloadSubtitle => '下载云端配置并覆盖本机配置，不影响聊天记录、文件与图片、创作和记忆';
+
+  @override
+  String get backupCloudToken => '云端服务令牌';
+
+  @override
+  String get backupCloudTokenSet => '已设置';
+
+  @override
+  String get backupCloudTokenUnset => '未设置';
+
+  @override
+  String get backupCloudTokenHint => '输入云端服务令牌';
+
+  @override
+  String get backupCloudTokenSaved => '云端服务令牌已保存';
+
+  @override
+  String get backupCloudTokenRequired => '请先设置云端服务令牌';
+
+  @override
+  String get backupCloudUploaded => '配置已上传到云端';
+
+  @override
+  String get backupCloudDownloadConfirmTitle => '下载云端配置？';
+
+  @override
+  String get backupCloudDownloadConfirmBody =>
+      '将下载云端保存的配置并替换本机对应配置，聊天记录、文件与图片、创作和记忆不受影响。';
+
+  @override
+  String get backupCloudDownloadConfirmAction => '下载';
+
+  @override
+  String get backupCloudUnauthorized => '云端服务令牌无效';
+
+  @override
+  String get backupCloudNotFound => '云端还没有已上传的配置';
+
+  @override
+  String get backupCloudTooLarge => '配置备份超过云端大小限制';
+
+  @override
+  String backupCloudFailed(Object reason) {
+    return '云端配置操作失败：$reason';
+  }
+
+  @override
   String get backupPageImportFromOtherApps => '从其他APP导入';
 
   @override
@@ -22450,6 +22510,66 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get backupConfigImportConfirmAction => '导入';
+
+  @override
+  String get backupCloudSection => '云端配置';
+
+  @override
+  String get backupCloudUpload => '上传配置到云端';
+
+  @override
+  String get backupCloudUploadSubtitle => '将全部配置上传到云端，供其他设备一键下载';
+
+  @override
+  String get backupCloudDownload => '从云端下载配置';
+
+  @override
+  String get backupCloudDownloadSubtitle => '下载云端配置并覆盖本机配置，不影响聊天记录、文件与图片、创作和记忆';
+
+  @override
+  String get backupCloudToken => '云端服务令牌';
+
+  @override
+  String get backupCloudTokenSet => '已设置';
+
+  @override
+  String get backupCloudTokenUnset => '未设置';
+
+  @override
+  String get backupCloudTokenHint => '输入云端服务令牌';
+
+  @override
+  String get backupCloudTokenSaved => '云端服务令牌已保存';
+
+  @override
+  String get backupCloudTokenRequired => '请先设置云端服务令牌';
+
+  @override
+  String get backupCloudUploaded => '配置已上传到云端';
+
+  @override
+  String get backupCloudDownloadConfirmTitle => '下载云端配置？';
+
+  @override
+  String get backupCloudDownloadConfirmBody =>
+      '将下载云端保存的配置并替换本机对应配置，聊天记录、文件与图片、创作和记忆不受影响。';
+
+  @override
+  String get backupCloudDownloadConfirmAction => '下载';
+
+  @override
+  String get backupCloudUnauthorized => '云端服务令牌无效';
+
+  @override
+  String get backupCloudNotFound => '云端还没有已上传的配置';
+
+  @override
+  String get backupCloudTooLarge => '配置备份超过云端大小限制';
+
+  @override
+  String backupCloudFailed(Object reason) {
+    return '云端配置操作失败：$reason';
+  }
 
   @override
   String get backupPageImportFromOtherApps => '从其他APP导入';
@@ -42724,6 +42844,66 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get backupConfigImportConfirmAction => '匯入';
+
+  @override
+  String get backupCloudSection => '雲端設定';
+
+  @override
+  String get backupCloudUpload => '上傳設定到雲端';
+
+  @override
+  String get backupCloudUploadSubtitle => '將全部設定上傳到雲端，供其他裝置一鍵下載';
+
+  @override
+  String get backupCloudDownload => '從雲端下載設定';
+
+  @override
+  String get backupCloudDownloadSubtitle => '下載雲端設定並覆蓋本機設定，不影響聊天記錄、檔案與圖片、創作和記憶';
+
+  @override
+  String get backupCloudToken => '雲端服務權杖';
+
+  @override
+  String get backupCloudTokenSet => '已設定';
+
+  @override
+  String get backupCloudTokenUnset => '未設定';
+
+  @override
+  String get backupCloudTokenHint => '輸入雲端服務權杖';
+
+  @override
+  String get backupCloudTokenSaved => '雲端服務權杖已儲存';
+
+  @override
+  String get backupCloudTokenRequired => '請先設定雲端服務權杖';
+
+  @override
+  String get backupCloudUploaded => '設定已上傳到雲端';
+
+  @override
+  String get backupCloudDownloadConfirmTitle => '下載雲端設定？';
+
+  @override
+  String get backupCloudDownloadConfirmBody =>
+      '將下載雲端儲存的設定並取代本機對應設定，聊天記錄、檔案與圖片、創作和記憶不受影響。';
+
+  @override
+  String get backupCloudDownloadConfirmAction => '下載';
+
+  @override
+  String get backupCloudUnauthorized => '雲端服務權杖無效';
+
+  @override
+  String get backupCloudNotFound => '雲端還沒有已上傳的設定';
+
+  @override
+  String get backupCloudTooLarge => '設定備份超過雲端大小限制';
+
+  @override
+  String backupCloudFailed(Object reason) {
+    return '雲端設定操作失敗：$reason';
+  }
 
   @override
   String get backupPageImportFromOtherApps => '從其他APP匯入';

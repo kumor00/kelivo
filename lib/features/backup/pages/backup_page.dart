@@ -22,7 +22,9 @@ import '../../../core/providers/s3_backup_provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/services/chat/chat_service.dart';
 import '../../../core/services/backup/backup_cancel_token.dart';
+import '../../../core/services/backup/cloud_config_token_store.dart';
 import '../backup_task_runner.dart';
+import '../cloud_config_actions.dart';
 import 'local_snapshots_page.dart';
 import '../widgets/backup_progress_dialog.dart';
 import '../../../shared/widgets/ios_switch.dart';
@@ -63,6 +65,19 @@ class BackupPage extends StatefulWidget {
 class _BackupPageState extends State<BackupPage> {
   List<BackupFileItem> _remote = const <BackupFileItem>[];
   List<BackupFileItem> _remoteS3 = const <BackupFileItem>[];
+  String? _cloudConfigToken;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCloudConfigToken();
+  }
+
+  Future<void> _loadCloudConfigToken() async {
+    final token = await const CloudConfigTokenStore().read();
+    if (!mounted) return;
+    setState(() => _cloudConfigToken = token);
+  }
 
   Future<bool?> _confirmCherryImport(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
@@ -289,6 +304,8 @@ class _BackupPageState extends State<BackupPage> {
             ],
           ),
 
+          ..._buildMobileLocalBackupSection(context, l10n, vm, header),
+
           header(l10n.backupConfigSection),
           SectionCard(
             children: [
@@ -314,7 +331,45 @@ class _BackupPageState extends State<BackupPage> {
             ],
           ),
 
-          ..._buildMobileLocalBackupSection(context, l10n, vm, header),
+          header(l10n.backupCloudSection),
+          SectionCard(
+            children: [
+              _iosNavRow(
+                context,
+                icon: Lucide.Upload,
+                label: l10n.backupCloudUpload,
+                subtitle: l10n.backupCloudUploadSubtitle,
+                onTap: busy || vm.busy || s3Vm.busy
+                    ? null
+                    : () => runCloudConfigUpload(context),
+              ),
+              _iosDivider(context),
+              _iosNavRow(
+                context,
+                icon: Lucide.Download,
+                label: l10n.backupCloudDownload,
+                subtitle: l10n.backupCloudDownloadSubtitle,
+                onTap: busy || vm.busy || s3Vm.busy
+                    ? null
+                    : () => runCloudConfigDownload(context),
+              ),
+              _iosDivider(context),
+              _iosNavRow(
+                context,
+                icon: Lucide.Shield,
+                label: l10n.backupCloudToken,
+                detailText: _cloudConfigToken == null
+                    ? l10n.backupCloudTokenUnset
+                    : l10n.backupCloudTokenSet,
+                onTap: busy || vm.busy || s3Vm.busy
+                    ? null
+                    : () async {
+                        final saved = await editCloudConfigToken(context);
+                        if (saved) await _loadCloudConfigToken();
+                      },
+              ),
+            ],
+          ),
 
           header(l10n.backupReminderSectionTitle),
           const ExternalBackupCancelRow(),

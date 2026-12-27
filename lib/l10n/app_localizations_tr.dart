@@ -2325,6 +2325,71 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupConfigImportConfirmAction => 'İçe Aktar';
 
   @override
+  String get backupCloudSection => 'Bulut Yapılandırması';
+
+  @override
+  String get backupCloudUpload => 'Yapılandırmayı Buluta Yükle';
+
+  @override
+  String get backupCloudUploadSubtitle =>
+      'Tüm yapılandırmayı buluta yükleyerek diğer cihazlarda tek tıkla geri yükleme';
+
+  @override
+  String get backupCloudDownload => 'Yapılandırmayı Buluttan İndir';
+
+  @override
+  String get backupCloudDownloadSubtitle =>
+      'Bulut yapılandırmasını indirip yerel yapılandırmanın üzerine yaz; sohbetler, dosyalar ve görseller, oluşturmalar ve anılar etkilenmez';
+
+  @override
+  String get backupCloudToken => 'Bulut Hizmet Belirteci';
+
+  @override
+  String get backupCloudTokenSet => 'Ayarlı';
+
+  @override
+  String get backupCloudTokenUnset => 'Ayarlı değil';
+
+  @override
+  String get backupCloudTokenHint => 'Bulut hizmet belirtecini girin';
+
+  @override
+  String get backupCloudTokenSaved => 'Bulut hizmet belirteci kaydedildi';
+
+  @override
+  String get backupCloudTokenRequired =>
+      'Önce bulut hizmet belirtecini ayarlayın';
+
+  @override
+  String get backupCloudUploaded => 'Yapılandırma buluta yüklendi';
+
+  @override
+  String get backupCloudDownloadConfirmTitle =>
+      'Bulut yapılandırması indirilsin mi?';
+
+  @override
+  String get backupCloudDownloadConfirmBody =>
+      'Bulutta kayıtlı yapılandırma bu cihazdaki ilgili yapılandırmanın yerine geçer. Sohbetler, dosyalar ve görseller, oluşturmalar ve anılar etkilenmez.';
+
+  @override
+  String get backupCloudDownloadConfirmAction => 'İndir';
+
+  @override
+  String get backupCloudUnauthorized => 'Bulut hizmet belirteci geçersiz';
+
+  @override
+  String get backupCloudNotFound => 'Buluta henüz yapılandırma yüklenmedi';
+
+  @override
+  String get backupCloudTooLarge =>
+      'Yapılandırma yedeği bulut boyut sınırını aşıyor';
+
+  @override
+  String backupCloudFailed(Object reason) {
+    return 'Bulut yapılandırma işlemi başarısız: $reason';
+  }
+
+  @override
   String get backupPageImportFromOtherApps => 'Diğer Uygulamalardan İçe Aktar';
 
   @override

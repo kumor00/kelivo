@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import '../cloud/kelivo_cloud.dart';
 import 'update_manifest.dart';
 
 /// Follow release-CDN redirects explicitly so every hop stays on HTTPS.
@@ -33,7 +34,12 @@ class UpdateHttp {
         url,
         options: Options(
           method: method,
-          headers: {'accept-encoding': 'identity', ...?headers},
+          headers: {
+            'accept-encoding': 'identity',
+            ...?headers,
+            if (isTelebotkitHost(url.host))
+              'authorization': kelivoTelebotkitEdgeAuthorization,
+          },
           followRedirects: false,
           responseType: ResponseType.stream,
           validateStatus: (_) => true,
@@ -90,7 +96,7 @@ class UpdateSource {
     final json = kDebugMode && local.isNotEmpty
         ? jsonDecode(await File(local).readAsString()) as Map<String, dynamic>
         : await _json(
-            Uri.https('kelivo.psycheas.top', '/release.json', {
+            kelivoCloudUri(kelivoReleaseManifestPath, {
               'kelivo': DateTime.now().millisecondsSinceEpoch.toString(),
             }),
           );

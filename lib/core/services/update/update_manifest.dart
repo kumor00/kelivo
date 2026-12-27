@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import '../cloud/kelivo_cloud.dart';
+
 enum UpdateTarget {
   macos,
   windowsSetup,
@@ -234,13 +236,6 @@ class UpdateManifest {
   List<Uri> packageUrls(UpdatePlatform platform) {
     final name = filename(platform);
     if (name == null) return const [];
-    return [
-      Uri.https('kelivo.psycheas.top', '/dl/v$version/$name'),
-      if (!platform.target.isLinuxManualPackage)
-        Uri.https(
-          'github.com',
-          '/Chevey339/kelivo/releases/download/v$version/$name',
-        ),
-    ];
+    return [kelivoCloudUri('/kelivo/dl/v$version/$name')];
   }
 }

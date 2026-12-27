@@ -4234,6 +4234,120 @@ abstract class AppLocalizations {
   /// **'Import'**
   String get backupConfigImportConfirmAction;
 
+  /// Section heading on the Backup & Restore page above the cloud configuration upload, download, and service token actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Configuration'**
+  String get backupCloudSection;
+
+  /// Action row label and upload progress title for sending all configuration to cloud object storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Configuration to Cloud'**
+  String get backupCloudUpload;
+
+  /// Subtitle of Upload Configuration to Cloud explaining that all configuration is saved remotely for other devices.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload all configuration to the cloud for one-click restore on other devices'**
+  String get backupCloudUploadSubtitle;
+
+  /// Action row label and download/restore progress title for fetching the cloud configuration backup and applying it.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Configuration from Cloud'**
+  String get backupCloudDownload;
+
+  /// Subtitle of Download Configuration from Cloud explaining that cloud configuration overwrites local configuration only.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the cloud configuration and replace local configuration without affecting chats, files, creations, or memories'**
+  String get backupCloudDownloadSubtitle;
+
+  /// Action row label and dialog title for entering the service token used to authenticate cloud configuration upload and download.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Service Token'**
+  String get backupCloudToken;
+
+  /// Detail text on the Cloud Service Token row when a service token is stored on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get backupCloudTokenSet;
+
+  /// Detail text on the Cloud Service Token row when no service token is stored on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get backupCloudTokenUnset;
+
+  /// Placeholder hint in the Cloud Service Token dialog input.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the cloud service token'**
+  String get backupCloudTokenHint;
+
+  /// Success notification after saving the cloud service token.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud service token saved'**
+  String get backupCloudTokenSaved;
+
+  /// Info notification when upload or download is tapped before a cloud service token is configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the cloud service token first'**
+  String get backupCloudTokenRequired;
+
+  /// Success notification after uploading the configuration backup to cloud object storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration uploaded to the cloud'**
+  String get backupCloudUploaded;
+
+  /// Confirmation dialog title shown before downloading and applying the cloud configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Download cloud configuration?'**
+  String get backupCloudDownloadConfirmTitle;
+
+  /// Confirmation dialog body for Download Configuration from Cloud warning that local configuration is replaced while chats, files, creations, and memories stay untouched.
+  ///
+  /// In en, this message translates to:
+  /// **'The cloud configuration will replace the matching configuration on this device. Chats, files and images, creations, and memories are not affected.'**
+  String get backupCloudDownloadConfirmBody;
+
+  /// Confirm button in the Download Configuration from Cloud confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get backupCloudDownloadConfirmAction;
+
+  /// Error shown when the cloud configuration service rejects the stored service token with HTTP 401.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud service token is invalid'**
+  String get backupCloudUnauthorized;
+
+  /// Error shown when cloud configuration download finds no uploaded backup (HTTP 404).
+  ///
+  /// In en, this message translates to:
+  /// **'No configuration has been uploaded to the cloud yet'**
+  String get backupCloudNotFound;
+
+  /// Error shown when the configuration backup is larger than the cloud upload limit (HTTP 413).
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration backup exceeds the cloud size limit'**
+  String get backupCloudTooLarge;
+
+  /// Generic error prefix for cloud configuration upload or download failures; {reason} is the error code or message.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud configuration operation failed: {reason}'**
+  String backupCloudFailed(Object reason);
+
   /// Section or option label for importing data from other apps in the backup settings.
   ///
   /// In en, this message translates to:

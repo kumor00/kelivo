@@ -2345,6 +2345,71 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupConfigImportConfirmAction => 'Импортировать';
 
   @override
+  String get backupCloudSection => 'Облачные настройки';
+
+  @override
+  String get backupCloudUpload => 'Загрузить настройки в облако';
+
+  @override
+  String get backupCloudUploadSubtitle =>
+      'Загрузить все настройки в облако для восстановления на других устройствах одним нажатием';
+
+  @override
+  String get backupCloudDownload => 'Скачать настройки из облака';
+
+  @override
+  String get backupCloudDownloadSubtitle =>
+      'Скачать облачные настройки и заменить локальные, не затрагивая чаты, файлы и изображения, творения и память';
+
+  @override
+  String get backupCloudToken => 'Облачный сервисный токен';
+
+  @override
+  String get backupCloudTokenSet => 'Установлен';
+
+  @override
+  String get backupCloudTokenUnset => 'Не установлен';
+
+  @override
+  String get backupCloudTokenHint => 'Введите облачный сервисный токен';
+
+  @override
+  String get backupCloudTokenSaved => 'Облачный сервисный токен сохранён';
+
+  @override
+  String get backupCloudTokenRequired =>
+      'Сначала укажите облачный сервисный токен';
+
+  @override
+  String get backupCloudUploaded => 'Настройки загружены в облако';
+
+  @override
+  String get backupCloudDownloadConfirmTitle => 'Скачать облачные настройки?';
+
+  @override
+  String get backupCloudDownloadConfirmBody =>
+      'Сохранённые в облаке настройки заменят соответствующие настройки на этом устройстве. Чаты, файлы и изображения, творения и память не затрагиваются.';
+
+  @override
+  String get backupCloudDownloadConfirmAction => 'Скачать';
+
+  @override
+  String get backupCloudUnauthorized =>
+      'Облачный сервисный токен недействителен';
+
+  @override
+  String get backupCloudNotFound => 'В облаке ещё нет загруженных настроек';
+
+  @override
+  String get backupCloudTooLarge =>
+      'Резервная копия настроек превышает облачный лимит размера';
+
+  @override
+  String backupCloudFailed(Object reason) {
+    return 'Ошибка облачной операции с настройками: $reason';
+  }
+
+  @override
   String get backupPageImportFromOtherApps => 'Импорт из других приложений';
 
   @override

@@ -27,6 +27,7 @@ import '../../shared/widgets/ios_switch.dart';
 import '../../shared/widgets/snackbar.dart';
 import '../../features/backup/backup_restore_error_message.dart';
 import '../../features/backup/backup_task_runner.dart';
+import '../../features/backup/cloud_config_actions.dart';
 import '../../features/backup/import_toolbox_link.dart';
 import '../../features/backup/widgets/backup_progress_dialog.dart';
 import '../../features/backup/backup_restart_dialog.dart';
@@ -736,6 +737,24 @@ class _DesktopBackupPaneState extends State<DesktopBackupPane> {
                 filled: false,
                 dense: true,
                 onTap: busy ? null : () => runAllConfigImport(context),
+              ),
+              _DeskIosButton(
+                label: l10n.backupCloudUpload,
+                filled: false,
+                dense: true,
+                onTap: busy ? null : () => runCloudConfigUpload(context),
+              ),
+              _DeskIosButton(
+                label: l10n.backupCloudDownload,
+                filled: false,
+                dense: true,
+                onTap: busy ? null : () => runCloudConfigDownload(context),
+              ),
+              _DeskIosButton(
+                label: l10n.backupCloudToken,
+                filled: false,
+                dense: true,
+                onTap: busy ? null : () => editCloudConfigToken(context),
               ),
               _DeskIosButton(
                 label: l10n.backupPageImportFromCherryStudio,

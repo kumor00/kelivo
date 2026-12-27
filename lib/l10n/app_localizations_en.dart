@@ -2302,6 +2302,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupConfigImportConfirmAction => 'Import';
 
   @override
+  String get backupCloudSection => 'Cloud Configuration';
+
+  @override
+  String get backupCloudUpload => 'Upload Configuration to Cloud';
+
+  @override
+  String get backupCloudUploadSubtitle =>
+      'Upload all configuration to the cloud for one-click restore on other devices';
+
+  @override
+  String get backupCloudDownload => 'Download Configuration from Cloud';
+
+  @override
+  String get backupCloudDownloadSubtitle =>
+      'Download the cloud configuration and replace local configuration without affecting chats, files, creations, or memories';
+
+  @override
+  String get backupCloudToken => 'Cloud Service Token';
+
+  @override
+  String get backupCloudTokenSet => 'Set';
+
+  @override
+  String get backupCloudTokenUnset => 'Not set';
+
+  @override
+  String get backupCloudTokenHint => 'Enter the cloud service token';
+
+  @override
+  String get backupCloudTokenSaved => 'Cloud service token saved';
+
+  @override
+  String get backupCloudTokenRequired => 'Set the cloud service token first';
+
+  @override
+  String get backupCloudUploaded => 'Configuration uploaded to the cloud';
+
+  @override
+  String get backupCloudDownloadConfirmTitle => 'Download cloud configuration?';
+
+  @override
+  String get backupCloudDownloadConfirmBody =>
+      'The cloud configuration will replace the matching configuration on this device. Chats, files and images, creations, and memories are not affected.';
+
+  @override
+  String get backupCloudDownloadConfirmAction => 'Download';
+
+  @override
+  String get backupCloudUnauthorized => 'Cloud service token is invalid';
+
+  @override
+  String get backupCloudNotFound =>
+      'No configuration has been uploaded to the cloud yet';
+
+  @override
+  String get backupCloudTooLarge =>
+      'Configuration backup exceeds the cloud size limit';
+
+  @override
+  String backupCloudFailed(Object reason) {
+    return 'Cloud configuration operation failed: $reason';
+  }
+
+  @override
   String get backupPageImportFromOtherApps => 'Import from Other Apps';
 
   @override
