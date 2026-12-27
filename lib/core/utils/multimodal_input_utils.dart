@@ -61,6 +61,7 @@ const Set<String> _sandboxDataFileExtensions = <String>{
   'sqlite',
   'sqlite3',
   'db',
+  'zip',
 };
 
 /// Whether an attachment is a data file a code execution sandbox should
@@ -200,6 +201,7 @@ String resolveDocumentAttachmentMime(DocumentAttachment attachment) {
   if (name.endsWith('.docx')) {
     return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
   }
+  if (name.endsWith('.zip')) return 'application/zip';
   return mime;
 }
 

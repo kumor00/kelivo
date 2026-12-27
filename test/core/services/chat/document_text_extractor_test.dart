@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:Kelivo/core/models/chat_input_data.dart';
 import 'package:Kelivo/core/models/text_attachment_limit.dart';
 import 'package:Kelivo/core/services/chat/document_text_extractor.dart';
@@ -472,6 +473,49 @@ void main() {
         cache.read(doc),
         throwsA(failure(AttachmentProblem.missing)),
       );
+    },
+  );
+
+  test('zip archives list entries and include readable text files', () async {
+    final archive = Archive()
+      ..add(ArchiveFile.string('notes/readme.md', '# Title\n中文内容'))
+      ..add(ArchiveFile.bytes('data/blob.bin', [0, 1, 2, 3, 0, 0]))
+      ..add(ArchiveFile.string('config/settings.json', '{"a":1}'));
+    final file = File('${directory.path}/backup.zip')
+      ..writeAsBytesSync(ZipEncoder().encodeBytes(archive));
+    final result = await DocumentTextExtractor.extractResolved(
+      path: file.path,
+      mime: 'application/zip',
+    );
+    expect(result.text, contains('ZIP archive: backup.zip'));
+    expect(result.text, contains('notes/readme.md'));
+    expect(result.text, contains('# Title\n中文内容'));
+    expect(result.text, contains('config/settings.json'));
+    expect(result.text, contains('{"a":1}'));
+    expect(result.text, isNot(contains('--- data/blob.bin ---')));
+    expect(result.truncated, isFalse);
+  });
+
+  test(
+    'zip extraction honors the text limit and reports bad archives',
+    () async {
+      final archive = Archive()
+        ..add(ArchiveFile.string('notes.txt', 'a' * 200));
+      final file = File('${directory.path}/clip.zip')
+        ..writeAsBytesSync(ZipEncoder().encodeBytes(archive));
+      final clipped = await DocumentTextExtractor.extractResolved(
+        path: file.path,
+        mime: 'application/zip',
+        textLimitBytes: 80,
+      );
+      expect(clipped.truncated, isTrue);
+      expect(clipped.count, 80);
+      file.writeAsBytesSync([1, 2, 3, 4]);
+      final invalid = await DocumentTextExtractor.extractResolved(
+        path: file.path,
+        mime: 'application/zip',
+      );
+      expect(invalid.text, contains('Failed to read ZIP'));
     },
   );
 

@@ -20,6 +20,8 @@ export 'text_file_decoder.dart'
     show AttachmentProblem, AttachmentReadError, DocumentText;
 
 const _maxStructuredDocumentBytes = 16 * 1024 * 1024;
+const _maxZipArchiveBytes = 64 * 1024 * 1024;
+const _maxZipTextEntryBytes = 8 * 1024 * 1024;
 const _docx =
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
@@ -27,6 +29,12 @@ String _baseMime(String mime) => mime.split(';').first.trim().toLowerCase();
 
 bool _isStructured(String mime) =>
     mime == 'application/pdf' || mime == _docx || mime == 'application/msword';
+
+bool _isZipMime(String mime) => const {
+  'application/zip',
+  'application/x-zip-compressed',
+  'application/x-zip',
+}.contains(_baseMime(mime));
 
 typedef _Input = ({String path, String name, String mime, int textLimitBytes});
 
@@ -46,12 +54,16 @@ class DocumentTextExtractor {
   static DocumentText _extractTask(_Input input) {
     final mime = _baseMime(input.mime);
     final structured = _isStructured(mime);
+    final zip = _isZipMime(mime);
     try {
       final file = File(input.path).openSync();
       late Uint8List bytes;
       late int size;
       try {
         size = file.lengthSync();
+        if (zip && size > _maxZipArchiveBytes) {
+          throw AttachmentReadError(AttachmentProblem.tooLarge, input.name);
+        }
         if (structured && size > _maxStructuredDocumentBytes) {
           throw AttachmentReadError(AttachmentProblem.tooLarge, input.name);
         }
@@ -61,10 +73,13 @@ class DocumentTextExtractor {
           return DocumentText(text, count: text.length);
         }
         bytes = file.readSync(
-          structured ? size : math.min(size, input.textLimitBytes),
+          structured || zip ? size : math.min(size, input.textLimitBytes),
         );
       } finally {
         file.closeSync();
+      }
+      if (zip) {
+        return _extractZipSync(bytes, input.name, input.textLimitBytes);
       }
       if (!structured) {
         return decodeTextFile(
@@ -97,6 +112,74 @@ class DocumentTextExtractor {
     } on FileSystemException {
       throw AttachmentReadError(AttachmentProblem.missing, input.name);
     }
+  }
+
+  /// Lists ZIP entries and includes the readable text files up to the limit.
+  static DocumentText _extractZipSync(
+    Uint8List bytes,
+    String name,
+    int textLimitBytes,
+  ) {
+    final Archive archive;
+    try {
+      if (bytes.length < 4 || bytes[0] != 0x50 || bytes[1] != 0x4b) {
+        return DocumentText('[[Failed to read ZIP: not a ZIP archive]]');
+      }
+      archive = ZipDecoder().decodeBytes(bytes, verify: true);
+    } catch (e) {
+      return DocumentText('[[Failed to read ZIP: $e]]');
+    }
+    final entries = archive.files.where((entry) => entry.isFile).toList();
+    final out = StringBuffer();
+    var truncated = false;
+    void writeLimited(String value) {
+      if (truncated || value.isEmpty) return;
+      final remaining = textLimitBytes - out.length;
+      if (remaining <= 0) {
+        truncated = true;
+        return;
+      }
+      final runes = value.runes;
+      if (runes.length <= remaining) {
+        out.write(value);
+        return;
+      }
+      out.write(String.fromCharCodes(runes.take(remaining)));
+      truncated = true;
+    }
+
+    writeLimited('ZIP archive: $name\n');
+    writeLimited('Entries (${entries.length}):\n');
+    const maxListed = 200;
+    for (final entry in entries.take(maxListed)) {
+      writeLimited('- ${entry.name} (${entry.size} bytes)\n');
+    }
+    if (entries.length > maxListed) {
+      writeLimited('- ... ${entries.length - maxListed} more entries\n');
+    }
+    for (final entry in entries) {
+      if (truncated) break;
+      if (entry.size > _maxZipTextEntryBytes) continue;
+      final List<int>? content;
+      try {
+        content = entry.readBytes();
+      } catch (_) {
+        continue;
+      }
+      if (content == null || content.isEmpty) continue;
+      final DocumentText decoded;
+      try {
+        decoded = decodeTextFile(Uint8List.fromList(content), name: entry.name);
+      } on AttachmentReadError {
+        continue;
+      }
+      if (decoded.text.trim().isEmpty) continue;
+      writeLimited('\n--- ${entry.name} ---\n');
+      writeLimited(decoded.text);
+      writeLimited('\n');
+    }
+    final text = UnicodeSanitizer.sanitize(out.toString());
+    return DocumentText(text, truncated: truncated, count: text.runes.length);
   }
 
   /// Synchronous DOCX extraction for isolate use.
@@ -167,7 +250,9 @@ class DocumentExtractionCache {
     mime: mime,
     modified: stat.modified,
     size: stat.size,
-    readBytes: _isStructured(mime)
+    readBytes: _isZipMime(mime)
+        ? textLimitBytes
+        : _isStructured(mime)
         ? stat.size
         : math.min(stat.size, textLimitBytes),
   );

@@ -54,6 +54,21 @@ void main() {
     );
     expect(service.inferMimeByExtension('Voice.M4A'), 'audio/mp4');
     expect(service.inferMimeByExtension('recording.flac'), 'audio/flac');
+    expect(service.inferMimeByExtension('backup.ZIP'), 'application/zip');
+    expect(
+      resolveDocumentAttachmentMime(
+        const DocumentAttachment(
+          path: '/upload/backup.zip',
+          fileName: 'backup.zip',
+          mime: 'application/octet-stream',
+        ),
+      ),
+      'application/zip',
+    );
+    expect(
+      isSandboxDataFile(fileName: 'backup.zip', mime: 'application/zip'),
+      isTrue,
+    );
     expect(
       resolveDocumentAttachmentMime(
         const DocumentAttachment(

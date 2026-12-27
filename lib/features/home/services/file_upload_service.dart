@@ -277,6 +277,7 @@ class FileUploadService {
       return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
     }
     if (lower.endsWith('.json')) return 'application/json';
+    if (lower.endsWith('.zip')) return 'application/zip';
     if (lower.endsWith('.js')) return 'application/javascript';
     if (lower.endsWith('.txt') || lower.endsWith('.md')) return 'text/plain';
     return supportedExtensions.contains(
