@@ -8,7 +8,7 @@ Kelivo 自建更新与云端配置使用的 Cloudflare Worker。
   - `GET /kelivo/api/v1/config`：下载最新配置备份。
   - `PUT /kelivo/api/v1/config`：上传覆盖配置备份。
 - 配置对象保存在私有 R2 桶 `kelivo-config` 的 `config/latest`，不会通过公开域名暴露。
-- 更新清单和 APK 不经过本 Worker，直接放在 `updates-telebotkit` 桶的 `kelivo/` 前缀下由 R2 公开域名提供。
+- 更新清单和 APK 不经过本 Worker，直接放在 `updates-telebotkit` 桶的 `kelivo/` 前缀下：应用内更新使用 `updates.telebotkit.cc`，手动下载使用 `updates.open.telebotkit.cc`（复用已有 `*.open.telebotkit.cc` 放行规则，只提供扁平 APK 直链，不需要 `release.json`）。
 
 ## 鉴权
 
@@ -38,7 +38,7 @@ GitHub Actions 构建完 APK 后会自动执行 `tool/publish_update.py` 上传�
 python tool/publish_update.py --apk <Kelivo_android_<版本>_arm64-v8a.apk>
 ```
 
-脚本会读取 `pubspec.yaml` 的版本号和 `CHANGELOG.md` 当前版本块，生成 `release.json` 并连同 APK 上传到 `updates-telebotkit/kelivo/`。
+脚本会读取 `pubspec.yaml` 的版本号和 `CHANGELOG.md` 当前版本块，生成 `release.json`（应用内更新使用），并上传版本化 APK（`kelivo/dl/v<版本>/<文件名>`，应用内更新使用）和扁平 APK（`kelivo/dl/<文件名>`，手动下载地址 `https://updates.open.telebotkit.cc/kelivo/dl/<文件名>`）。
 
 ## 云端配置接口返回码
 

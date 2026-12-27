@@ -13,6 +13,7 @@ import 'package:super_sliver_list/super_sliver_list.dart';
 import '../../../core/providers/model_provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../core/services/logging/log_redactor.dart';
+import '../../../core/services/network/provider_http_exception.dart';
 import '../../../core/services/media/media_model_overrides.dart';
 import '../../../core/services/media/modelscope_models.dart';
 import '../../../core/services/model_spec/model_list_metadata_cache.dart';
@@ -236,7 +237,9 @@ class _ModelFetchPickerState extends State<ModelFetchPicker> {
       if (!mounted) return;
       setState(() {
         _error = LogRedactor.redactText(
-          e is HttpException ? e.message : e.toString(),
+          e is ProviderHttpException
+              ? (e.userMessage ?? e.message)
+              : (e is HttpException ? e.message : e.toString()),
         );
         _loading = false;
       });

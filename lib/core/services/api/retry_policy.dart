@@ -41,7 +41,10 @@ bool shouldRetryError(
       (error is ProviderHttpException && error.prohibitsRetry)) {
     return false;
   }
-  final text = error.toString();
+  final rawText = error.toString();
+  final text = error is ProviderHttpException && error.userMessage != null
+      ? '$rawText\n${error.userMessage}'
+      : rawText;
   if (_containsKeyword(text, o.stopKeywords)) return false;
   final status = httpStatusFromError(error);
   // Transport failures (timeout, disconnect) must honor [retryOnNetworkError]

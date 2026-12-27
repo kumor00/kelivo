@@ -125,6 +125,7 @@ def main() -> None:
     version, build = read_version()
     filename = f"Kelivo_android_{version}+{build}_arm64-v8a.apk"
     apk_key = f"kelivo/dl/v{version}/{filename}"
+    manual_apk_key = f"kelivo/dl/{filename}"
     manifest = {
         "version": version,
         "build": build,
@@ -132,10 +133,18 @@ def main() -> None:
         "notes": {"zh": read_notes(), "en": read_notes()},
     }
     client = make_client()
-    print(f"上传 APK：{apk} -> {BUCKET}/{apk_key}")
+    print(f"上传更新 APK：{apk} -> {BUCKET}/{apk_key}")
     put_file(
         client,
         apk_key,
+        apk,
+        "application/vnd.android.package-archive",
+        "public, max-age=31536000, immutable",
+    )
+    print(f"上传手动下载 APK：{BUCKET}/{manual_apk_key}")
+    put_file(
+        client,
+        manual_apk_key,
         apk,
         "application/vnd.android.package-archive",
         "public, max-age=31536000, immutable",
@@ -149,8 +158,9 @@ def main() -> None:
         CacheControl="no-cache",
     )
     print("发布完成：")
-    print("  清单：https://updates.telebotkit.cc/kelivo/release.json")
-    print(f"  安装包：https://updates.telebotkit.cc/kelivo/dl/v{version}/{filename}")
+    print("  应用更新清单：https://updates.telebotkit.cc/kelivo/release.json")
+    print(f"  应用更新安装包：https://updates.telebotkit.cc/kelivo/dl/v{version}/{filename}")
+    print(f"  手动下载安装包：https://updates.open.telebotkit.cc/kelivo/dl/{filename}")
 
 
 if __name__ == "__main__":

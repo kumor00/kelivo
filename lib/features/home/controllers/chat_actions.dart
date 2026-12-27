@@ -25,6 +25,7 @@ import '../../../core/models/compression_config.dart';
 import '../../../core/services/api/request_history_context.dart';
 import '../../../core/services/api/request_image_context.dart';
 import '../../../core/services/api/response_incomplete_exception.dart';
+import '../../../core/services/network/provider_http_exception.dart';
 import '../../../core/services/api/request_token_estimate.dart';
 import '../../../core/services/api/chat_api_helpers.dart'
     show customBody, UsageLimitException;
@@ -758,7 +759,7 @@ class ChatActions {
       scheduledNotify: scheduledNotify,
       scheduledPreview: scheduledPreview,
       conversationId: parentId ?? conversationId,
-      title: conversation?.title ?? 'Kelivo',
+      title: conversation?.title ?? 'AI之家',
       cancel: () async {
         if (!_activeAssistantMessages.isActive(message)) return;
         if (runId != null &&
@@ -4188,7 +4189,7 @@ class ChatActions {
             hadImages: (state.ctx.imageContext?.lastRequestImageCount ?? 0) > 0,
           )
         : null;
-    var errorText = oauthFailure ? '' : e.toString();
+    var errorText = oauthFailure ? '' : providerHttpErrorDisplayText(e);
     if (e is ImageContextBudgetException && contextProvider.mounted) {
       errorText = formatImageContextBudgetError(
         e,

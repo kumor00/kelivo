@@ -8,7 +8,7 @@ import 'package:html/dom.dart' as dom;
 import 'package:html2md/html2md.dart' as html2md;
 import 'package:mcp_client/mcp_client.dart' as mcp;
 
-/// @kelivo/fetch — In-memory MCP server engine and transport (Flutter/Dart)
+/// @AI之家/fetch — In-memory MCP server engine and transport (Flutter/Dart)
 ///
 /// Provides one token-conscious `fetch` tool. HTML is simplified to Markdown
 /// by default, while raw content requires an explicit opt-in. Responses are
@@ -333,7 +333,7 @@ class KelivoFetcher {
       return '$content\n\n$shown Raise max_length to see more; a '
           '${payload.method} cannot be continued with start_index.]';
     }
-    return '$content\n\n$shown Call kelivo_fetch with start_index=$end to '
+    return '$content\n\n$shown Call ai_fetch with start_index=$end to '
         'continue.]';
   }
 
@@ -360,7 +360,7 @@ class KelivoFetcher {
   };
 }
 
-/// Minimal JSON-RPC server for MCP that serves @kelivo/fetch tools.
+/// Minimal JSON-RPC server for MCP that serves @AI之家/fetch tools.
 class KelivoFetchMcpServerEngine {
   bool _closed = false;
 
@@ -395,7 +395,7 @@ class KelivoFetchMcpServerEngine {
           return _ok(
             id,
             result: {
-              'serverInfo': {'name': '@kelivo/fetch', 'version': '0.2.0'},
+              'serverInfo': {'name': '@AI之家/fetch', 'version': '0.2.0'},
               'protocolVersion': mcp.McpProtocol.defaultVersion,
               // Only tools capability is advertised for this minimal server
               'capabilities': {
@@ -420,7 +420,7 @@ class KelivoFetchMcpServerEngine {
             return _ok(id, result: KelivoFetcher._err(e.toString()));
           }
 
-          if (name == 'kelivo_fetch') {
+          if (name == 'ai_fetch') {
             return _ok(id, result: await KelivoFetcher.fetch(payload));
           }
           return _error(id, code: -32101, message: 'Tool not found: $name');
@@ -515,11 +515,11 @@ class KelivoFetchMcpServerEngine {
 
     return [
       {
-        'name': 'kelivo_fetch',
+        'name': 'ai_fetch',
         'description':
             'Fetch the public contents of a web page. Only fetch a URL that '
             'already appears in the conversation: one provided by the user or '
-            'returned by a prior web_search, kelivo_fetch, or other tool. '
+            'returned by a prior web_search, ai_fetch, or other tool. '
             'Cannot access content that requires authentication, including private '
             'documents or pages behind login walls. HTML is simplified to compact '
             'Markdown with bounded output by default. Continue truncated content with '

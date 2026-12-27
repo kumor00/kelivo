@@ -879,6 +879,17 @@ class SettingsProvider extends ChangeNotifier {
       }
     }
 
+    final builtInProvider = _providerConfigs['KelivoIN'];
+    if (builtInProvider != null && builtInProvider.name == 'KelivoIN') {
+      _providerConfigs['KelivoIN'] = builtInProvider.copyWith(name: 'AI之家');
+      await prefs.setString(
+        _providerConfigsKey,
+        jsonEncode(
+          _providerConfigs.map((key, config) => MapEntry(key, config.toJson())),
+        ),
+      );
+    }
+
     // load provider grouping
     try {
       final groupsStr = prefs.getString(_providerGroupsKey) ?? '';
@@ -1806,7 +1817,7 @@ class SettingsProvider extends ChangeNotifier {
     if (_providerConfigs.isEmpty) {
       // Seed a couple of sensible defaults on first launch, but do not recreate
       // providers implicitly during later reads (e.g., when switching chats).
-      ensureProviderConfig('KelivoIN', defaultName: 'KelivoIN');
+      ensureProviderConfig('KelivoIN', defaultName: 'AI之家');
       ensureProviderConfig('SiliconFlow', defaultName: 'SiliconFlow');
       ensureProviderConfig('AIhubmix', defaultName: 'AIhubmix');
     }
@@ -8760,7 +8771,7 @@ class ProviderConfig {
           return ProviderConfig(
             id: key,
             enabled: defaultEnabled(key),
-            name: displayName ?? key,
+            name: displayName ?? 'AI之家',
             apiKey: '',
             baseUrl: _defaultBase(key),
             providerType: ProviderKind.openai,

@@ -64,7 +64,7 @@ class UpdateDetailBody extends StatelessWidget {
                   child: Text(
                     whatsNew
                         ? l.appUpdateNotes(release.version)
-                        : 'Kelivo ${release.version}',
+                        : 'AI之家 ${release.version}',
                     style: TextStyle(
                       fontSize: 18,
                       height: 24 / 18,

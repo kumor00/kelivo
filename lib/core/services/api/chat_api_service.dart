@@ -20,6 +20,7 @@ import 'package:http/http.dart' as http;
 import '../../providers/settings_provider.dart';
 import '../../providers/model_provider.dart';
 import '../network/provider_http_client.dart';
+import '../network/provider_http_exception.dart';
 import '../../../utils/unicode_sanitizer.dart';
 import '../../models/model_spec.dart';
 import '../../models/usage_event.dart';
@@ -529,7 +530,7 @@ class ChatApiService {
                   attempt: attempt + 1,
                   maxRetries: options.maxRetries,
                   delay: delay,
-                  errorText: error.toString(),
+                  errorText: providerHttpErrorDisplayText(error),
                   retryAt: DateTime.now().add(delay),
                 )
               : null,

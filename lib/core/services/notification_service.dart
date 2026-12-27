@@ -104,9 +104,9 @@ class NotificationService {
       ),
       iOS: darwin,
       macOS: darwin,
-      linux: LinuxInitializationSettings(defaultActionName: 'Kelivo'),
+      linux: LinuxInitializationSettings(defaultActionName: 'AI之家'),
       windows: WindowsInitializationSettings(
-        appName: 'Kelivo',
+        appName: 'AI之家',
         appUserModelId: 'com.psyche.kelivo',
         guid: '12bca841-3421-4e09-8e47-1ed7f2c23911',
       ),
@@ -211,7 +211,7 @@ class NotificationService {
           enableVibration: true,
           category: AndroidNotificationCategory.message,
           visibility: NotificationVisibility.public,
-          ticker: 'Kelivo',
+          ticker: 'AI之家',
           styleInformation: BigTextStyleInformation(
             body ?? 'Assistant reply has been generated',
           ),

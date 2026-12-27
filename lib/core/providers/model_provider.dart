@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart' show CancelToken;
+import 'package:http/http.dart' as http;
 import '../utils/provider_url.dart';
 import '../services/auth/provider_oauth_service.dart';
 import '../services/auth/claude_oauth_request.dart';
@@ -8,6 +9,7 @@ import 'dart:convert';
 import 'dart:io' show HttpException;
 import 'settings_provider.dart';
 import '../services/network/provider_http_client.dart';
+import '../services/network/provider_http_exception.dart';
 import '../services/api_key_manager.dart';
 import '../services/api/provider_request_headers.dart';
 import '../services/api/chat_api_helpers.dart' show throwIfInBandStreamError;
@@ -40,10 +42,8 @@ class _Http {
   static String modelsUrl(ProviderConfig cfg) =>
       "${cfg.baseUrl.replaceFirst(RegExp(r'/+$'), '')}/models";
 
-  static HttpException listFailure(int status, String? reason, Uri uri) {
-    final detail = reason == null || reason.isEmpty ? '' : ' $reason';
-    return HttpException('HTTP $status$detail · GET ${uri.origin}${uri.path}');
-  }
+  static HttpException listFailure(http.Response res, Uri uri) =>
+      ProviderHttpException(res, res.body);
 
   static Iterable<ModelListRow> modelRows(List data) sync* {
     for (final row in data.whereType<Map>()) {
@@ -184,7 +184,7 @@ class OpenAIProvider extends BaseProvider {
             ),
         ];
       }
-      throw _Http.listFailure(res.statusCode, res.reasonPhrase, uri);
+      throw _Http.listFailure(res, uri);
     } finally {
       client.close();
     }
@@ -232,7 +232,7 @@ class ClaudeProvider extends BaseProvider {
             ),
         ];
       }
-      throw _Http.listFailure(res.statusCode, res.reasonPhrase, uri);
+      throw _Http.listFailure(res, uri);
     } finally {
       client.close();
     }
@@ -308,7 +308,7 @@ class GoogleProvider extends BaseProvider {
               headers: _Http.modelListHeaders(cfg, headers),
             );
             if (res.statusCode < 200 || res.statusCode >= 300) {
-              throw _Http.listFailure(res.statusCode, res.reasonPhrase, page);
+              throw _Http.listFailure(res, page);
             }
             data = jsonDecode(res.body) as Map<String, dynamic>;
           } catch (error) {

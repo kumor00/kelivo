@@ -87,7 +87,7 @@ void main() {
           (response['result'] as Map<String, dynamic>)['tools'] as List;
       expect(tools, hasLength(1));
       final tool = (tools.single as Map).cast<String, dynamic>();
-      expect(tool['name'], 'kelivo_fetch');
+      expect(tool['name'], 'ai_fetch');
       expect(tool['description'], contains('HTML is simplified'));
       expect(
         tool['description'],
@@ -324,7 +324,7 @@ Future<Map<String, dynamic>> _callFetch(
             'id': 1,
             'method': 'tools/call',
             'params': {
-              'name': 'kelivo_fetch',
+              'name': 'ai_fetch',
               'arguments': {'url': url.toString(), ...arguments},
             },
           })

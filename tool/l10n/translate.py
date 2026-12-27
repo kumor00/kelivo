@@ -149,8 +149,8 @@ def validate(en, translated, locale=None):
     errors = loads(result.stdout)
     for key, value in translated.items():
         if locale in ('ru', 'ko', 'tr'):
-            unexpected = set(re.findall(r'[\u3400-\u9fff]', value)) - set(
-                re.findall(r'[\u3400-\u9fff]', en[key]))
+            unexpected = set(re.findall(r'[\u3400-\u9fff]', value.replace('AI之家', ''))) - set(
+                re.findall(r'[\u3400-\u9fff]', en[key].replace('AI之家', '')))
             if unexpected:
                 errors[key] = 'Translate the remaining Chinese words into the target language'
         # These embedded examples are executable/parseable data, not prose.

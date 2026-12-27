@@ -356,7 +356,7 @@ class BrandAssets {
     ),
     BrandIconOption(
       id: 'kelivo',
-      label: 'Kelivo',
+      label: 'AI之家',
       asset: 'assets/icons/kelivo.png',
     ),
     BrandIconOption(

@@ -673,7 +673,29 @@ class McpProvider extends ChangeNotifier {
         _servers = list;
       } catch (_) {}
     }
-    // Ensure built-in @kelivo/fetch is present by default
+    var migratedBuiltinName = false;
+    for (var i = 0; i < _servers.length; i++) {
+      final server = _servers[i];
+      if (server.id == 'kelivo_fetch' &&
+          (server.name == '@kelivo/fetch' ||
+              server.tools.any((tool) => tool.name == 'kelivo_fetch'))) {
+        _servers[i] = server.copyWith(
+          name: server.name == '@kelivo/fetch' ? '@AI之家/fetch' : server.name,
+          tools: [
+            for (final tool in server.tools)
+              if (tool.name == 'kelivo_fetch')
+                tool.copyWith(name: 'ai_fetch')
+              else
+                tool,
+          ],
+        );
+        migratedBuiltinName = true;
+      }
+    }
+    if (migratedBuiltinName) {
+      await _persistServers(_servers);
+    }
+    // Ensure built-in @AI之家/fetch is present by default
     final builtin = _builtinFetchServerIfMissing();
     if (builtin != null) {
       final next = <McpServerConfig>[..._servers, builtin];
@@ -697,14 +719,14 @@ class McpProvider extends ChangeNotifier {
     final exists = _servers.any(
       (s) =>
           s.transport == McpTransportType.inmemory ||
-          s.name == '@kelivo/fetch' ||
+          s.name == '@AI之家/fetch' ||
           s.id == 'kelivo_fetch',
     );
     if (exists) return null;
     return McpServerConfig(
       id: 'kelivo_fetch',
       enabled: true,
-      name: '@kelivo/fetch',
+      name: '@AI之家/fetch',
       transport: McpTransportType.inmemory,
       tools: const <McpToolConfig>[], // will refresh on connect
     );
@@ -951,7 +973,7 @@ class McpProvider extends ChangeNotifier {
             McpServerConfig(
               id: 'kelivo_fetch',
               enabled: builtinEnabled,
-              name: '@kelivo/fetch',
+              name: '@AI之家/fetch',
               transport: McpTransportType.inmemory,
             ),
           );
@@ -1991,7 +2013,7 @@ class McpProvider extends ChangeNotifier {
         return false;
       }
       final clientConfig = mcp.McpClient.simpleConfig(
-        name: 'Kelivo MCP',
+        name: 'AI之家 MCP',
         version: '1.0.0',
         enableDebugLogging: false,
         requestTimeout: _requestTimeout,
