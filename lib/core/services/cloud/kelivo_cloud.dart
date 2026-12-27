@@ -1,4 +1,5 @@
 const String kelivoCloudHost = 'updates.telebotkit.cc';
+const String kelivoPublicCloudHost = 'updates.open.telebotkit.cc';
 const String kelivoTelebotkitEdgeAuthorization =
     'wO4fP3iM1iU0bC7uH2yF9oS6xD1yL1hK3qD7';
 const String kelivoAccessClientId = String.fromEnvironment(

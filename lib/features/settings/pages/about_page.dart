@@ -5,15 +5,12 @@ import 'package:Kelivo/theme/app_font_weights.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../icons/lucide_adapter.dart';
 import 'package:provider/provider.dart';
 import '../../../core/providers/settings_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/ios_switch.dart';
-import '../../../shared/widgets/qq_group_join_sheet.dart';
 import '../../../shared/widgets/snackbar.dart';
 import '../../../core/services/haptics.dart';
 import 'debug_page.dart';
@@ -66,14 +63,6 @@ class _AboutPageState extends State<AboutPage> {
       _buildNumber = pkg.buildNumber;
       _systemInfo = sys;
     });
-  }
-
-  Future<void> _openUrl(String url) async {
-    final uri = Uri.parse(url);
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      // Fallback: try in-app web view
-      await launchUrl(uri, mode: LaunchMode.platformDefault);
-    }
   }
 
   Future<void> _onAppNameTap() async {
@@ -494,18 +483,18 @@ class _AboutPageState extends State<AboutPage> {
           const SizedBox(height: 12),
 
           const UpdateSettingsSection(),
-          const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-            child: Text(
-              l10n.appUpdateOther,
-              style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+          if (kDebugMode || kProfileMode) ...[
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+              child: Text(
+                l10n.appUpdateOther,
+                style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+              ),
             ),
-          ),
-          // iOS-style list card
-          SectionCard(
-            children: [
-              if (kDebugMode || kProfileMode) ...[
+            // iOS-style list card
+            SectionCard(
+              children: [
                 _iosNavRow(
                   context,
                   icon: Lucide.Code,
@@ -516,23 +505,9 @@ class _AboutPageState extends State<AboutPage> {
                     ),
                   ),
                 ),
-                _iosDivider(context),
               ],
-              _iosNavRowSvgLeading(
-                context,
-                svgAsset: 'assets/icons/tencent-qq.svg',
-                label: l10n.aboutPageJoinQQGroup,
-                onTap: () => showQQGroupJoinSheet(context: context),
-              ),
-              _iosDivider(context),
-              _iosNavRowSvgLeading(
-                context,
-                svgAsset: 'assets/icons/discord.svg',
-                label: l10n.aboutPageJoinDiscord,
-                onTap: () => _openUrl('https://discord.gg/Tb8DyvvV5T'),
-              ),
-            ],
-          ),
+            ),
+          ],
 
           const SizedBox(height: 24),
         ],
@@ -542,17 +517,6 @@ class _AboutPageState extends State<AboutPage> {
 }
 
 // --- iOS-style helpers (mirroring Settings/Display pages) ---
-
-Widget _iosDivider(BuildContext context) {
-  final cs = Theme.of(context).colorScheme;
-  return Divider(
-    height: 6,
-    thickness: 0.6,
-    indent: 54,
-    endIndent: 12,
-    color: cs.outlineVariant.withValues(alpha: 0.18),
-  );
-}
 
 class _AnimatedPressColor extends StatelessWidget {
   const _AnimatedPressColor({
@@ -655,80 +619,6 @@ Widget _iosNavRow(
             child: Row(
               children: [
                 SizedBox(width: 36, child: Icon(icon, size: 20, color: c)),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    label,
-                    style: TextStyle(fontSize: 15, color: c),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                if (detailBuilder != null)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: DefaultTextStyle(
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: cs.onSurface.withValues(alpha: 0.6),
-                      ),
-                      child: detailBuilder(context),
-                    ),
-                  )
-                else if (detailText != null)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: Text(
-                      detailText,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: cs.onSurface.withValues(alpha: 0.6),
-                      ),
-                    ),
-                  ),
-                if (interactive) Icon(Lucide.ChevronRight, size: 16, color: c),
-              ],
-            ),
-          );
-        },
-      );
-    },
-  );
-}
-
-Widget _iosNavRowSvgLeading(
-  BuildContext context, {
-  required String svgAsset,
-  required String label,
-  VoidCallback? onTap,
-  String? detailText,
-  Widget Function(BuildContext ctx)? detailBuilder,
-}) {
-  final cs = Theme.of(context).colorScheme;
-  final interactive = onTap != null;
-  return _TactileRow(
-    onTap: onTap,
-    pressedScale: 1.00,
-    haptics: false,
-    builder: (pressed) {
-      final baseColor = cs.onSurface.withValues(alpha: 0.9);
-      return _AnimatedPressColor(
-        pressed: pressed,
-        base: baseColor,
-        builder: (c) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 36,
-                  child: SvgPicture.asset(
-                    svgAsset,
-                    width: 20,
-                    height: 20,
-                    colorFilter: ColorFilter.mode(c, BlendMode.srcIn),
-                  ),
-                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(

@@ -838,12 +838,6 @@ abstract class AppLocalizations {
   /// **'Statistics'**
   String get settingsPageStatistics;
 
-  /// Settings menu item that opens the documentation website (kelivo.psycheas.top) in a browser.
-  ///
-  /// In en, this message translates to:
-  /// **'Docs'**
-  String get settingsPageDocs;
-
   /// Settings menu item and search destination label opening the log viewer.
   ///
   /// In en, this message translates to:
@@ -3868,42 +3862,6 @@ abstract class AppLocalizations {
   /// **'The chat database on this device was created by a newer version of AI之家 and cannot be opened by this version. Your data has not been changed. Install the latest version of AI之家, then open it again.'**
   String get startupDatabaseUpdateRequiredContent;
 
-  /// Section heading on the update-required screen introducing instructions for users who must stay on an older version.
-  ///
-  /// In en, this message translates to:
-  /// **'If you need an older version'**
-  String get startupDatabaseUpdateRequiredDowngradeTitle;
-
-  /// Introductory paragraph on the update-required screen warning not to delete or overwrite data before backing it up when downgrading.
-  ///
-  /// In en, this message translates to:
-  /// **'This version cannot open the database on this device. If you must keep using an older version, follow the steps below. Do not delete or overwrite the data here until you have a backup.'**
-  String get startupDatabaseUpdateRequiredDowngradeIntro;
-
-  /// First numbered step on the update-required screen: install latest Kelivo and export a backup from Settings → Backup.
-  ///
-  /// In en, this message translates to:
-  /// **'Install and open the latest AI之家, then export a backup from Settings → Backup.'**
-  String get startupDatabaseUpdateRequiredDowngradeStep1;
-
-  /// Second numbered step on the update-required screen; {url} is the conversion tool address inserted into the sentence.
-  ///
-  /// In en, this message translates to:
-  /// **'Open {url} and convert that backup to the older version you want to use.'**
-  String startupDatabaseUpdateRequiredDowngradeStep2(String url);
-
-  /// Third numbered step on the update-required screen: after confirming a backup, install the older version and import the converted backup.
-  ///
-  /// In en, this message translates to:
-  /// **'After you have confirmed the data on this device is backed up, install the older version and import the converted backup.'**
-  String get startupDatabaseUpdateRequiredDowngradeStep3;
-
-  /// Button label on the update-required screen that opens the backup conversion tool URL in a browser.
-  ///
-  /// In en, this message translates to:
-  /// **'Open conversion tool'**
-  String get startupDatabaseUpdateRequiredOpenTool;
-
   /// Snackbar or dialog message shown when a backup restore fails; {error} is the localized error detail.
   ///
   /// In en, this message translates to:
@@ -4366,6 +4324,12 @@ abstract class AppLocalizations {
   /// **'Configuration uploaded to the cloud'**
   String get backupCloudUploaded;
 
+  /// Inline error under the password field when the fixed upload password entered for Upload Config to Cloud is wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password'**
+  String get backupCloudUploadPasswordWrong;
+
   /// Confirmation dialog title shown before downloading and applying the cloud configuration.
   ///
   /// In en, this message translates to:
@@ -4408,34 +4372,10 @@ abstract class AppLocalizations {
   /// **'Cloud configuration operation failed: {reason}'**
   String backupCloudFailed(Object reason);
 
-  /// Section or option label for importing data from other apps in the backup settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Import from Other Apps'**
-  String get backupPageImportFromOtherApps;
-
-  /// Subtitle of Import from Other Apps in Local Backup. List every supported app by its product name and explain that the official toolbox converts the file privately in the browser.
-  ///
-  /// In en, this message translates to:
-  /// **'Newer Chatbox and Cherry Studio 2.x backups, plus ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat, and LobeChat. Converts locally in your browser into a AI之家 backup; the file is not uploaded.'**
-  String get backupPageImportFromOtherAppsSubtitle;
-
-  /// Action in the backup import failure dialog and notification. Opens the official Kelivo conversion toolbox in the system browser.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Toolbox'**
-  String get backupPageOpenImportToolbox;
-
-  /// Notification when the system browser cannot open the import toolbox. Show its complete address {url} so the user can open it manually.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t open the browser. Open this URL yourself: {url}'**
-  String backupPageImportToolboxOpenFailed(String url);
-
   /// Explanation above Merge in the local backup import mode dialog when the file is a toolbox chat import. The user can merge or cancel.
   ///
   /// In en, this message translates to:
-  /// **'This file was converted by the official toolbox. It will be merged into your existing data and will not replace chats or assistants already on this device.'**
+  /// **'This file was converted by the toolbox. It will be merged into your existing data and will not replace chats or assistants already on this device.'**
   String get backupPageToolboxImportMergeOnlyHint;
 
   /// Status text indicating a feature or option is not yet supported.
@@ -4600,16 +4540,16 @@ abstract class AppLocalizations {
   /// **'Import from Cherry Studio'**
   String get backupPageImportFromCherryStudio;
 
-  /// Shown in the import progress dialog and notification for a Cherry Studio 2.x backup. {version} is the file format version. Refer to the official browser toolbox and the Import Backup File and Merge actions in the app.
+  /// Shown in the import progress dialog and notification for a Cherry Studio 2.x backup. {version} is the file format version. Refer to converting to a AI之家 backup and the Import Backup File and Merge actions in the app.
   ///
   /// In en, this message translates to:
-  /// **'This is a Cherry Studio 2.x backup (format version {version}) and can’t be imported in the app directly. Convert it with the official toolbox into a AI之家 backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.'**
+  /// **'This is a Cherry Studio 2.x backup (format version {version}) and can’t be imported in the app directly. Convert it to a AI之家 backup first, then use Import Backup File and choose Merge.'**
   String backupPageCherryStudioUnsupportedBackupVersion(String version);
 
-  /// Shown in the import progress dialog and notification for an unsupported Chatbox backup. {version} is the file format version. Refer to the official browser toolbox and the Import Backup File and Merge actions in the app.
+  /// Shown in the import progress dialog and notification for an unsupported Chatbox backup. {version} is the file format version. Refer to converting to a AI之家 backup and the Import Backup File and Merge actions in the app.
   ///
   /// In en, this message translates to:
-  /// **'This is a newer Chatbox backup (format version {version}) and can’t be imported in the app directly. Convert it with the official toolbox into a AI之家 backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.'**
+  /// **'This is a newer Chatbox backup (format version {version}) and can’t be imported in the app directly. Convert it to a AI之家 backup first, then use Import Backup File and choose Merge.'**
   String backupPageChatboxUnsupportedBackupVersion(String version);
 
   /// Button label and task title for importing data from a Chatbox backup.
@@ -10921,12 +10861,6 @@ abstract class AppLocalizations {
   /// **'Open-source AI Assistant'**
   String get aboutPageAppDescription;
 
-  /// Placeholder text shown when no QQ group is available.
-  ///
-  /// In en, this message translates to:
-  /// **'No QQ group yet'**
-  String get aboutPageNoQQGroup;
-
   /// Label for the version info row on the about page.
   ///
   /// In en, this message translates to:
@@ -10992,54 +10926,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other ({os})'**
   String aboutPagePlatformOther(String os);
-
-  /// Row label linking to the Kelivo official website.
-  ///
-  /// In en, this message translates to:
-  /// **'Website'**
-  String get aboutPageWebsite;
-
-  /// Row label linking to the Kelivo GitHub repository.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub'**
-  String get aboutPageGithub;
-
-  /// Row label linking to the project's license file.
-  ///
-  /// In en, this message translates to:
-  /// **'License'**
-  String get aboutPageLicense;
-
-  /// Row label that opens a sheet with QQ group join links.
-  ///
-  /// In en, this message translates to:
-  /// **'Join our QQ Group'**
-  String get aboutPageJoinQQGroup;
-
-  /// Name of the first QQ group entry in the join sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'AI之家 Group 1'**
-  String get aboutPageQQGroupOne;
-
-  /// Name of the second QQ group entry in the join sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'AI之家 Group 2'**
-  String get aboutPageQQGroupTwo;
-
-  /// Name of the third QQ group entry in the join sheet.
-  ///
-  /// In en, this message translates to:
-  /// **'AI之家 Group 3'**
-  String get aboutPageQQGroupThree;
-
-  /// Row label linking to the Kelivo Discord server invite.
-  ///
-  /// In en, this message translates to:
-  /// **'Join us on Discord'**
-  String get aboutPageJoinDiscord;
 
   /// Toggle label in display settings controlling whether the user avatar is shown.
   ///
@@ -35765,16 +35651,10 @@ abstract class AppLocalizations {
   /// **'Update'**
   String get appUpdateUpdate;
 
-  /// iOS update card subtitle.
+  /// Update card subtitle when the update is available as a manual download.
   ///
   /// In en, this message translates to:
-  /// **'Update in the App Store'**
-  String get appUpdateStoreHint;
-
-  /// Update card subtitle when the user can download an installer from the official Kelivo website.
-  ///
-  /// In en, this message translates to:
-  /// **'Update from the AI之家 website'**
+  /// **'Update available for manual download'**
   String get appUpdateReleaseHint;
 
   /// Sidebar title with the version currently being downloaded.
@@ -35885,12 +35765,6 @@ abstract class AppLocalizations {
   /// **'Download and install'**
   String get appUpdateDownloadInstall;
 
-  /// iOS primary button to open the store listing.
-  ///
-  /// In en, this message translates to:
-  /// **'Update in the App Store'**
-  String get appUpdateStore;
-
   /// Dismiss update details while downloading continues.
   ///
   /// In en, this message translates to:
@@ -35921,10 +35795,10 @@ abstract class AppLocalizations {
   /// **'Resume download'**
   String get appUpdateResumeDownload;
 
-  /// Update details button that opens the official Kelivo downloads page for a manual download.
+  /// Update details button that opens the manual installer download.
   ///
   /// In en, this message translates to:
-  /// **'Download from the AI之家 website'**
+  /// **'Download installer manually'**
   String get appUpdateReleaseLink;
 
   /// Heading explaining that a downloaded package needs manual installation.
@@ -36046,12 +35920,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What’s new in AI之家 {version}'**
   String appUpdateNotes(String version);
-
-  /// Post-update notes link to the release on GitHub.
-  ///
-  /// In en, this message translates to:
-  /// **'See full release on GitHub'**
-  String get appUpdateAllNotes;
 
   /// Close notes after a successful update.
   ///

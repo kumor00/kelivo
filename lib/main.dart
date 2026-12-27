@@ -1309,13 +1309,7 @@ class MyApp extends StatelessWidget {
                     },
                   );
                 }
-                await updates.checkForUpdates(
-                  country: WidgetsBinding
-                      .instance
-                      .platformDispatcher
-                      .locale
-                      .countryCode,
-                );
+                await updates.checkForUpdates();
               } catch (e) {
                 debugPrint('Update initialization: $e');
               }

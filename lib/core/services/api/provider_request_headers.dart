@@ -4,8 +4,8 @@ import 'package:uuid/uuid.dart';
 import '../../models/provider_oauth.dart';
 import '../../providers/settings_provider.dart';
 
-const String _openRouterAppReferer = 'https://github.com/Chevey339/kelivo';
-const String _openRouterAppTitle = 'Kelivo';
+const String _openRouterAppReferer = 'https://updates.open.telebotkit.cc';
+const String _openRouterAppTitle = 'AI之家';
 const String _openRouterAppCategories = 'general-chat';
 
 /// Resolve once per generation, before retries and tool follow-up rounds.

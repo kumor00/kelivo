@@ -9,11 +9,9 @@ import '../../../core/services/backup/backup_task_progress.dart';
 import '../../../icons/lucide_adapter.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/utils/backup_progress_text.dart';
-import '../../../shared/widgets/ios_tile_button.dart';
 import '../../../shared/widgets/task_progress_dialog.dart';
 import '../../settings/widgets/custom_theme_widgets.dart';
 import '../backup_restore_error_message.dart';
-import '../import_toolbox_link.dart';
 
 final class BackupTaskHandle {
   BackupTaskHandle({required this.cancelToken, required this._progress});
@@ -172,7 +170,7 @@ class _BackupProgressDialogHostState<T>
   var _started = false;
   var _detached = false;
   Object? _error;
-  BackupTaskFailure? _failure;
+  String? _failure;
   var _errorCopied = false;
   late T _completedValue;
 
@@ -286,9 +284,7 @@ class _BackupProgressDialogHostState<T>
 
   Future<void> _copyError(String phaseLabel) async {
     await Clipboard.setData(
-      ClipboardData(
-        text: '${widget.title}\n$phaseLabel\n\n${_failure!.message}',
-      ),
+      ClipboardData(text: '${widget.title}\n$phaseLabel\n\n$_failure'),
     );
     if (!mounted) return;
     setState(() => _errorCopied = true);
@@ -337,14 +333,7 @@ class _BackupProgressDialogHostState<T>
           acknowledgeLabel: l10n.commonClose,
           onBackground: widget.backgroundLabel == null ? null : _background,
           backgroundLabel: widget.backgroundLabel,
-          errorMessage: _failure?.message,
-          errorAction: _failure?.showToolbox == true
-              ? IosTileButton(
-                  icon: Lucide.ExternalLink,
-                  label: l10n.backupPageOpenImportToolbox,
-                  onTap: () => openImportToolbox(context),
-                )
-              : null,
+          errorMessage: _failure,
           warningMessage: warning
               ? widget.handle._skippedEntries.join('\n')
               : null,

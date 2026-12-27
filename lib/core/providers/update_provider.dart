@@ -214,7 +214,7 @@ class UpdateProvider extends ChangeNotifier {
     phase = UpdatePhase.available;
   }
 
-  Future<void> checkForUpdates({bool manual = false, String? country}) async {
+  Future<void> checkForUpdates({bool manual = false}) async {
     try {
       await initialize();
     } catch (e) {
@@ -235,11 +235,7 @@ class UpdateProvider extends ChangeNotifier {
     check = UpdateCheck.checking;
     _notify();
     try {
-      final result = await source.check(
-        platform,
-        currentVersion,
-        country: country,
-      );
+      final result = await source.check(platform, currentVersion);
       if (_disposed || revision != _actionRevision) return;
       final info = result.available;
       if (info == null ||
@@ -433,13 +429,10 @@ class UpdateProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> openInstalledRelease() =>
-      _openLink(UpdateManifest.releasePage(currentVersion));
-
-  Future<void> openRelease({bool store = false}) async {
-    openFailed = !await _openLink(
-      store ? UpdateManifest.appStore : UpdateManifest.downloadPage,
-    );
+  Future<void> openRelease() async {
+    final name = release?.filename(platform);
+    openFailed =
+        name == null || !await _openLink(UpdateManifest.manualDownload(name));
     _notify();
   }
 

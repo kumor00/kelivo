@@ -19,43 +19,28 @@ void useTallSurface(WidgetTester tester) {
 
 void main() {
   testWidgets(
-    'explains how to stay on an older version without touching data',
+    'explains that updating the app is required without external tool links',
     (tester) async {
       useTallSurface(tester);
-      var toolOpens = 0;
       await tester.pumpWidget(
         wrap(
-          UpdateRequiredScreen(
-            diagnosticCode: 'database_schema_too_new',
-            openConversionTool: () async => toolOpens++,
-          ),
+          const UpdateRequiredScreen(diagnosticCode: 'database_schema_too_new'),
         ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Update Kelivo to continue'), findsOneWidget);
-      expect(find.text('If you need an older version'), findsOneWidget);
+      expect(find.text('Update AI之家 to continue'), findsOneWidget);
+      expect(find.text('If you need an older version'), findsNothing);
       expect(
         find.textContaining('export a backup from Settings'),
-        findsOneWidget,
+        findsNothing,
       );
-      expect(
-        find.textContaining(UpdateRequiredScreen.conversionToolUrl),
-        findsWidgets,
-      );
-      expect(
-        find.textContaining('install the older version and import'),
-        findsOneWidget,
-      );
-      expect(find.text('Open conversion tool'), findsOneWidget);
+      expect(find.textContaining('kelivo.psycheas.top'), findsNothing);
+      expect(find.text('Open conversion tool'), findsNothing);
       expect(
         find.textContaining('Diagnostic code: database_schema_too_new'),
         findsOneWidget,
       );
-
-      await tester.tap(find.text('Open conversion tool'));
-      await tester.pump();
-      expect(toolOpens, 1);
     },
   );
 }

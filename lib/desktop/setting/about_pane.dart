@@ -4,10 +4,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../icons/lucide_adapter.dart' as lucide;
 import '../../l10n/app_localizations.dart';
@@ -15,7 +13,6 @@ import '../../core/providers/settings_provider.dart';
 import '../../core/services/haptics.dart';
 import '../../features/settings/pages/debug_page.dart';
 import '../../features/dev/pages/markdown_playground_page.dart';
-import '../../shared/widgets/qq_group_join_sheet.dart';
 import '../../shared/widgets/snackbar.dart';
 import '../../theme/app_font_weights.dart';
 
@@ -70,17 +67,6 @@ class _DesktopAboutPaneState extends State<DesktopAboutPane> {
         _systemInfo = Platform.operatingSystem;
         _infoLoadState = _InfoLoadState.failed;
       });
-    }
-  }
-
-  Future<void> _openUrl(String url) async {
-    final uri = Uri.parse(url);
-    try {
-      if (!await launchUrl(uri, mode: LaunchMode.platformDefault)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
-      }
-    } catch (_) {
-      await launchUrl(uri);
     }
   }
 
@@ -185,12 +171,11 @@ class _DesktopAboutPaneState extends State<DesktopAboutPane> {
               const SizedBox(height: 16),
 
               const UpdateSettingsSection(),
-              const SizedBox(height: 16),
-              // Info and links
-              _DeskCard(
-                title: l10n.appUpdateOther,
-                children: [
-                  if (kDebugMode || kProfileMode) ...[
+              if (kDebugMode || kProfileMode) ...[
+                const SizedBox(height: 16),
+                _DeskCard(
+                  title: l10n.appUpdateOther,
+                  children: [
                     _DeskNavRow(
                       icon: lucide.Lucide.Code,
                       label: l10n.markdownPlaygroundTitle,
@@ -200,21 +185,9 @@ class _DesktopAboutPaneState extends State<DesktopAboutPane> {
                         ),
                       ),
                     ),
-                    const _DeskRowDivider(),
                   ],
-                  _DeskNavRowSvg(
-                    svgAsset: 'assets/icons/tencent-qq.svg',
-                    label: l10n.aboutPageJoinQQGroup,
-                    onTap: () => showQQGroupJoinSheet(context: context),
-                  ),
-                  const _DeskRowDivider(),
-                  _DeskNavRowSvg(
-                    svgAsset: 'assets/icons/discord.svg',
-                    label: l10n.aboutPageJoinDiscord,
-                    onTap: () => _openUrl('https://discord.gg/Tb8DyvvV5T'),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ],
           ),
         ),
@@ -368,24 +341,6 @@ class _DeskCard extends StatelessWidget {
   }
 }
 
-class _DeskRowDivider extends StatelessWidget {
-  const _DeskRowDivider();
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      child: Divider(
-        height: 1,
-        thickness: 0.5,
-        indent: 8,
-        endIndent: 8,
-        color: cs.outlineVariant.withValues(alpha: 0.12),
-      ),
-    );
-  }
-}
-
 class _DeskNavRow extends StatefulWidget {
   const _DeskNavRow({
     required this.icon,
@@ -430,79 +385,6 @@ class _DeskNavRowState extends State<_DeskNavRow> {
                   widget.icon,
                   size: 18,
                   color: cs.onSurface.withValues(alpha: 0.92),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  widget.label,
-                  style: TextStyle(
-                    fontSize: 14.5,
-                    color: cs.onSurface.withValues(alpha: 0.92),
-                  ),
-                ),
-              ),
-              Icon(
-                lucide.Lucide.ChevronRight,
-                size: 16,
-                color: cs.onSurface.withValues(alpha: 0.6),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _DeskNavRowSvg extends StatefulWidget {
-  const _DeskNavRowSvg({
-    required this.svgAsset,
-    required this.label,
-    required this.onTap,
-  });
-  final String svgAsset;
-  final String label;
-  final VoidCallback onTap;
-  @override
-  State<_DeskNavRowSvg> createState() => _DeskNavRowSvgState();
-}
-
-class _DeskNavRowSvgState extends State<_DeskNavRowSvg> {
-  bool _hover = false;
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final hoverBg = cs.onSurface.withValues(alpha: isDark ? 0.06 : 0.05);
-    final bg = _hover ? hoverBg : Colors.transparent;
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 26,
-                child: SvgPicture.asset(
-                  widget.svgAsset,
-                  colorFilter: ColorFilter.mode(
-                    cs.onSurface.withValues(alpha: 0.92),
-                    BlendMode.srcIn,
-                  ),
-                  width: 18,
-                  height: 18,
                 ),
               ),
               const SizedBox(width: 10),

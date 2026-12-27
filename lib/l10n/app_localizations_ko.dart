@@ -413,9 +413,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsPageStatistics => '통계';
 
   @override
-  String get settingsPageDocs => '문서';
-
-  @override
   String get settingsPageLogs => '로그';
 
   @override
@@ -2030,29 +2027,6 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 기기의 채팅 데이터베이스는 더 새로운 버전의 AI之家에서 생성되어 현재 버전에서는 열 수 없습니다. 데이터는 변경되지 않았습니다. 최신 버전의 AI之家를 설치한 후 다시 열어 주세요.';
 
   @override
-  String get startupDatabaseUpdateRequiredDowngradeTitle => '이전 버전이 필요한 경우';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeIntro =>
-      '현재 버전은 이 기기의 데이터베이스를 열 수 없습니다. 이전 버전을 계속 사용해야 한다면 아래 단계를 따르세요. 백업이 완료되기 전까지는 여기의 데이터를 삭제하거나 덮어쓰지 마세요.';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      '최신 버전의 AI之家를 설치하고 열어서 설정 → 백업에서 백업 파일을 내보내세요.';
-
-  @override
-  String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
-    return '$url을(를) 열고 해당 백업을 사용하려는 이전 버전으로 변환하세요.';
-  }
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep3 =>
-      '이 기기의 데이터가 백업되었음을 확인한 후 이전 버전을 설치하고 변환된 백업을 가져오세요.';
-
-  @override
-  String get startupDatabaseUpdateRequiredOpenTool => '변환 도구 열기';
-
-  @override
   String backupPageRestoreFailedMessage(String error) {
     return '복원 실패: $error';
   }
@@ -2317,6 +2291,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupCloudUploaded => '설정이 클라우드에 업로드되었습니다';
 
   @override
+  String get backupCloudUploadPasswordWrong => '비밀번호가 올바르지 않습니다';
+
+  @override
   String get backupCloudDownloadConfirmTitle => '클라우드 설정을 다운로드할까요?';
 
   @override
@@ -2341,23 +2318,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get backupPageImportFromOtherApps => '다른 앱에서 가져오기';
-
-  @override
-  String get backupPageImportFromOtherAppsSubtitle =>
-      '최신 Chatbox 및 Cherry Studio 2.x 백업과 ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat, LobeChat을 지원합니다. 브라우저에서 로컬로 AI之家 백업으로 변환하며 파일은 업로드되지 않습니다.';
-
-  @override
-  String get backupPageOpenImportToolbox => '도구 상자 열기';
-
-  @override
-  String backupPageImportToolboxOpenFailed(String url) {
-    return '브라우저를 열 수 없습니다. 다음 URL을 직접 여세요: $url';
-  }
-
-  @override
   String get backupPageToolboxImportMergeOnlyHint =>
-      '공식 도구 상자에서 변환된 파일입니다. 기존 데이터에 병합되며 이 기기에 이미 있는 채팅과 어시스턴트를 대체하지 않습니다.';
+      '도구 상자에서 변환된 파일입니다. 기존 데이터에 병합되며 이 기기에 이미 있는 채팅과 어시스턴트를 대체하지 않습니다.';
 
   @override
   String get backupPageNotSupportedYet => '아직 지원되지 않음';
@@ -2445,12 +2407,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return 'Cherry Studio 2.x 백업(형식 버전 $version)으로, 앱에서 직접 가져올 수 없습니다. 공식 도구 상자에서 AI之家 백업으로 변환한 뒤 \'백업 파일 가져오기\'에서 \'병합\'을 선택하세요. 변환은 브라우저에서 로컬로 이루어지며 파일은 업로드되지 않습니다.';
+    return 'Cherry Studio 2.x 백업(형식 버전 $version)으로, 앱에서 직접 가져올 수 없습니다. 먼저 AI之家 백업으로 변환한 뒤 \'백업 파일 가져오기\'에서 \'병합\'을 선택하세요.';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return '최신 Chatbox 백업(형식 버전 $version)으로, 앱에서 직접 가져올 수 없습니다. 공식 도구 상자에서 AI之家 백업으로 변환한 뒤 \'백업 파일 가져오기\'에서 \'병합\'을 선택하세요. 변환은 브라우저에서 로컬로 이루어지며 파일은 업로드되지 않습니다.';
+    return '최신 Chatbox 백업(형식 버전 $version)으로, 앱에서 직접 가져올 수 없습니다. 먼저 AI之家 백업으로 변환한 뒤 \'백업 파일 가져오기\'에서 \'병합\'을 선택하세요.';
   }
 
   @override
@@ -5912,9 +5874,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aboutPageAppDescription => '오픈소스 AI 어시스턴트';
 
   @override
-  String get aboutPageNoQQGroup => '아직 QQ 그룹이 없습니다';
-
-  @override
   String get aboutPageVersion => '버전';
 
   @override
@@ -5950,30 +5909,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String aboutPagePlatformOther(String os) {
     return '기타 ($os)';
   }
-
-  @override
-  String get aboutPageWebsite => '웹사이트';
-
-  @override
-  String get aboutPageGithub => 'GitHub';
-
-  @override
-  String get aboutPageLicense => '라이선스';
-
-  @override
-  String get aboutPageJoinQQGroup => 'QQ 그룹 참여';
-
-  @override
-  String get aboutPageQQGroupOne => 'AI之家 1그룹';
-
-  @override
-  String get aboutPageQQGroupTwo => 'AI之家 2그룹';
-
-  @override
-  String get aboutPageQQGroupThree => 'AI之家 3그룹';
-
-  @override
-  String get aboutPageJoinDiscord => 'Discord에서 참여하기';
 
   @override
   String get displaySettingsPageShowUserAvatarTitle => '사용자 아바타 표시';
@@ -19992,10 +19927,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appUpdateUpdate => '업데이트';
 
   @override
-  String get appUpdateStoreHint => 'App Store에서 업데이트';
-
-  @override
-  String get appUpdateReleaseHint => 'AI之家 웹사이트에서 업데이트';
+  String get appUpdateReleaseHint => '수동으로 업데이트 다운로드 가능';
 
   @override
   String appUpdateDownloading(String version) {
@@ -20064,9 +19996,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appUpdateDownloadInstall => '다운로드 및 설치';
 
   @override
-  String get appUpdateStore => 'App Store에서 업데이트';
-
-  @override
   String get appUpdateBackground => '백그라운드에서 계속';
 
   @override
@@ -20084,7 +20013,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appUpdateResumeDownload => '다운로드 계속';
 
   @override
-  String get appUpdateReleaseLink => 'AI之家 웹사이트에서 다운로드';
+  String get appUpdateReleaseLink => '설치 파일 수동 다운로드';
 
   @override
   String get appUpdateManual => '자동 설치를 사용할 수 없음';
@@ -20163,9 +20092,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String appUpdateNotes(String version) {
     return 'AI之家 $version의 새로운 기능';
   }
-
-  @override
-  String get appUpdateAllNotes => 'GitHub에서 전체 릴리스 보기';
 
   @override
   String get appUpdateDone => '확인';

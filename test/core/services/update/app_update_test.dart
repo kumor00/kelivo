@@ -208,9 +208,10 @@ void main() {
           'Kelivo-1.3.7+89-NoImpeller-$arch.AppImage',
         );
       }
-      for (final t in [UpdateTarget.appStore, UpdateTarget.releasePage]) {
-        expect(release.filename(UpdatePlatform(t)), isNull);
-      }
+      expect(
+        release.filename(const UpdatePlatform(UpdateTarget.releasePage)),
+        isNull,
+      );
       expect(urls.map((u) => u.scheme), ['https']);
       expect(urls.single.host, kelivoCloudHost);
       expect(urls.single.pathSegments, [
@@ -219,37 +220,6 @@ void main() {
         'v1.3.7',
         'Kelivo_macos_1.3.7+89.dmg',
       ]);
-    },
-  );
-  test(
-    'store approval and manual release must agree; equal versions never install',
-    () async {
-      var store = '1.3.6';
-      final adapter = _Adapter(
-        (o) => body(
-          jsonEncode(
-            o.uri.host == 'itunes.apple.com'
-                ? {
-                    'results': [
-                      {'version': store},
-                    ],
-                  }
-                : manifestJson,
-          ),
-        ),
-      );
-      final source = UpdateSource(_network(adapter));
-      const platform = UpdatePlatform(UpdateTarget.appStore);
-      final pending = await source.check(platform, '1.3.5');
-      expect(pending.available, isNull);
-      expect(pending.current, isNull);
-      store = '1.3.7';
-      expect((await source.check(platform, '1.3.5')).available!.version, store);
-      final count = adapter.requests.length;
-      final same = await source.check(platform, '1.3.7');
-      expect(same.available, isNull);
-      expect(same.current!.version, store);
-      expect(adapter.requests.length, count + 1);
     },
   );
   test(
@@ -472,15 +442,8 @@ void main() {
       version('1.3.7');
       final adapter = _Adapter((_) => body(jsonEncode(manifestJson)));
       final http = _network(adapter);
-      final installer = _LinuxInstaller()..canOpenLink = false;
-      final first = _macUpdate(http, temp, installer: installer);
+      final first = _macUpdate(http, temp);
       await first.initialize();
-      expect(await first.openInstalledRelease(), isFalse);
-      expect(first.openFailed, isFalse);
-      expect(
-        installer.link.toString(),
-        'https://github.com/Chevey339/kelivo/releases/tag/v1.3.7',
-      );
       expect(adapter.requests, isEmpty);
       await first.checkForUpdates(manual: true);
       expect(first.check, UpdateCheck.current);
@@ -603,7 +566,7 @@ void main() {
       await u.openRelease();
       expect(
         installer.link.toString(),
-        'https://kelivo.psycheas.top/downloads',
+        'https://updates.open.telebotkit.cc/kelivo/dl/Kelivo_linux_1.3.7+89_arm64.deb',
       );
       mirrored = true;
       await u.checkForUpdates(manual: true);

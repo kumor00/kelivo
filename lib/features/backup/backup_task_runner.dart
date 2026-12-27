@@ -22,7 +22,6 @@ import 'forward_compat_consent_dialog.dart';
 import 'widgets/backup_encryption_tile.dart';
 import '../../shared/widgets/snackbar.dart';
 import 'backup_restore_error_message.dart';
-import 'import_toolbox_link.dart';
 import 'widgets/backup_progress_dialog.dart';
 
 Future<bool> runBackupTask(
@@ -72,15 +71,7 @@ Future<bool> runBackupTask(
       result.error!,
       errorMessage: errorMessage,
     );
-    showAppSnackBar(
-      context,
-      message: failure.message,
-      type: NotificationType.error,
-      actionLabel: failure.showToolbox
-          ? l10n.backupPageOpenImportToolbox
-          : null,
-      onAction: failure.showToolbox ? () => openImportToolbox(context) : null,
-    );
+    showAppSnackBar(context, message: failure, type: NotificationType.error);
     return false;
   }
   if (onSuccess != null) {

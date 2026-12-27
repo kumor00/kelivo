@@ -32,7 +32,6 @@ import '../../../core/services/backup/cherry_importer.dart';
 import '../../../core/services/backup/chatbox_importer.dart';
 import '../../../core/services/backup/import_toolbox.dart';
 import '../backup_restore_error_message.dart';
-import '../import_toolbox_link.dart';
 import '../forward_compat_consent_dialog.dart';
 import '../backup_restart_dialog.dart';
 import '../widgets/backup_reminder_helpers.dart';
@@ -1201,14 +1200,6 @@ class _BackupPageState extends State<BackupPage> {
             icon: Lucide.Box,
             label: l10n.backupPageImportFromChatbox,
             onTap: busy ? null : () => _doImportChatbox(context),
-          ),
-          _iosDivider(context),
-          _iosNavRow(
-            context,
-            icon: Lucide.ExternalLink,
-            label: l10n.backupPageImportFromOtherApps,
-            subtitle: l10n.backupPageImportFromOtherAppsSubtitle,
-            onTap: () => openImportToolbox(context),
           ),
         ],
       ),

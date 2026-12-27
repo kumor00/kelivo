@@ -14,13 +14,12 @@ enum UpdateTarget {
   linuxRpm,
   linuxTarGz,
   android,
-  appStore,
   releasePage;
 
   bool get isLinuxManualPackage =>
       this == linuxDeb || this == linuxRpm || this == linuxTarGz;
 
-  bool get external => this == appStore || this == releasePage;
+  bool get external => this == releasePage;
 }
 
 class UpdatePlatform {
@@ -38,7 +37,7 @@ class UpdatePlatform {
 
   static Future<UpdatePlatform> detect() async {
     const skia = bool.fromEnvironment('KELIVO_NO_IMPELLER');
-    if (Platform.isIOS) return const UpdatePlatform(UpdateTarget.appStore);
+    if (Platform.isIOS) return const UpdatePlatform(UpdateTarget.releasePage);
     if (Platform.isMacOS) {
       return const UpdatePlatform(UpdateTarget.macos, noImpeller: skia);
     }
@@ -225,14 +224,12 @@ class UpdateManifest {
       UpdateTarget.linuxRpm => 'Kelivo_linux_$id$suffix.rpm',
       UpdateTarget.linuxTarGz => 'Kelivo_linux_$id$suffix.tar.gz',
       UpdateTarget.android => 'Kelivo_android_${id}_${platform.arch}.apk',
-      UpdateTarget.appStore || UpdateTarget.releasePage => null,
+      UpdateTarget.releasePage => null,
     };
   }
 
-  static Uri releasePage(String version) =>
-      Uri.https('github.com', '/Chevey339/kelivo/releases/tag/v$version');
-  static final downloadPage = Uri.https('kelivo.psycheas.top', '/downloads');
-  static final appStore = Uri.https('apps.apple.com', '/app/id6752122930');
+  static Uri manualDownload(String filename) =>
+      Uri.https(kelivoPublicCloudHost, '/kelivo/dl/$filename');
   List<Uri> packageUrls(UpdatePlatform platform) {
     final name = filename(platform);
     if (name == null) return const [];

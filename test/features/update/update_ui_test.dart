@@ -55,7 +55,7 @@ class _Update extends UpdateProvider {
     check = UpdateCheck.found;
     total = 6000000;
   }
-  bool storeOpened = false, forced = false;
+  bool forced = false;
   String? openedVersion;
   int installs = 0, downloads = 0;
   void setPhase(UpdatePhase p) {
@@ -64,7 +64,7 @@ class _Update extends UpdateProvider {
   }
 
   @override
-  Future<void> checkForUpdates({bool manual = false, String? country}) async {
+  Future<void> checkForUpdates({bool manual = false}) async {
     check = UpdateCheck.current;
     phase = UpdatePhase.idle;
     notifyListeners();
@@ -80,15 +80,8 @@ class _Update extends UpdateProvider {
   @override
   void cancelDownload() => setPhase(UpdatePhase.available);
   @override
-  Future<void> openRelease({bool store = false}) async {
-    storeOpened = store;
+  Future<void> openRelease() async {
     openedVersion = release?.version;
-  }
-
-  @override
-  Future<bool> openInstalledRelease() async {
-    openedVersion = currentVersion;
-    return true;
   }
 
   @override
@@ -133,11 +126,7 @@ Future<void> _pumpUpdate(
       ],
       child: MaterialApp(
         theme: ThemeData(
-          platform: desktop
-              ? TargetPlatform.macOS
-              : u.platform.target == UpdateTarget.appStore
-              ? TargetPlatform.iOS
-              : TargetPlatform.android,
+          platform: desktop ? TargetPlatform.macOS : TargetPlatform.android,
         ),
         locale: locale,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -298,9 +287,9 @@ void main() {
   }
 
   testWidgets(
-    'small sheets keep the store action in reach while reading long notes with large text',
+    'small sheets keep the download action in reach while reading long notes with large text',
     (t) async {
-      final u = _Update(UpdateTarget.appStore);
+      final u = _Update(UpdateTarget.android);
       await _pumpUpdate(t, u, desktop: false);
       t.view.physicalSize = const Size(390, 380);
       t.platformDispatcher.textScaleFactorTestValue = 1.8;
@@ -308,10 +297,12 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('New version 1.3.7'));
       await t.pumpAndSettle();
-      final store = find.text(
-        AppLocalizations.of(t.element(find.text('AI之家 1.3.7')))!.appUpdateStore,
+      final download = find.text(
+        AppLocalizations.of(
+          t.element(find.text('AI之家 1.3.7')),
+        )!.appUpdateDownloadInstall,
       );
-      expect(store.hitTestable(), findsOneWidget);
+      expect(download.hitTestable(), findsOneWidget);
       await t.scrollUntilVisible(
         find.text('Release note 39'),
         165,
@@ -319,9 +310,9 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.text('Release note 39').hitTestable(), findsOneWidget);
-      await t.tap(store.hitTestable());
+      await t.tap(download.hitTestable());
       await t.pumpAndSettle();
-      expect(u.storeOpened, isTrue);
+      expect(u.downloads, 1);
     },
   );
 
@@ -389,16 +380,14 @@ void main() {
       expect(u.installs, 1);
       u.setPhase(UpdatePhase.failed);
       await t.pumpAndSettle();
-      expect(find.text('Download from the AI之家 website'), findsOneWidget);
+      expect(find.text('Download installer manually'), findsOneWidget);
       await t.tap(find.text('Resume download'));
       await t.pumpAndSettle();
       expect(u.downloads, 1);
     },
   );
-  testWidgets('iOS opens the store from the mobile sheet with Chinese notes', (
-    t,
-  ) async {
-    final u = _Update(UpdateTarget.appStore);
+  testWidgets('Android opens the details sheet with Chinese notes', (t) async {
+    final u = _Update(UpdateTarget.android);
     await _pumpUpdate(
       t,
       u,
@@ -409,10 +398,9 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('中文更新说明'), findsOneWidget);
     final l = AppLocalizations.of(t.element(find.text('中文更新说明')))!;
-    await t.tap(find.text(l.appUpdateStore));
+    await t.tap(find.text(l.appUpdateDownloadInstall));
     await t.pumpAndSettle();
-    expect(u.storeOpened, true);
-    expect(u.downloads, 0);
+    expect(u.downloads, 1);
   });
   testWidgets(
     'Android permission explanation can be dismissed and granted before handing off',
@@ -451,10 +439,7 @@ void main() {
         desktop: false,
       );
       expect(find.text('Could not reach the update server'), findsOneWidget);
-      expect(find.byTooltip('See full release on GitHub'), findsOneWidget);
-      await t.tap(find.text('What’s new'));
-      await t.pumpAndSettle();
-      expect(u.openedVersion, '1.3.6');
+      expect(find.text('What’s new'), findsNothing);
       expect(u.check, UpdateCheck.failed);
       await t.tap(find.text('Retry'));
       await t.pumpAndSettle();
@@ -469,7 +454,7 @@ void main() {
         final settings = SettingsProvider(createBusinessTestPreferences());
         await settings.loaded;
         addTearDown(settings.dispose);
-        final u = _Update(desktop ? UpdateTarget.macos : UpdateTarget.appStore);
+        final u = _Update(desktop ? UpdateTarget.macos : UpdateTarget.android);
         u.installed = u.release;
         u.currentVersion = u.installed!.version;
         u.release = null;
@@ -499,7 +484,6 @@ void main() {
           lessThan(t.getTopLeft(find.byType(UpdateSettingsSection)).dy),
         );
         expect(find.text(l.appUpdateNotes('1.3.7')), findsNothing);
-        expect(find.byTooltip(l.appUpdateAllNotes), findsNothing);
         if (desktop) expect(find.text(l.appUpdateLatest), findsOneWidget);
         for (var i = 0; i < 2; i++) {
           await t.tap(notes);
@@ -523,7 +507,7 @@ void main() {
         final settings = SettingsProvider(createBusinessTestPreferences());
         await settings.loaded;
         addTearDown(settings.dispose);
-        final u = _Update(desktop ? UpdateTarget.macos : UpdateTarget.appStore)
+        final u = _Update(desktop ? UpdateTarget.macos : UpdateTarget.android)
           ..lastCheck = DateTime.now().subtract(const Duration(minutes: 10));
         await _pumpUpdate(
           t,
@@ -581,9 +565,8 @@ void main() {
       u.setPhase(UpdatePhase.idle);
       await t.pumpAndSettle();
       expect(find.text('What’s new in AI之家 1.3.7'), findsOneWidget);
-      await t.tap(find.text('See full release on GitHub'));
-      await t.pumpAndSettle();
-      expect(u.openedVersion, '1.3.7');
+      expect(find.text('See full release on GitHub'), findsNothing);
+      expect(u.openedVersion, isNull);
       await t.tap(find.text('Got it'));
       await t.pumpAndSettle();
       expect(find.text('See what changed'), findsOneWidget);

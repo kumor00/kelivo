@@ -25,6 +25,74 @@ class _CloudConfigSchemaTooNew implements Exception {
   const _CloudConfigSchemaTooNew();
 }
 
+const _cloudConfigUploadPassword = '112233';
+
+Future<bool> _confirmCloudUploadPassword(BuildContext context) async {
+  final allowed = await showDialog<bool>(
+    context: context,
+    builder: (_) => const _CloudUploadPasswordDialog(),
+  );
+  return allowed == true;
+}
+
+class _CloudUploadPasswordDialog extends StatefulWidget {
+  const _CloudUploadPasswordDialog();
+
+  @override
+  State<_CloudUploadPasswordDialog> createState() =>
+      _CloudUploadPasswordDialogState();
+}
+
+class _CloudUploadPasswordDialogState
+    extends State<_CloudUploadPasswordDialog> {
+  final _controller = TextEditingController();
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (_controller.text == _cloudConfigUploadPassword) {
+      Navigator.of(context).pop(true);
+    } else {
+      setState(
+        () => _error = AppLocalizations.of(
+          context,
+        )!.backupCloudUploadPasswordWrong,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AlertDialog(
+      backgroundColor: context.overlaySurface,
+      title: Text(l10n.backupCloudUpload),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        obscureText: true,
+        onSubmitted: (_) => _submit(),
+        decoration: InputDecoration(
+          labelText: l10n.backupPagePassword,
+          errorText: _error,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(l10n.backupPageCancel),
+        ),
+        TextButton(onPressed: _submit, child: Text(l10n.backupPageOK)),
+      ],
+    );
+  }
+}
+
 String _cloudConfigErrorMessage(AppLocalizations l10n, Object error) {
   if (error is _CloudConfigSchemaTooNew) {
     return l10n.backupPageSchemaTooNewMessage;
@@ -42,6 +110,9 @@ String _cloudConfigErrorMessage(AppLocalizations l10n, Object error) {
 
 Future<void> runCloudConfigUpload(BuildContext context) async {
   final l10n = AppLocalizations.of(context)!;
+  if (!await _confirmCloudUploadPassword(context) || !context.mounted) {
+    return;
+  }
   final token = await const AppAccessTokenStore().read();
   if (!context.mounted) return;
   if (token == null) {

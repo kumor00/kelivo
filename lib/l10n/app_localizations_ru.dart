@@ -446,9 +446,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsPageStatistics => 'Статистика';
 
   @override
-  String get settingsPageDocs => 'Документация';
-
-  @override
   String get settingsPageLogs => 'Журналы';
 
   @override
@@ -2120,31 +2117,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'База данных чатов на этом устройстве была создана более новой версией AI之家, и эта версия не может её открыть. Ваши данные не изменены. Установите последнюю версию AI之家 и откройте её снова.';
 
   @override
-  String get startupDatabaseUpdateRequiredDowngradeTitle =>
-      'Если вам нужна более старая версия';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeIntro =>
-      'Эта версия не может открыть базу данных на этом устройстве. Если вам необходимо остаться на более старой версии, выполните шаги ниже. Не удаляйте и не перезаписывайте данные здесь, пока не сделаете резервную копию.';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      'Установите и откройте последнюю версию AI之家, затем экспортируйте резервную копию в разделе «Настройки → Резервная копия».';
-
-  @override
-  String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
-    return 'Откройте $url и преобразуйте эту резервную копию в формат более старой версии, которую вы хотите использовать.';
-  }
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep3 =>
-      'После того как вы убедитесь, что данные на этом устройстве сохранены в резервной копии, установите более старую версию и импортируйте преобразованную резервную копию.';
-
-  @override
-  String get startupDatabaseUpdateRequiredOpenTool =>
-      'Открыть инструмент преобразования';
-
-  @override
   String backupPageRestoreFailedMessage(String error) {
     return 'Не удалось восстановить: $error';
   }
@@ -2418,6 +2390,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupCloudUploaded => 'Настройки загружены в облако';
 
   @override
+  String get backupCloudUploadPasswordWrong => 'Неверный пароль';
+
+  @override
   String get backupCloudDownloadConfirmTitle => 'Скачать облачные настройки?';
 
   @override
@@ -2444,23 +2419,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get backupPageImportFromOtherApps => 'Импорт из других приложений';
-
-  @override
-  String get backupPageImportFromOtherAppsSubtitle =>
-      'Резервные копии новых версий Chatbox и Cherry Studio 2.x, а также ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat и LobeChat. Файл конвертируется локально в браузере в резервную копию AI之家 и не загружается.';
-
-  @override
-  String get backupPageOpenImportToolbox => 'Открыть инструменты';
-
-  @override
-  String backupPageImportToolboxOpenFailed(String url) {
-    return 'Не удалось открыть браузер. Откройте этот адрес вручную: $url';
-  }
-
-  @override
   String get backupPageToolboxImportMergeOnlyHint =>
-      'Этот файл конвертирован официальными инструментами. При импорте данные будут объединены с существующими, а чаты и ассистенты на этом устройстве не будут заменены.';
+      'Этот файл преобразован с помощью инструментов. При импорте данные будут объединены с существующими, а чаты и ассистенты на этом устройстве не будут заменены.';
 
   @override
   String get backupPageNotSupportedYet => 'Пока не поддерживается';
@@ -2548,12 +2508,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return 'Это резервная копия Cherry Studio 2.x (версия формата $version), её нельзя импортировать в приложение напрямую. Конвертируйте её официальными инструментами в резервную копию AI之家, затем откройте «Импорт файла резервной копии» и выберите «Объединение». Конвертация выполняется локально в браузере, файл не загружается.';
+    return 'Это резервная копия Cherry Studio 2.x (версия формата $version), её нельзя импортировать в приложение напрямую. Сначала преобразуйте её в резервную копию AI之家, затем откройте «Импорт файла резервной копии» и выберите «Объединение».';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return 'Это резервная копия новой версии Chatbox (версия формата $version), её нельзя импортировать в приложение напрямую. Конвертируйте её официальными инструментами в резервную копию AI之家, затем откройте «Импорт файла резервной копии» и выберите «Объединение». Конвертация выполняется локально в браузере, файл не загружается.';
+    return 'Это резервная копия новой версии Chatbox (версия формата $version), её нельзя импортировать в приложение напрямую. Сначала преобразуйте её в резервную копию AI之家, затем откройте «Импорт файла резервной копии» и выберите «Объединение».';
   }
 
   @override
@@ -6153,9 +6113,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get aboutPageAppDescription => 'Открытый ИИ-ассистент';
 
   @override
-  String get aboutPageNoQQGroup => 'Группы QQ пока нет';
-
-  @override
   String get aboutPageVersion => 'Версия';
 
   @override
@@ -6191,30 +6148,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String aboutPagePlatformOther(String os) {
     return 'Другая ($os)';
   }
-
-  @override
-  String get aboutPageWebsite => 'Сайт';
-
-  @override
-  String get aboutPageGithub => 'GitHub';
-
-  @override
-  String get aboutPageLicense => 'Лицензия';
-
-  @override
-  String get aboutPageJoinQQGroup => 'Вступить в нашу группу QQ';
-
-  @override
-  String get aboutPageQQGroupOne => 'AI之家 Группа 1';
-
-  @override
-  String get aboutPageQQGroupTwo => 'AI之家 Группа 2';
-
-  @override
-  String get aboutPageQQGroupThree => 'AI之家 Группа 3';
-
-  @override
-  String get aboutPageJoinDiscord => 'Присоединяйтесь к нам в Discord';
 
   @override
   String get displaySettingsPageShowUserAvatarTitle =>
@@ -21043,10 +20976,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateUpdate => 'Обновить';
 
   @override
-  String get appUpdateStoreHint => 'Обновите в App Store';
-
-  @override
-  String get appUpdateReleaseHint => 'Обновите с сайта AI之家';
+  String get appUpdateReleaseHint => 'Доступно обновление для ручной загрузки';
 
   @override
   String appUpdateDownloading(String version) {
@@ -21115,9 +21045,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateDownloadInstall => 'Скачать и установить';
 
   @override
-  String get appUpdateStore => 'Обновить в App Store';
-
-  @override
   String get appUpdateBackground => 'Продолжить в фоне';
 
   @override
@@ -21135,7 +21062,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateResumeDownload => 'Продолжить загрузку';
 
   @override
-  String get appUpdateReleaseLink => 'Скачать с сайта AI之家';
+  String get appUpdateReleaseLink => 'Скачать установщик вручную';
 
   @override
   String get appUpdateManual => 'Автоматическая установка недоступна';
@@ -21217,9 +21144,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String appUpdateNotes(String version) {
     return 'Что нового в AI之家 $version';
   }
-
-  @override
-  String get appUpdateAllNotes => 'Полный релиз на GitHub';
 
   @override
   String get appUpdateDone => 'Понятно';

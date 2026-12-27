@@ -28,7 +28,6 @@ import '../../shared/widgets/snackbar.dart';
 import '../../features/backup/backup_restore_error_message.dart';
 import '../../features/backup/backup_task_runner.dart';
 import '../../features/backup/cloud_config_actions.dart';
-import '../../features/backup/import_toolbox_link.dart';
 import '../../features/backup/widgets/backup_progress_dialog.dart';
 import '../../features/backup/backup_restart_dialog.dart';
 import '../../features/backup/widgets/backup_reminder_helpers.dart';
@@ -873,21 +872,6 @@ class _DesktopBackupPaneState extends State<DesktopBackupPane> {
                       },
               ),
             ],
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: _DeskIosButton(
-              label: l10n.backupPageImportFromOtherApps,
-              filled: false,
-              dense: true,
-              onTap: () => openImportToolbox(context),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.backupPageImportFromOtherAppsSubtitle,
-            style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
           ),
         ],
       ),

@@ -61,23 +61,19 @@ void main() {
           const CherryUnsupportedBackupVersionException(8),
         ]) {
           final failure = describeBackupTaskFailure(l10n, error);
-          expect(failure.showToolbox, isTrue);
           expect(
-            failure.message,
+            failure,
             contains(l10n.backupPageImportBackupFile),
             reason: '$locale',
           );
           expect(
-            failure.message,
+            failure,
             contains(l10n.backupPageMergeMode),
             reason: '$locale',
           );
         }
         const invalid = ChatboxImportException('missing manifest.json');
-        expect(describeBackupTaskFailure(l10n, invalid), (
-          message: invalid.message,
-          showToolbox: false,
-        ));
+        expect(describeBackupTaskFailure(l10n, invalid), invalid.message);
       }
     },
   );

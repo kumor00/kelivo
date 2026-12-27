@@ -15,8 +15,6 @@ import '../../core/services/backup/backup_encryption.dart';
 import '../../core/services/backup/chatbox_backup_archive.dart';
 import '../../core/services/backup/cherry_direct_backup_reader.dart';
 
-typedef BackupTaskFailure = ({String message, bool showToolbox});
-
 String localCopyPreviewErrorMessage(AppLocalizations l10n, Object error) {
   if (error is DriftRemoteException) {
     return localCopyPreviewErrorMessage(l10n, error.remoteCause);
@@ -53,7 +51,7 @@ String localCopyPreviewErrorMessage(AppLocalizations l10n, Object error) {
   return backupRestoreErrorMessage(l10n, error);
 }
 
-BackupTaskFailure describeBackupTaskFailure(
+String describeBackupTaskFailure(
   AppLocalizations l10n,
   Object error, {
   String Function(Object)? errorMessage,
@@ -65,13 +63,9 @@ BackupTaskFailure describeBackupTaskFailure(
       l10n.backupPageCherryStudioUnsupportedBackupVersion('$version'),
     _ => null,
   };
-  return (
-    message:
-        toolboxMessage ??
-        errorMessage?.call(error) ??
-        backupRestoreErrorMessage(l10n, error),
-    showToolbox: toolboxMessage != null,
-  );
+  return toolboxMessage ??
+      errorMessage?.call(error) ??
+      backupRestoreErrorMessage(l10n, error);
 }
 
 String backupRestoreErrorMessage(AppLocalizations localizations, Object error) {

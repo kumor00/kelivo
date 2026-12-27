@@ -431,9 +431,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPageStatistics => 'Statistics';
 
   @override
-  String get settingsPageDocs => 'Docs';
-
-  @override
   String get settingsPageLogs => 'Logs';
 
   @override
@@ -2082,30 +2079,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The chat database on this device was created by a newer version of AI之家 and cannot be opened by this version. Your data has not been changed. Install the latest version of AI之家, then open it again.';
 
   @override
-  String get startupDatabaseUpdateRequiredDowngradeTitle =>
-      'If you need an older version';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeIntro =>
-      'This version cannot open the database on this device. If you must keep using an older version, follow the steps below. Do not delete or overwrite the data here until you have a backup.';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      'Install and open the latest AI之家, then export a backup from Settings → Backup.';
-
-  @override
-  String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
-    return 'Open $url and convert that backup to the older version you want to use.';
-  }
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep3 =>
-      'After you have confirmed the data on this device is backed up, install the older version and import the converted backup.';
-
-  @override
-  String get startupDatabaseUpdateRequiredOpenTool => 'Open conversion tool';
-
-  @override
   String backupPageRestoreFailedMessage(String error) {
     return 'Restore failed: $error';
   }
@@ -2373,6 +2346,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupCloudUploaded => 'Configuration uploaded to the cloud';
 
   @override
+  String get backupCloudUploadPasswordWrong => 'Incorrect password';
+
+  @override
   String get backupCloudDownloadConfirmTitle => 'Download cloud configuration?';
 
   @override
@@ -2399,23 +2375,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get backupPageImportFromOtherApps => 'Import from Other Apps';
-
-  @override
-  String get backupPageImportFromOtherAppsSubtitle =>
-      'Newer Chatbox and Cherry Studio 2.x backups, plus ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat, and LobeChat. Converts locally in your browser into a AI之家 backup; the file is not uploaded.';
-
-  @override
-  String get backupPageOpenImportToolbox => 'Open Toolbox';
-
-  @override
-  String backupPageImportToolboxOpenFailed(String url) {
-    return 'Couldn’t open the browser. Open this URL yourself: $url';
-  }
-
-  @override
   String get backupPageToolboxImportMergeOnlyHint =>
-      'This file was converted by the official toolbox. It will be merged into your existing data and will not replace chats or assistants already on this device.';
+      'This file was converted by the toolbox. It will be merged into your existing data and will not replace chats or assistants already on this device.';
 
   @override
   String get backupPageNotSupportedYet => 'Not supported yet';
@@ -2503,12 +2464,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return 'This is a Cherry Studio 2.x backup (format version $version) and can’t be imported in the app directly. Convert it with the official toolbox into a AI之家 backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.';
+    return 'This is a Cherry Studio 2.x backup (format version $version) and can’t be imported in the app directly. Convert it to a AI之家 backup first, then use Import Backup File and choose Merge.';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return 'This is a newer Chatbox backup (format version $version) and can’t be imported in the app directly. Convert it with the official toolbox into a AI之家 backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.';
+    return 'This is a newer Chatbox backup (format version $version) and can’t be imported in the app directly. Convert it to a AI之家 backup first, then use Import Backup File and choose Merge.';
   }
 
   @override
@@ -6068,9 +6029,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutPageAppDescription => 'Open-source AI Assistant';
 
   @override
-  String get aboutPageNoQQGroup => 'No QQ group yet';
-
-  @override
   String get aboutPageVersion => 'Version';
 
   @override
@@ -6106,30 +6064,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String aboutPagePlatformOther(String os) {
     return 'Other ($os)';
   }
-
-  @override
-  String get aboutPageWebsite => 'Website';
-
-  @override
-  String get aboutPageGithub => 'GitHub';
-
-  @override
-  String get aboutPageLicense => 'License';
-
-  @override
-  String get aboutPageJoinQQGroup => 'Join our QQ Group';
-
-  @override
-  String get aboutPageQQGroupOne => 'AI之家 Group 1';
-
-  @override
-  String get aboutPageQQGroupTwo => 'AI之家 Group 2';
-
-  @override
-  String get aboutPageQQGroupThree => 'AI之家 Group 3';
-
-  @override
-  String get aboutPageJoinDiscord => 'Join us on Discord';
 
   @override
   String get displaySettingsPageShowUserAvatarTitle => 'Show User Avatar';
@@ -20642,10 +20576,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateUpdate => 'Update';
 
   @override
-  String get appUpdateStoreHint => 'Update in the App Store';
-
-  @override
-  String get appUpdateReleaseHint => 'Update from the AI之家 website';
+  String get appUpdateReleaseHint => 'Update available for manual download';
 
   @override
   String appUpdateDownloading(String version) {
@@ -20714,9 +20645,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateDownloadInstall => 'Download and install';
 
   @override
-  String get appUpdateStore => 'Update in the App Store';
-
-  @override
   String get appUpdateBackground => 'Continue in background';
 
   @override
@@ -20734,7 +20662,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateResumeDownload => 'Resume download';
 
   @override
-  String get appUpdateReleaseLink => 'Download from the AI之家 website';
+  String get appUpdateReleaseLink => 'Download installer manually';
 
   @override
   String get appUpdateManual => 'Automatic installation unavailable';
@@ -20814,9 +20742,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String appUpdateNotes(String version) {
     return 'What’s new in AI之家 $version';
   }
-
-  @override
-  String get appUpdateAllNotes => 'See full release on GitHub';
 
   @override
   String get appUpdateDone => 'Got it';

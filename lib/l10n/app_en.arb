@@ -237,7 +237,6 @@
   "settingsPageAboutSection": "About",
   "settingsPageAbout": "About",
   "settingsPageStatistics": "Statistics",
-  "settingsPageDocs": "Docs",
   "settingsPageLogs": "Logs",
   "settingsPageSponsor": "Sponsor",
   "settingsPageShare": "Share",
@@ -999,20 +998,6 @@
   "startupRecoveryResetAcknowledge": "I choose to continue with an empty chat list without recovering my chats now.",
   "startupDatabaseUpdateRequiredTitle": "Update AI之家 to continue",
   "startupDatabaseUpdateRequiredContent": "The chat database on this device was created by a newer version of AI之家 and cannot be opened by this version. Your data has not been changed. Install the latest version of AI之家, then open it again.",
-  "startupDatabaseUpdateRequiredDowngradeTitle": "If you need an older version",
-  "startupDatabaseUpdateRequiredDowngradeIntro": "This version cannot open the database on this device. If you must keep using an older version, follow the steps below. Do not delete or overwrite the data here until you have a backup.",
-  "startupDatabaseUpdateRequiredDowngradeStep1": "Install and open the latest AI之家, then export a backup from Settings → Backup.",
-  "startupDatabaseUpdateRequiredDowngradeStep2": "Open {url} and convert that backup to the older version you want to use.",
-  "@startupDatabaseUpdateRequiredDowngradeStep2": {
-    "placeholders": {
-      "url": {
-        "type": "String"
-      }
-    },
-    "description": "Second numbered step on the update-required screen; {url} is the conversion tool address inserted into the sentence."
-  },
-  "startupDatabaseUpdateRequiredDowngradeStep3": "After you have confirmed the data on this device is backed up, install the older version and import the converted backup.",
-  "startupDatabaseUpdateRequiredOpenTool": "Open conversion tool",
   "backupPageRestoreFailedMessage": "Restore failed: {error}",
   "@backupPageRestoreFailedMessage": {
     "placeholders": {
@@ -1249,6 +1234,10 @@
     "description": "Info notification when upload or download is tapped before a cloud service token is configured."
   },
   "backupCloudUploaded": "Configuration uploaded to the cloud",
+  "backupCloudUploadPasswordWrong": "Incorrect password",
+  "@backupCloudUploadPasswordWrong": {
+    "description": "Inline error under the password field when the fixed upload password entered for Upload Config to Cloud is wrong."
+  },
   "@backupCloudUploaded": {
     "description": "Success notification after uploading the configuration backup to cloud object storage."
   },
@@ -1280,25 +1269,7 @@
   "@backupCloudFailed": {
     "description": "Generic error prefix for cloud configuration upload or download failures; {reason} is the error code or message."
   },
-  "backupPageImportFromOtherApps": "Import from Other Apps",
-  "backupPageImportFromOtherAppsSubtitle": "Newer Chatbox and Cherry Studio 2.x backups, plus ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat, and LobeChat. Converts locally in your browser into a AI之家 backup; the file is not uploaded.",
-  "@backupPageImportFromOtherAppsSubtitle": {
-    "description": "Subtitle of Import from Other Apps in Local Backup. List every supported app by its product name and explain that the official toolbox converts the file privately in the browser."
-  },
-  "backupPageOpenImportToolbox": "Open Toolbox",
-  "@backupPageOpenImportToolbox": {
-    "description": "Action in the backup import failure dialog and notification. Opens the official Kelivo conversion toolbox in the system browser."
-  },
-  "backupPageImportToolboxOpenFailed": "Couldn’t open the browser. Open this URL yourself: {url}",
-  "@backupPageImportToolboxOpenFailed": {
-    "description": "Notification when the system browser cannot open the import toolbox. Show its complete address {url} so the user can open it manually.",
-    "placeholders": {
-      "url": {
-        "type": "String"
-      }
-    }
-  },
-  "backupPageToolboxImportMergeOnlyHint": "This file was converted by the official toolbox. It will be merged into your existing data and will not replace chats or assistants already on this device.",
+  "backupPageToolboxImportMergeOnlyHint": "This file was converted by the toolbox. It will be merged into your existing data and will not replace chats or assistants already on this device.",
   "@backupPageToolboxImportMergeOnlyHint": {
     "description": "Explanation above Merge in the local backup import mode dialog when the file is a toolbox chat import. The user can merge or cancel."
   },
@@ -1329,18 +1300,18 @@
   "backupPageLocalBackup": "Local Backup",
   "backupPageIosSystemBackupNote": "AI之家's local data is excluded from iCloud device backups. Before changing devices or deleting the app, back up to iCloud Drive or another folder outside AI之家. Files in On My iPhone > AI之家 are deleted with the app.",
   "backupPageImportFromCherryStudio": "Import from Cherry Studio",
-  "backupPageCherryStudioUnsupportedBackupVersion": "This is a Cherry Studio 2.x backup (format version {version}) and can’t be imported in the app directly. Convert it with the official toolbox into a AI之家 backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.",
+  "backupPageCherryStudioUnsupportedBackupVersion": "This is a Cherry Studio 2.x backup (format version {version}) and can’t be imported in the app directly. Convert it to a AI之家 backup first, then use Import Backup File and choose Merge.",
   "@backupPageCherryStudioUnsupportedBackupVersion": {
     "placeholders": {
       "version": {
         "type": "String"
       }
     },
-    "description": "Shown in the import progress dialog and notification for a Cherry Studio 2.x backup. {version} is the file format version. Refer to the official browser toolbox and the Import Backup File and Merge actions in the app."
+    "description": "Shown in the import progress dialog and notification for a Cherry Studio 2.x backup. {version} is the file format version. Refer to converting to a AI之家 backup and the Import Backup File and Merge actions in the app."
   },
-  "backupPageChatboxUnsupportedBackupVersion": "This is a newer Chatbox backup (format version {version}) and can’t be imported in the app directly. Convert it with the official toolbox into a AI之家 backup, then use Import Backup File and choose Merge. Conversion happens in your browser; the file is not uploaded.",
+  "backupPageChatboxUnsupportedBackupVersion": "This is a newer Chatbox backup (format version {version}) and can’t be imported in the app directly. Convert it to a AI之家 backup first, then use Import Backup File and choose Merge.",
   "@backupPageChatboxUnsupportedBackupVersion": {
-    "description": "Shown in the import progress dialog and notification for an unsupported Chatbox backup. {version} is the file format version. Refer to the official browser toolbox and the Import Backup File and Merge actions in the app.",
+    "description": "Shown in the import progress dialog and notification for an unsupported Chatbox backup. {version} is the file format version. Refer to converting to a AI之家 backup and the Import Backup File and Merge actions in the app.",
     "placeholders": {
       "version": {
         "type": "String"
@@ -3442,7 +3413,6 @@
   "aboutPageKelivoSearchAlreadyUnlocked": "You've already been through this door.",
   "aboutPageAppName": "AI之家",
   "aboutPageAppDescription": "Open-source AI Assistant",
-  "aboutPageNoQQGroup": "No QQ group yet",
   "aboutPageVersion": "Version",
   "aboutPageVersionDetail": "{version} / {buildNumber}",
   "@aboutPageVersionDetail": {
@@ -3473,14 +3443,6 @@
     },
     "description": "Fallback platform label for unrecognized OS; {os} is the raw system identifier."
   },
-  "aboutPageWebsite": "Website",
-  "aboutPageGithub": "GitHub",
-  "aboutPageLicense": "License",
-  "aboutPageJoinQQGroup": "Join our QQ Group",
-  "aboutPageQQGroupOne": "AI之家 Group 1",
-  "aboutPageQQGroupTwo": "AI之家 Group 2",
-  "aboutPageQQGroupThree": "AI之家 Group 3",
-  "aboutPageJoinDiscord": "Join us on Discord",
   "displaySettingsPageShowUserAvatarTitle": "Show User Avatar",
   "displaySettingsPageShowUserAvatarSubtitle": "Display user avatar in chat messages",
   "displaySettingsPageShowUserNameTimestampTitle": "Show User Name & Timestamp",
@@ -10066,9 +10028,6 @@
   "@settingsPageStatistics": {
     "description": "Settings menu item and search destination label opening the statistics screen."
   },
-  "@settingsPageDocs": {
-    "description": "Settings menu item that opens the documentation website (kelivo.psycheas.top) in a browser."
-  },
   "@settingsPageLogs": {
     "description": "Settings menu item and search destination label opening the log viewer."
   },
@@ -11919,21 +11878,6 @@
   "@startupDatabaseUpdateRequiredContent": {
     "description": "Body text on the update-required screen explaining the database is from a newer version, data is unchanged, and the user should install the latest Kelivo."
   },
-  "@startupDatabaseUpdateRequiredDowngradeTitle": {
-    "description": "Section heading on the update-required screen introducing instructions for users who must stay on an older version."
-  },
-  "@startupDatabaseUpdateRequiredDowngradeIntro": {
-    "description": "Introductory paragraph on the update-required screen warning not to delete or overwrite data before backing it up when downgrading."
-  },
-  "@startupDatabaseUpdateRequiredDowngradeStep1": {
-    "description": "First numbered step on the update-required screen: install latest Kelivo and export a backup from Settings → Backup."
-  },
-  "@startupDatabaseUpdateRequiredDowngradeStep3": {
-    "description": "Third numbered step on the update-required screen: after confirming a backup, install the older version and import the converted backup."
-  },
-  "@startupDatabaseUpdateRequiredOpenTool": {
-    "description": "Button label on the update-required screen that opens the backup conversion tool URL in a browser."
-  },
   "@backupPageOK": {
     "description": "Affirmative button label in backup dialogs, such as the restart prompt and confirmation dialogs."
   },
@@ -12056,9 +12000,6 @@
   },
   "@backupPageImportBackupFileSubtitle": {
     "description": "Subtitle under the Import Backup File option describing that it imports a local backup file."
-  },
-  "@backupPageImportFromOtherApps": {
-    "description": "Section or option label for importing data from other apps in the backup settings."
   },
   "@backupPageNotSupportedYet": {
     "description": "Status text indicating a feature or option is not yet supported."
@@ -14729,9 +14670,6 @@
   "@aboutPageAppDescription": {
     "description": "Short tagline under the app name on the about page describing Kelivo as an open-source AI assistant."
   },
-  "@aboutPageNoQQGroup": {
-    "description": "Placeholder text shown when no QQ group is available."
-  },
   "@aboutPageVersion": {
     "description": "Label for the version info row on the about page."
   },
@@ -14758,30 +14696,6 @@
   },
   "@aboutPagePlatformIos": {
     "description": "Localized display name for the iOS platform in system info."
-  },
-  "@aboutPageWebsite": {
-    "description": "Row label linking to the Kelivo official website."
-  },
-  "@aboutPageGithub": {
-    "description": "Row label linking to the Kelivo GitHub repository."
-  },
-  "@aboutPageLicense": {
-    "description": "Row label linking to the project's license file."
-  },
-  "@aboutPageJoinQQGroup": {
-    "description": "Row label that opens a sheet with QQ group join links."
-  },
-  "@aboutPageQQGroupOne": {
-    "description": "Name of the first QQ group entry in the join sheet."
-  },
-  "@aboutPageQQGroupTwo": {
-    "description": "Name of the second QQ group entry in the join sheet."
-  },
-  "@aboutPageQQGroupThree": {
-    "description": "Name of the third QQ group entry in the join sheet."
-  },
-  "@aboutPageJoinDiscord": {
-    "description": "Row label linking to the Kelivo Discord server invite."
   },
   "@displaySettingsPageShowUserAvatarTitle": {
     "description": "Toggle label in display settings controlling whether the user avatar is shown."
@@ -26730,13 +26644,9 @@
   "@appUpdateUpdate": {
     "description": "Sidebar card button opening the new release details."
   },
-  "appUpdateStoreHint": "Update in the App Store",
-  "@appUpdateStoreHint": {
-    "description": "iOS update card subtitle."
-  },
-  "appUpdateReleaseHint": "Update from the AI之家 website",
+  "appUpdateReleaseHint": "Update available for manual download",
   "@appUpdateReleaseHint": {
-    "description": "Update card subtitle when the user can download an installer from the official Kelivo website."
+    "description": "Update card subtitle when the update is available as a manual download."
   },
   "appUpdateDownloading": "Downloading {version}",
   "@appUpdateDownloading": {
@@ -26840,10 +26750,6 @@
   "@appUpdateDownloadInstall": {
     "description": "Android button to start the download before installation."
   },
-  "appUpdateStore": "Update in the App Store",
-  "@appUpdateStore": {
-    "description": "iOS primary button to open the store listing."
-  },
   "appUpdateBackground": "Continue in background",
   "@appUpdateBackground": {
     "description": "Dismiss update details while downloading continues."
@@ -26869,9 +26775,9 @@
   "@appUpdateResumeDownload": {
     "description": "Primary action to continue an interrupted download."
   },
-  "appUpdateReleaseLink": "Download from the AI之家 website",
+  "appUpdateReleaseLink": "Download installer manually",
   "@appUpdateReleaseLink": {
-    "description": "Update details button that opens the official Kelivo downloads page for a manual download."
+    "description": "Update details button that opens the manual installer download."
   },
   "appUpdateManual": "Automatic installation unavailable",
   "@appUpdateManual": {
@@ -26972,10 +26878,6 @@
         "type": "String"
       }
     }
-  },
-  "appUpdateAllNotes": "See full release on GitHub",
-  "@appUpdateAllNotes": {
-    "description": "Post-update notes link to the release on GitHub."
   },
   "appUpdateDone": "Got it",
   "@appUpdateDone": {

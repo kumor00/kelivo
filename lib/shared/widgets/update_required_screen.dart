@@ -1,30 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../icons/lucide_adapter.dart';
 import '../../l10n/app_localizations.dart';
-import '../../utils/url_launcher_ext.dart';
 import 'package:Kelivo/theme/app_font_weights.dart';
 
 /// Shown when the installed database was written by a newer app version;
-/// restarting cannot help, so the only immediate action is updating Kelivo.
+/// restarting cannot help, so updating the app is the only immediate action.
 class UpdateRequiredScreen extends StatelessWidget {
-  const UpdateRequiredScreen({
-    super.key,
-    required this.diagnosticCode,
-    this.openConversionTool,
-  });
-
-  static const conversionToolUrl = 'https://kelivo.psycheas.top/tools';
+  const UpdateRequiredScreen({super.key, required this.diagnosticCode});
 
   final String diagnosticCode;
-
-  /// Overridable so widget tests do not have to wait on a platform channel.
-  final Future<void> Function()? openConversionTool;
-
-  Future<void> _openConversionTool(BuildContext context) {
-    if (openConversionTool != null) return openConversionTool!();
-    return context.openUrl(conversionToolUrl);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,63 +61,6 @@ class UpdateRequiredScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 24),
-                      Divider(
-                        height: 1,
-                        color: colors.outlineVariant.withValues(alpha: 0.7),
-                      ),
-                      const SizedBox(height: 24),
-                      Text(
-                        l10n.startupDatabaseUpdateRequiredDowngradeTitle,
-                        style: textTheme.titleMedium?.copyWith(
-                          fontWeight: AppFontWeights.semibold,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n.startupDatabaseUpdateRequiredDowngradeIntro,
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: colors.onSurfaceVariant,
-                          height: 1.45,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      _NumberedStep(
-                        number: 1,
-                        text: l10n.startupDatabaseUpdateRequiredDowngradeStep1,
-                      ),
-                      const SizedBox(height: 12),
-                      _NumberedStep(
-                        number: 2,
-                        text: l10n.startupDatabaseUpdateRequiredDowngradeStep2(
-                          conversionToolUrl,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      _NumberedStep(
-                        number: 3,
-                        text: l10n.startupDatabaseUpdateRequiredDowngradeStep3,
-                      ),
-                      const SizedBox(height: 16),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 44,
-                        child: OutlinedButton.icon(
-                          onPressed: () => _openConversionTool(context),
-                          icon: const Icon(Lucide.ExternalLink, size: 18),
-                          label: Text(
-                            l10n.startupDatabaseUpdateRequiredOpenTool,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      SelectableText(
-                        conversionToolUrl,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colors.onSurfaceVariant,
-                          fontFamily: 'monospace',
-                        ),
-                      ),
-                      const SizedBox(height: 24),
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(16),
@@ -157,53 +84,6 @@ class UpdateRequiredScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _NumberedStep extends StatelessWidget {
-  const _NumberedStep({required this.number, required this.text});
-
-  final int number;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 28,
-          height: 28,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: colors.secondaryContainer,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Text(
-            '$number',
-            style: textTheme.labelLarge?.copyWith(
-              fontWeight: AppFontWeights.semibold,
-              color: colors.onSecondaryContainer,
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 3),
-            child: Text(
-              text,
-              style: textTheme.bodyMedium?.copyWith(
-                color: colors.onSurface,
-                height: 1.45,
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

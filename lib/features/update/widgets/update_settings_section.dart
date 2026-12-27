@@ -29,21 +29,16 @@ class InstalledReleaseNotesButton extends StatelessWidget {
             ?.notesFor(Localizations.localeOf(context).languageCode)
             .any((section) => section.items.isNotEmpty) ??
         false;
-    final button = ConstrainedBox(
+    if (!hasNotes) return const SizedBox.shrink();
+    return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 116),
       child: IosTextButton(
         label: l.appUpdateNotesAction,
         fontSize: 13,
         padding: const EdgeInsets.only(left: 12, right: 4),
-        icon: hasNotes ? null : LucideIcons.externalLink,
-        onPressed: hasNotes
-            ? () => showUpdateDetails(context, whatsNew: true)
-            : () => openInstalledReleaseLink(context, u),
+        onPressed: () => showUpdateDetails(context, whatsNew: true),
       ),
     );
-    return hasNotes
-        ? button
-        : Tooltip(message: l.appUpdateAllNotes, child: button);
   }
 }
 
@@ -162,10 +157,7 @@ class _CheckRowState extends State<_CheckRow>
     final failed = !busy && widget.check == UpdateCheck.failed;
     final found = !busy && !failed && u.visible;
     final current = !busy && widget.check == UpdateCheck.current;
-    void check() => u.checkForUpdates(
-      manual: true,
-      country: WidgetsBinding.instance.platformDispatcher.locale.countryCode,
-    );
+    void check() => u.checkForUpdates(manual: true);
     final subtitle = busy
         ? l.appUpdateChecking
         : failed

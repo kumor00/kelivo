@@ -89,9 +89,8 @@ class UpdateSource {
 
   Future<({UpdateManifest? available, UpdateManifest? current})> check(
     UpdatePlatform platform,
-    String currentVersion, {
-    String? country,
-  }) async {
+    String currentVersion,
+  ) async {
     const local = String.fromEnvironment('KELIVO_UPDATE_MANIFEST_FILE');
     final json = kDebugMode && local.isNotEmpty
         ? jsonDecode(await File(local).readAsString()) as Map<String, dynamic>
@@ -109,24 +108,6 @@ class UpdateSource {
     if (comparison < 0) return unavailable;
     if (comparison == 0) {
       return (available: null, current: manifest);
-    }
-    if (platform.target == UpdateTarget.appStore) {
-      final lookup = await _json(
-        Uri.https('itunes.apple.com', '/lookup', {
-          'id': '6752122930',
-          if (country != null && country.length == 2) 'country': country,
-        }),
-      );
-      final results = lookup['results'] as List;
-      if (results.isEmpty) return unavailable;
-      // Only announce an approved release once its corresponding store listing is live.
-      if (UpdateManifest.compareVersions(
-            results.first['version'] as String,
-            manifest.version,
-          ) !=
-          0) {
-        return unavailable;
-      }
     }
     return (available: manifest, current: null);
   }

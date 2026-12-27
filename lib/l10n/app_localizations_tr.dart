@@ -437,9 +437,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsPageStatistics => 'İstatistikler';
 
   @override
-  String get settingsPageDocs => 'Belgeler';
-
-  @override
   String get settingsPageLogs => 'Günlükler';
 
   @override
@@ -2101,30 +2098,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu cihazdaki sohbet veritabanı AI之家\'nun daha yeni bir sürümü tarafından oluşturulmuş ve bu sürüm tarafından açılamıyor. Verileriniz değiştirilmedi. AI之家\'nun en son sürümünü yükleyip tekrar açın.';
 
   @override
-  String get startupDatabaseUpdateRequiredDowngradeTitle =>
-      'Daha eski bir sürüme ihtiyacınız varsa';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeIntro =>
-      'Bu sürüm, bu cihazdaki veritabanını açamıyor. Daha eski bir sürümü kullanmaya devam etmeniz gerekiyorsa aşağıdaki adımları izleyin. Yedek alana kadar buradaki verileri silmeyin veya üzerine yazmayın.';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      'AI之家\'nun en son sürümünü yükleyip açın, ardından Ayarlar → Yedek bölümünden bir yedek dışa aktarın.';
-
-  @override
-  String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
-    return '$url adresini açın ve bu yedeği kullanmak istediğiniz eski sürüme dönüştürün.';
-  }
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep3 =>
-      'Bu cihazdaki verilerin yedeklendiğini doğruladıktan sonra eski sürümü yükleyin ve dönüştürülmüş yedeği içe aktarın.';
-
-  @override
-  String get startupDatabaseUpdateRequiredOpenTool => 'Dönüştürme aracını aç';
-
-  @override
   String backupPageRestoreFailedMessage(String error) {
     return 'Geri yükleme başarısız: $error';
   }
@@ -2398,6 +2371,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get backupCloudUploaded => 'Yapılandırma buluta yüklendi';
 
   @override
+  String get backupCloudUploadPasswordWrong => 'Parola yanlış';
+
+  @override
   String get backupCloudDownloadConfirmTitle =>
       'Bulut yapılandırması indirilsin mi?';
 
@@ -2424,23 +2400,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get backupPageImportFromOtherApps => 'Diğer Uygulamalardan İçe Aktar';
-
-  @override
-  String get backupPageImportFromOtherAppsSubtitle =>
-      'Yeni Chatbox ve Cherry Studio 2.x yedekleri ile ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat ve LobeChat. Tarayıcınızda yerel olarak AI之家 yedeğine dönüştürülür; dosya yüklenmez.';
-
-  @override
-  String get backupPageOpenImportToolbox => 'Araç Kutusunu Aç';
-
-  @override
-  String backupPageImportToolboxOpenFailed(String url) {
-    return 'Tarayıcı açılamadı. Bu URL\'yi kendiniz açın: $url';
-  }
-
-  @override
   String get backupPageToolboxImportMergeOnlyHint =>
-      'Bu dosya resmi araç kutusu tarafından dönüştürüldü. Mevcut verilerinizle birleştirilecek ve bu cihazdaki sohbetlerin veya asistanların yerini almayacak.';
+      'Bu dosya araç kutusu tarafından dönüştürüldü. Mevcut verilerinizle birleştirilecek ve bu cihazdaki sohbetlerin veya asistanların yerini almayacak.';
 
   @override
   String get backupPageNotSupportedYet => 'Henüz desteklenmiyor';
@@ -2528,12 +2489,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return 'Bu bir Cherry Studio 2.x yedeği (biçim sürümü $version) ve uygulamada doğrudan içe aktarılamaz. Resmi araç kutusuyla AI之家 yedeğine dönüştürün, ardından Yedek Dosyasını İçe Aktar\'ı kullanıp Birleştir\'i seçin. Dönüştürme tarayıcınızda gerçekleşir; dosya yüklenmez.';
+    return 'Bu bir Cherry Studio 2.x yedeği (biçim sürümü $version) ve uygulamada doğrudan içe aktarılamaz. Önce AI之家 yedeğine dönüştürün, ardından Yedek Dosyasını İçe Aktar\'ı kullanıp Birleştir\'i seçin.';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return 'Bu daha yeni bir Chatbox yedeği (biçim sürümü $version) ve uygulamada doğrudan içe aktarılamaz. Resmi araç kutusuyla AI之家 yedeğine dönüştürün, ardından Yedek Dosyasını İçe Aktar\'ı kullanıp Birleştir\'i seçin. Dönüştürme tarayıcınızda gerçekleşir; dosya yüklenmez.';
+    return 'Bu daha yeni bir Chatbox yedeği (biçim sürümü $version) ve uygulamada doğrudan içe aktarılamaz. Önce AI之家 yedeğine dönüştürün, ardından Yedek Dosyasını İçe Aktar\'ı kullanıp Birleştir\'i seçin.';
   }
 
   @override
@@ -6119,9 +6080,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get aboutPageAppDescription => 'Açık kaynaklı AI asistanı';
 
   @override
-  String get aboutPageNoQQGroup => 'Henüz QQ grubu yok';
-
-  @override
   String get aboutPageVersion => 'Sürüm';
 
   @override
@@ -6157,30 +6115,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String aboutPagePlatformOther(String os) {
     return 'Diğer ($os)';
   }
-
-  @override
-  String get aboutPageWebsite => 'Web sitesi';
-
-  @override
-  String get aboutPageGithub => 'GitHub';
-
-  @override
-  String get aboutPageLicense => 'Lisans';
-
-  @override
-  String get aboutPageJoinQQGroup => 'QQ Grubumuza katılın';
-
-  @override
-  String get aboutPageQQGroupOne => 'AI之家 Grup 1';
-
-  @override
-  String get aboutPageQQGroupTwo => 'AI之家 Grup 2';
-
-  @override
-  String get aboutPageQQGroupThree => 'AI之家 Grup 3';
-
-  @override
-  String get aboutPageJoinDiscord => 'Discord\'da bize katılın';
 
   @override
   String get displaySettingsPageShowUserAvatarTitle =>
@@ -20765,10 +20699,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appUpdateUpdate => 'Güncelle';
 
   @override
-  String get appUpdateStoreHint => 'App Store\'dan güncelle';
-
-  @override
-  String get appUpdateReleaseHint => 'AI之家 web sitesinden güncelleyin';
+  String get appUpdateReleaseHint => 'Manuel indirme ile güncelleme mevcut';
 
   @override
   String appUpdateDownloading(String version) {
@@ -20837,9 +20768,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appUpdateDownloadInstall => 'İndir ve yükle';
 
   @override
-  String get appUpdateStore => 'App Store\'dan güncelle';
-
-  @override
   String get appUpdateBackground => 'Arka planda devam et';
 
   @override
@@ -20857,7 +20785,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appUpdateResumeDownload => 'İndirmeye devam et';
 
   @override
-  String get appUpdateReleaseLink => 'AI之家 web sitesinden indirin';
+  String get appUpdateReleaseLink => 'Yükleyiciyi manuel indir';
 
   @override
   String get appUpdateManual => 'Otomatik kurulum kullanılamıyor';
@@ -20938,9 +20866,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String appUpdateNotes(String version) {
     return 'AI之家 $version sürümündeki yenilikler';
   }
-
-  @override
-  String get appUpdateAllNotes => 'Tam sürümü GitHub\'da görün';
 
   @override
   String get appUpdateDone => 'Anladım';

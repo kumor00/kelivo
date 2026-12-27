@@ -403,9 +403,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsPageStatistics => '统计';
 
   @override
-  String get settingsPageDocs => '使用文档';
-
-  @override
   String get settingsPageLogs => '日志';
 
   @override
@@ -1983,29 +1980,6 @@ class AppLocalizationsZh extends AppLocalizations {
       '本设备上的聊天数据库由更新版本的AI之家创建，当前版本无法打开。数据未被改动。请安装最新版AI之家后重新打开。';
 
   @override
-  String get startupDatabaseUpdateRequiredDowngradeTitle => '若要改用旧版';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeIntro =>
-      '当前版本打不开本机这份数据库。若你必须留在旧版，请按下面的步骤处理；在备份完成之前，不要删除或覆盖这里的数据。';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      '先安装并打开最新版AI之家，在「设置 → 数据备份」导出一份备份文件。';
-
-  @override
-  String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
-    return '打开 $url，把备份转换成你打算使用的旧版格式。';
-  }
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep3 =>
-      '确认本机数据已经另外备份好之后，再安装旧版，并导入转换后的备份。';
-
-  @override
-  String get startupDatabaseUpdateRequiredOpenTool => '打开转换工具';
-
-  @override
   String backupPageRestoreFailedMessage(String error) {
     return '恢复失败：$error';
   }
@@ -2261,6 +2235,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupCloudUploaded => '配置已上传到云端';
 
   @override
+  String get backupCloudUploadPasswordWrong => '密码错误';
+
+  @override
   String get backupCloudDownloadConfirmTitle => '下载云端配置？';
 
   @override
@@ -2285,23 +2262,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get backupPageImportFromOtherApps => '从其他APP导入';
-
-  @override
-  String get backupPageImportFromOtherAppsSubtitle =>
-      '新版 Chatbox、Cherry Studio 2.x，以及 ChatGPT、Claude、DeepSeek、Gemini、Grok、Open WebUI、NextChat、LobeChat。在浏览器本地转换成AI之家备份后再导入，文件不会上传。';
-
-  @override
-  String get backupPageOpenImportToolbox => '打开工具箱';
-
-  @override
-  String backupPageImportToolboxOpenFailed(String url) {
-    return '无法打开浏览器，请手动访问：$url';
-  }
-
-  @override
   String get backupPageToolboxImportMergeOnlyHint =>
-      '这是官方工具箱转换的备份。导入会合并到现有数据，不会替换已有聊天和助手。';
+      '这是工具箱转换的备份。导入会合并到现有数据，不会替换已有聊天和助手。';
 
   @override
   String get backupPageNotSupportedYet => '暂不支持';
@@ -2389,12 +2351,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return '这是 Cherry Studio 2.x 备份（格式版本 $version），App 里暂时不能直接导入。请到官方工具箱转换成AI之家备份，再回到「备份文件导入」，并选择「合并」。转换在浏览器本地完成，文件不会上传。';
+    return '这是 Cherry Studio 2.x 备份（格式版本 $version），App 里暂时不能直接导入。请先转换成AI之家备份，再回到「备份文件导入」，并选择「合并」。';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return '这是 Chatbox 新版备份（格式版本 $version），App 里暂时不能直接导入。请到官方工具箱转换成AI之家备份，再回到「备份文件导入」，并选择「合并」。转换在浏览器本地完成，文件不会上传。';
+    return '这是 Chatbox 新版备份（格式版本 $version），App 里暂时不能直接导入。请先转换成AI之家备份，再回到「备份文件导入」，并选择「合并」。';
   }
 
   @override
@@ -5798,9 +5760,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aboutPageAppDescription => '开源AI 助手';
 
   @override
-  String get aboutPageNoQQGroup => '暂无QQ群';
-
-  @override
   String get aboutPageVersion => '版本';
 
   @override
@@ -5836,30 +5795,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String aboutPagePlatformOther(String os) {
     return '其他（$os）';
   }
-
-  @override
-  String get aboutPageWebsite => '官网';
-
-  @override
-  String get aboutPageGithub => 'GitHub';
-
-  @override
-  String get aboutPageLicense => '许可证';
-
-  @override
-  String get aboutPageJoinQQGroup => '加入QQ群';
-
-  @override
-  String get aboutPageQQGroupOne => 'AI之家一群';
-
-  @override
-  String get aboutPageQQGroupTwo => 'AI之家二群';
-
-  @override
-  String get aboutPageQQGroupThree => 'AI之家三群';
-
-  @override
-  String get aboutPageJoinDiscord => '在 Discord 中加入我们';
 
   @override
   String get displaySettingsPageShowUserAvatarTitle => '显示用户头像';
@@ -19410,10 +19345,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appUpdateUpdate => '更新';
 
   @override
-  String get appUpdateStoreHint => '在 App Store 更新';
-
-  @override
-  String get appUpdateReleaseHint => '前往官网更新';
+  String get appUpdateReleaseHint => '可手动下载更新';
 
   @override
   String appUpdateDownloading(String version) {
@@ -19482,9 +19414,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appUpdateDownloadInstall => '下载并安装';
 
   @override
-  String get appUpdateStore => '前往 App Store 更新';
-
-  @override
   String get appUpdateBackground => '在后台继续';
 
   @override
@@ -19502,7 +19431,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appUpdateResumeDownload => '继续下载';
 
   @override
-  String get appUpdateReleaseLink => '前往官网下载';
+  String get appUpdateReleaseLink => '手动下载安装包';
 
   @override
   String get appUpdateManual => '无法自动安装';
@@ -19573,9 +19502,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String appUpdateNotes(String version) {
     return 'AI之家 $version 更新内容';
   }
-
-  @override
-  String get appUpdateAllNotes => '在 GitHub 查看全部';
 
   @override
   String get appUpdateDone => '知道了';
@@ -20750,9 +20676,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get settingsPageStatistics => '统计';
 
   @override
-  String get settingsPageDocs => '使用文档';
-
-  @override
   String get settingsPageLogs => '日志';
 
   @override
@@ -22330,29 +22253,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
       '本设备上的聊天数据库由更新版本的AI之家创建，当前版本无法打开。数据未被改动。请安装最新版AI之家后重新打开。';
 
   @override
-  String get startupDatabaseUpdateRequiredDowngradeTitle => '若要改用旧版';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeIntro =>
-      '当前版本打不开本机这份数据库。若你必须留在旧版，请按下面的步骤处理；在备份完成之前，不要删除或覆盖这里的数据。';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      '先安装并打开最新版AI之家，在「设置 → 数据备份」导出一份备份文件。';
-
-  @override
-  String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
-    return '打开 $url，把备份转换成你打算使用的旧版格式。';
-  }
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep3 =>
-      '确认本机数据已经另外备份好之后，再安装旧版，并导入转换后的备份。';
-
-  @override
-  String get startupDatabaseUpdateRequiredOpenTool => '打开转换工具';
-
-  @override
   String backupPageRestoreFailedMessage(String error) {
     return '恢复失败：$error';
   }
@@ -22608,6 +22508,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get backupCloudUploaded => '配置已上传到云端';
 
   @override
+  String get backupCloudUploadPasswordWrong => '密码错误';
+
+  @override
   String get backupCloudDownloadConfirmTitle => '下载云端配置？';
 
   @override
@@ -22632,23 +22535,8 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
-  String get backupPageImportFromOtherApps => '从其他APP导入';
-
-  @override
-  String get backupPageImportFromOtherAppsSubtitle =>
-      '新版 Chatbox、Cherry Studio 2.x，以及 ChatGPT、Claude、DeepSeek、Gemini、Grok、Open WebUI、NextChat、LobeChat。在浏览器本地转换成AI之家备份后再导入，文件不会上传。';
-
-  @override
-  String get backupPageOpenImportToolbox => '打开工具箱';
-
-  @override
-  String backupPageImportToolboxOpenFailed(String url) {
-    return '无法打开浏览器，请手动访问：$url';
-  }
-
-  @override
   String get backupPageToolboxImportMergeOnlyHint =>
-      '这是官方工具箱转换的备份。导入会合并到现有数据，不会替换已有聊天和助手。';
+      '这是工具箱转换的备份。导入会合并到现有数据，不会替换已有聊天和助手。';
 
   @override
   String get backupPageNotSupportedYet => '暂不支持';
@@ -22736,12 +22624,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return '这是 Cherry Studio 2.x 备份（格式版本 $version），App 里暂时不能直接导入。请到官方工具箱转换成AI之家备份，再回到「备份文件导入」，并选择「合并」。转换在浏览器本地完成，文件不会上传。';
+    return '这是 Cherry Studio 2.x 备份（格式版本 $version），App 里暂时不能直接导入。请先转换成AI之家备份，再回到「备份文件导入」，并选择「合并」。';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return '这是 Chatbox 新版备份（格式版本 $version），App 里暂时不能直接导入。请到官方工具箱转换成AI之家备份，再回到「备份文件导入」，并选择「合并」。转换在浏览器本地完成，文件不会上传。';
+    return '这是 Chatbox 新版备份（格式版本 $version），App 里暂时不能直接导入。请先转换成AI之家备份，再回到「备份文件导入」，并选择「合并」。';
   }
 
   @override
@@ -26145,9 +26033,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get aboutPageAppDescription => '开源AI 助手';
 
   @override
-  String get aboutPageNoQQGroup => '暂无QQ群';
-
-  @override
   String get aboutPageVersion => '版本';
 
   @override
@@ -26183,30 +26068,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String aboutPagePlatformOther(String os) {
     return '其他（$os）';
   }
-
-  @override
-  String get aboutPageWebsite => '官网';
-
-  @override
-  String get aboutPageGithub => 'GitHub';
-
-  @override
-  String get aboutPageLicense => '许可证';
-
-  @override
-  String get aboutPageJoinQQGroup => '加入QQ群';
-
-  @override
-  String get aboutPageQQGroupOne => 'AI之家一群';
-
-  @override
-  String get aboutPageQQGroupTwo => 'AI之家二群';
-
-  @override
-  String get aboutPageQQGroupThree => 'AI之家三群';
-
-  @override
-  String get aboutPageJoinDiscord => '在 Discord 中加入我们';
 
   @override
   String get displaySettingsPageShowUserAvatarTitle => '显示用户头像';
@@ -39757,10 +39618,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get appUpdateUpdate => '更新';
 
   @override
-  String get appUpdateStoreHint => '在 App Store 更新';
-
-  @override
-  String get appUpdateReleaseHint => '前往官网更新';
+  String get appUpdateReleaseHint => '可手动下载更新';
 
   @override
   String appUpdateDownloading(String version) {
@@ -39829,9 +39687,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get appUpdateDownloadInstall => '下载并安装';
 
   @override
-  String get appUpdateStore => '前往 App Store 更新';
-
-  @override
   String get appUpdateBackground => '在后台继续';
 
   @override
@@ -39849,7 +39704,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get appUpdateResumeDownload => '继续下载';
 
   @override
-  String get appUpdateReleaseLink => '前往官网下载';
+  String get appUpdateReleaseLink => '手动下载安装包';
 
   @override
   String get appUpdateManual => '无法自动安装';
@@ -39920,9 +39775,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String appUpdateNotes(String version) {
     return 'AI之家 $version 更新内容';
   }
-
-  @override
-  String get appUpdateAllNotes => '在 GitHub 查看全部';
 
   @override
   String get appUpdateDone => '知道了';
@@ -41100,9 +40952,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsPageStatistics => '統計';
-
-  @override
-  String get settingsPageDocs => '使用文件';
 
   @override
   String get settingsPageLogs => '日誌';
@@ -42687,29 +42536,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '本裝置上的聊天資料庫由更新版本的AI之家建立，目前版本無法開啟。資料未被改動。請安裝最新版AI之家後重新開啟。';
 
   @override
-  String get startupDatabaseUpdateRequiredDowngradeTitle => '若要改用舊版';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeIntro =>
-      '目前版本無法開啟本機這份資料庫。若你必須留在舊版，請依下列步驟處理；在備份完成之前，不要刪除或覆蓋這裡的資料。';
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep1 =>
-      '先安裝並開啟最新版AI之家，在「設定 → 資料備份」匯出一份備份檔。';
-
-  @override
-  String startupDatabaseUpdateRequiredDowngradeStep2(String url) {
-    return '打開 $url，把備份轉換成你打算使用的舊版格式。';
-  }
-
-  @override
-  String get startupDatabaseUpdateRequiredDowngradeStep3 =>
-      '確認本機資料已經另外備份好之後，再安裝舊版，並匯入轉換後的備份。';
-
-  @override
-  String get startupDatabaseUpdateRequiredOpenTool => '打開轉換工具';
-
-  @override
   String backupPageRestoreFailedMessage(String error) {
     return '還原失敗：$error';
   }
@@ -42970,6 +42796,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get backupCloudUploaded => '設定已上傳到雲端';
 
   @override
+  String get backupCloudUploadPasswordWrong => '密碼錯誤';
+
+  @override
   String get backupCloudDownloadConfirmTitle => '下載雲端設定？';
 
   @override
@@ -42994,23 +42823,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get backupPageImportFromOtherApps => '從其他APP匯入';
-
-  @override
-  String get backupPageImportFromOtherAppsSubtitle =>
-      '新版 Chatbox、Cherry Studio 2.x，以及 ChatGPT、Claude、DeepSeek、Gemini、Grok、Open WebUI、NextChat、LobeChat。在瀏覽器本機轉換成AI之家備份後再匯入，檔案不會上傳。';
-
-  @override
-  String get backupPageOpenImportToolbox => '開啟工具箱';
-
-  @override
-  String backupPageImportToolboxOpenFailed(String url) {
-    return '無法開啟瀏覽器，請手動前往：$url';
-  }
-
-  @override
   String get backupPageToolboxImportMergeOnlyHint =>
-      '這是官方工具箱轉換的備份。匯入會合併到現有資料，不會取代已有聊天和助手。';
+      '這是工具箱轉換的備份。匯入會合併到現有資料，不會取代已有聊天和助手。';
 
   @override
   String get backupPageNotSupportedYet => '暫不支援';
@@ -43098,12 +42912,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String backupPageCherryStudioUnsupportedBackupVersion(String version) {
-    return '這是 Cherry Studio 2.x 備份（格式版本 $version），App 裡暫時無法直接匯入。請到官方工具箱轉換成AI之家備份，再回到「備份檔案匯入」，並選擇「合併」。轉換在瀏覽器本機完成，檔案不會上傳。';
+    return '這是 Cherry Studio 2.x 備份（格式版本 $version），App 裡暫時無法直接匯入。請先轉換成AI之家備份，再回到「備份檔案匯入」，並選擇「合併」。';
   }
 
   @override
   String backupPageChatboxUnsupportedBackupVersion(String version) {
-    return '這是 Chatbox 新版備份（格式版本 $version），App 裡暫時無法直接匯入。請到官方工具箱轉換成AI之家備份，再回到「備份檔案匯入」，並選擇「合併」。轉換在瀏覽器本機完成，檔案不會上傳。';
+    return '這是 Chatbox 新版備份（格式版本 $version），App 裡暫時無法直接匯入。請先轉換成AI之家備份，再回到「備份檔案匯入」，並選擇「合併」。';
   }
 
   @override
@@ -46521,9 +46335,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get aboutPageAppDescription => '開源 AI 助理';
 
   @override
-  String get aboutPageNoQQGroup => '暫無QQ群';
-
-  @override
   String get aboutPageVersion => '版本';
 
   @override
@@ -46559,30 +46370,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String aboutPagePlatformOther(String os) {
     return '其他（$os）';
   }
-
-  @override
-  String get aboutPageWebsite => '官網';
-
-  @override
-  String get aboutPageGithub => 'GitHub';
-
-  @override
-  String get aboutPageLicense => '授權';
-
-  @override
-  String get aboutPageJoinQQGroup => '加入 QQ 群';
-
-  @override
-  String get aboutPageQQGroupOne => 'AI之家一群';
-
-  @override
-  String get aboutPageQQGroupTwo => 'AI之家二群';
-
-  @override
-  String get aboutPageQQGroupThree => 'AI之家三群';
-
-  @override
-  String get aboutPageJoinDiscord => '加入我們的 Discord';
 
   @override
   String get displaySettingsPageShowUserAvatarTitle => '顯示使用者頭像';
@@ -60219,10 +60006,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get appUpdateUpdate => '更新';
 
   @override
-  String get appUpdateStoreHint => '在 App Store 更新';
-
-  @override
-  String get appUpdateReleaseHint => '從官網更新';
+  String get appUpdateReleaseHint => '可手動下載更新';
 
   @override
   String appUpdateDownloading(String version) {
@@ -60291,9 +60075,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get appUpdateDownloadInstall => '下載並安裝';
 
   @override
-  String get appUpdateStore => '前往 App Store 更新';
-
-  @override
   String get appUpdateBackground => '在背景繼續';
 
   @override
@@ -60311,7 +60092,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get appUpdateResumeDownload => '繼續下載';
 
   @override
-  String get appUpdateReleaseLink => '從AI之家官網下載';
+  String get appUpdateReleaseLink => '手動下載安裝包';
 
   @override
   String get appUpdateManual => '無法自動安裝';
@@ -60382,9 +60163,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String appUpdateNotes(String version) {
     return 'AI之家 $version 更新內容';
   }
-
-  @override
-  String get appUpdateAllNotes => '在 GitHub 查看全部';
 
   @override
   String get appUpdateDone => '知道了';

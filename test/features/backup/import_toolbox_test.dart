@@ -8,35 +8,17 @@ import 'package:Kelivo/core/services/backup/backup_cancel_token.dart';
 import 'package:Kelivo/core/services/backup/backup_encryption.dart';
 import 'package:Kelivo/core/services/backup/backup_task_progress.dart';
 import 'package:Kelivo/core/services/backup/data_sync.dart';
-import 'package:Kelivo/core/services/backup/import_toolbox.dart';
 import 'package:Kelivo/core/services/chat/chat_service.dart';
 import 'package:Kelivo/l10n/app_localizations.dart';
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:url_launcher_platform_interface/link.dart';
-import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import '../../support/backup_page_harness.dart';
 import '../../support/business_test_harness.dart';
 import '../../support/claude_test_api.dart' show FakePathProviderPlatform;
-
-class _Launcher extends UrlLauncherPlatform {
-  final launches = <(String, PreferredLaunchMode)>[];
-  bool available = true;
-
-  @override
-  LinkDelegate? get linkDelegate => null;
-
-  @override
-  Future<bool> launchUrl(String url, LaunchOptions options) async {
-    launches.add((url, options.mode));
-    return available;
-  }
-}
 
 class _Picker extends FilePicker {
   late File file;
@@ -104,7 +86,6 @@ Future<void> _waitFor(WidgetTester tester, String label) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late _Picker picker;
-  late _Launcher launcher;
   late BusinessTestHarness business;
   late SettingsProvider settings;
   late _EmptyChat chat;
@@ -116,9 +97,6 @@ void main() {
     final paths = PathProviderPlatform.instance;
     PathProviderPlatform.instance = FakePathProviderPlatform(temp.path);
     addTearDown(() => PathProviderPlatform.instance = paths);
-    final previousLauncher = UrlLauncherPlatform.instance;
-    UrlLauncherPlatform.instance = launcher = _Launcher();
-    addTearDown(() => UrlLauncherPlatform.instance = previousLauncher);
     picker = _Picker()..file = File('${temp.path}/picked.zip');
     FilePicker.platform = picker;
     business = await createBusinessTestHarness();
@@ -167,103 +145,58 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets(
-      '$platform opens the toolbox from the entry, version errors and notifications',
-      (tester) async {
-        await openPage(tester);
-        final title = desktop ? '从其他APP导入' : 'Import from Other Apps';
-        expect(l10n.backupPageImportFromOtherApps, title);
-        final subtitle = l10n.backupPageImportFromOtherAppsSubtitle;
-        expect(find.text(subtitle), findsOneWidget);
-        for (final source in importToolboxSources) {
-          expect(subtitle.toLowerCase().replaceAll(' ', ''), contains(source));
-        }
+    testWidgets('$platform has no external import toolbox entry or actions', (
+      tester,
+    ) async {
+      await openPage(tester);
+      final toolboxEntry = desktop ? '从其他APP导入' : 'Import from Other Apps';
+      final toolboxAction = desktop ? '打开工具箱' : 'Open Toolbox';
+      expect(find.text(toolboxEntry), findsNothing);
+
+      for (final cherry in [false, true]) {
+        final version = cherry ? 7 : 3;
+        select(
+          'backup.zip',
+          cherry ? 'metadata.json' : 'manifest.json',
+          cherry
+              ? {'version': version}
+              : {'format': 'chatbox-backup', 'formatVersion': version},
+        );
+        await tap(
+          tester,
+          cherry
+              ? l10n.backupPageImportFromCherryStudio
+              : l10n.backupPageImportFromChatbox,
+        );
+        if (cherry && !desktop) await tap(tester, l10n.backupPageOK);
+        await tap(tester, l10n.backupPageMergeMode);
+        final error = cherry
+            ? l10n.backupPageCherryStudioUnsupportedBackupVersion('$version')
+            : l10n.backupPageChatboxUnsupportedBackupVersion('$version');
         expect(
-          subtitle,
-          contains(desktop ? '文件不会上传' : 'the file is not uploaded'),
+          error,
+          contains(desktop ? '格式版本 $version' : 'format version $version'),
         );
         expect(
-          tester.getTopLeft(find.text(title)).dy,
-          greaterThan(
-            tester.getTopLeft(find.text(l10n.backupPageImportFromChatbox)).dy,
+          error,
+          contains(
+            desktop
+                ? '「备份文件导入」，并选择「合并」'
+                : 'Import Backup File and choose Merge',
           ),
         );
-        await tap(tester, title);
-        final launch = (
-          importToolboxUrl,
-          PreferredLaunchMode.externalApplication,
-        );
-        expect(launcher.launches, [launch]);
-
-        launcher.available = false;
-        await tap(tester, title);
-        final failed = l10n.backupPageImportToolboxOpenFailed(importToolboxUrl);
-        expect(find.text(failed), findsOneWidget);
-        String? copied;
-        final messenger = tester.binding.defaultBinaryMessenger;
-        messenger.setMockMethodCallHandler(SystemChannels.platform, (
-          call,
-        ) async {
-          if (call.method == 'Clipboard.setData') {
-            copied = (call.arguments as Map)['text'] as String;
-          }
-          return null;
-        });
-        addTearDown(
-          () =>
-              messenger.setMockMethodCallHandler(SystemChannels.platform, null),
-        );
-        await tap(tester, l10n.browserCopyLink);
-        expect(copied, importToolboxUrl);
-        launcher.available = true;
-
-        for (final cherry in [false, true]) {
-          final version = cherry ? 7 : 3;
-          select(
-            'backup.zip',
-            cherry ? 'metadata.json' : 'manifest.json',
-            cherry
-                ? {'version': version}
-                : {'format': 'chatbox-backup', 'formatVersion': version},
-          );
-          await tap(
-            tester,
-            cherry
-                ? l10n.backupPageImportFromCherryStudio
-                : l10n.backupPageImportFromChatbox,
-          );
-          if (cherry && !desktop) await tap(tester, l10n.backupPageOK);
-          await tap(tester, l10n.backupPageMergeMode);
-          final error = cherry
-              ? l10n.backupPageCherryStudioUnsupportedBackupVersion('$version')
-              : l10n.backupPageChatboxUnsupportedBackupVersion('$version');
-          expect(
-            error,
-            contains(desktop ? '格式版本 $version' : 'format version $version'),
-          );
-          expect(
-            error,
-            contains(
-              desktop
-                  ? '「备份文件导入」，并选择「合并」'
-                  : 'Import Backup File and choose Merge',
-            ),
-          );
-          await _waitFor(tester, error);
-          final before = launcher.launches.length;
-          await tap(tester, l10n.backupPageOpenImportToolbox);
-          expect(find.text(error), findsOneWidget);
-          expect(find.text(l10n.backupProgressCopyError), findsOneWidget);
-          await tap(tester, l10n.commonClose);
-          await tester.pumpAndSettle();
-          expect(find.text(error), findsOneWidget);
-          await tap(tester, l10n.backupPageOpenImportToolbox);
-          expect(launcher.launches.skip(before), [launch, launch]);
-          await tester.pumpAndSettle();
-        }
-        await tester.pump(const Duration(seconds: 9));
-      },
-    );
+        await _waitFor(tester, error);
+        expect(find.text(toolboxAction), findsNothing);
+        expect(find.text(l10n.backupProgressCopyError), findsOneWidget);
+        await tap(tester, l10n.commonClose);
+        await tester.pumpAndSettle();
+        expect(find.text(error), findsOneWidget);
+        expect(find.text(toolboxAction), findsNothing);
+        await tester.pump(const Duration(seconds: 5));
+        await tester.pumpAndSettle();
+      }
+      await tester.pump(const Duration(seconds: 9));
+    });
 
     testWidgets(
       '$platform offers both modes for full backups and only restores a confirmed toolbox merge',
