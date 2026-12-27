@@ -2169,6 +2169,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupPageImportBackupFileSubtitle => '导入本地备份文件';
 
   @override
+  String get backupConfigSection => '配置导入导出';
+
+  @override
+  String get backupConfigExport => '导出所有配置';
+
+  @override
+  String get backupConfigExportSubtitle => '将除聊天记录、文件与图片、创作和记忆外的全部配置保存为备份文件';
+
+  @override
+  String get backupConfigImport => '导入所有配置';
+
+  @override
+  String get backupConfigImportSubtitle => '从备份文件恢复全部配置，不改动聊天记录、文件与图片、创作和记忆';
+
+  @override
+  String get backupConfigImportConfirmTitle => '导入所有配置？';
+
+  @override
+  String get backupConfigImportConfirmBody =>
+      '备份文件中的配置将替换本机对应配置，聊天记录、文件与图片、创作和记忆不受影响。';
+
+  @override
+  String get backupConfigImportConfirmAction => '导入';
+
+  @override
   String get backupPageImportFromOtherApps => '从其他APP导入';
 
   @override
@@ -22400,6 +22425,31 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get backupPageImportBackupFileSubtitle => '导入本地备份文件';
+
+  @override
+  String get backupConfigSection => '配置导入导出';
+
+  @override
+  String get backupConfigExport => '导出所有配置';
+
+  @override
+  String get backupConfigExportSubtitle => '将除聊天记录、文件与图片、创作和记忆外的全部配置保存为备份文件';
+
+  @override
+  String get backupConfigImport => '导入所有配置';
+
+  @override
+  String get backupConfigImportSubtitle => '从备份文件恢复全部配置，不改动聊天记录、文件与图片、创作和记忆';
+
+  @override
+  String get backupConfigImportConfirmTitle => '导入所有配置？';
+
+  @override
+  String get backupConfigImportConfirmBody =>
+      '备份文件中的配置将替换本机对应配置，聊天记录、文件与图片、创作和记忆不受影响。';
+
+  @override
+  String get backupConfigImportConfirmAction => '导入';
 
   @override
   String get backupPageImportFromOtherApps => '从其他APP导入';
@@ -42649,6 +42699,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get backupPageImportBackupFileSubtitle => '匯入本機備份檔案';
+
+  @override
+  String get backupConfigSection => '設定匯入匯出';
+
+  @override
+  String get backupConfigExport => '匯出所有設定';
+
+  @override
+  String get backupConfigExportSubtitle => '將除聊天記錄、檔案與圖片、創作和記憶外的全部設定儲存為備份檔案';
+
+  @override
+  String get backupConfigImport => '匯入所有設定';
+
+  @override
+  String get backupConfigImportSubtitle => '從備份檔案還原全部設定，不改動聊天記錄、檔案與圖片、創作和記憶';
+
+  @override
+  String get backupConfigImportConfirmTitle => '匯入所有設定？';
+
+  @override
+  String get backupConfigImportConfirmBody =>
+      '備份檔案中的設定將取代本機對應設定，聊天記錄、檔案與圖片、創作和記憶不受影響。';
+
+  @override
+  String get backupConfigImportConfirmAction => '匯入';
 
   @override
   String get backupPageImportFromOtherApps => '從其他APP匯入';

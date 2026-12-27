@@ -2220,6 +2220,33 @@ class AppLocalizationsKo extends AppLocalizations {
   String get backupPageImportBackupFileSubtitle => '로컬 백업 파일 가져오기';
 
   @override
+  String get backupConfigSection => '설정 가져오기/내보내기';
+
+  @override
+  String get backupConfigExport => '모든 설정 내보내기';
+
+  @override
+  String get backupConfigExportSubtitle =>
+      '채팅 기록, 파일 및 이미지, 창작물, 메모리를 제외한 모든 설정을 백업 파일로 저장';
+
+  @override
+  String get backupConfigImport => '모든 설정 가져오기';
+
+  @override
+  String get backupConfigImportSubtitle =>
+      '백업 파일에서 모든 설정을 복원하며 채팅 기록, 파일 및 이미지, 창작물, 메모리는 변경하지 않음';
+
+  @override
+  String get backupConfigImportConfirmTitle => '모든 설정을 가져올까요?';
+
+  @override
+  String get backupConfigImportConfirmBody =>
+      '백업 파일의 설정이 이 기기의 해당 설정을 대체합니다. 채팅 기록, 파일 및 이미지, 창작물, 메모리는 영향을 받지 않습니다.';
+
+  @override
+  String get backupConfigImportConfirmAction => '가져오기';
+
+  @override
   String get backupPageImportFromOtherApps => '다른 앱에서 가져오기';
 
   @override

@@ -2318,6 +2318,33 @@ class AppLocalizationsRu extends AppLocalizations {
       'Импорт локального файла резервной копии';
 
   @override
+  String get backupConfigSection => 'Экспорт и импорт настроек';
+
+  @override
+  String get backupConfigExport => 'Экспортировать все настройки';
+
+  @override
+  String get backupConfigExportSubtitle =>
+      'Сохранить в файл резервной копии все настройки, кроме чатов, файлов и изображений, творений и памяти';
+
+  @override
+  String get backupConfigImport => 'Импортировать все настройки';
+
+  @override
+  String get backupConfigImportSubtitle =>
+      'Восстановить все настройки из файла резервной копии, не затрагивая чаты, файлы и изображения, творения и память';
+
+  @override
+  String get backupConfigImportConfirmTitle => 'Импортировать все настройки?';
+
+  @override
+  String get backupConfigImportConfirmBody =>
+      'Настройки из файла резервной копии заменят соответствующие настройки на этом устройстве. Чаты, файлы и изображения, творения и память не затрагиваются.';
+
+  @override
+  String get backupConfigImportConfirmAction => 'Импортировать';
+
+  @override
   String get backupPageImportFromOtherApps => 'Импорт из других приложений';
 
   @override

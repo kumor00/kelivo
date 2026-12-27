@@ -21,6 +21,15 @@ enum BackupCategory {
 final class BackupScope {
   const BackupScope({this.excluded = const {}});
 
+  static const allConfiguration = BackupScope(
+    excluded: {
+      BackupCategory.chats,
+      BackupCategory.files,
+      BackupCategory.creations,
+      BackupCategory.memories,
+    },
+  );
+
   final Set<BackupCategory> excluded;
 
   bool includes(BackupCategory category) => !excluded.contains(category);

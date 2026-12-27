@@ -2275,6 +2275,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupPageImportBackupFileSubtitle => 'Import a local backup file';
 
   @override
+  String get backupConfigSection => 'Configuration Import/Export';
+
+  @override
+  String get backupConfigExport => 'Export All Configuration';
+
+  @override
+  String get backupConfigExportSubtitle =>
+      'Save every configuration item except chats, files and images, creations, and memories to a backup file';
+
+  @override
+  String get backupConfigImport => 'Import All Configuration';
+
+  @override
+  String get backupConfigImportSubtitle =>
+      'Restore every configuration item from a backup file without touching chats, files and images, creations, or memories';
+
+  @override
+  String get backupConfigImportConfirmTitle => 'Import all configuration?';
+
+  @override
+  String get backupConfigImportConfirmBody =>
+      'Configuration in the backup file will replace the matching configuration on this device. Chats, files and images, creations, and memories are not affected.';
+
+  @override
+  String get backupConfigImportConfirmAction => 'Import';
+
+  @override
   String get backupPageImportFromOtherApps => 'Import from Other Apps';
 
   @override

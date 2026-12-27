@@ -225,6 +225,18 @@ void main() {
     await root.delete(recursive: true);
   });
 
+  test('all configuration excludes chats, files, creations and memories', () {
+    const scope = BackupScope.allConfiguration;
+    expect(scope.excluded, {
+      BackupCategory.chats,
+      BackupCategory.files,
+      BackupCategory.creations,
+      BackupCategory.memories,
+    });
+    expect(scope.assetRoots, isNot(contains('upload')));
+    expect(scope.assetRoots, isNot(contains('generations')));
+  });
+
   test(
     'creations and files include only published draft attachments',
     () async {

@@ -726,6 +726,18 @@ class _DesktopBackupPaneState extends State<DesktopBackupPane> {
                 onTap: busy ? null : _doImportLocal,
               ),
               _DeskIosButton(
+                label: l10n.backupConfigExport,
+                filled: false,
+                dense: true,
+                onTap: busy ? null : () => runAllConfigExport(context),
+              ),
+              _DeskIosButton(
+                label: l10n.backupConfigImport,
+                filled: false,
+                dense: true,
+                onTap: busy ? null : () => runAllConfigImport(context),
+              ),
+              _DeskIosButton(
                 label: l10n.backupPageImportFromCherryStudio,
                 filled: false,
                 dense: true,

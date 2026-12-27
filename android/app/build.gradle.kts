@@ -63,6 +63,8 @@ android {
                 storePassword = keystoreProperties["storePassword"] as String
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
+                storeType =
+                    (keystoreProperties["storeType"] as String?) ?: "PKCS12"
             }
         }
     }

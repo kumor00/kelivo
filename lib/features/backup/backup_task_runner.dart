@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import 'package:provider/provider.dart';
+import '../../core/models/backup.dart';
 import '../../core/providers/backup_provider.dart';
 import '../../core/providers/backup_reminder_provider.dart';
 import '../../core/providers/settings_provider.dart';
@@ -15,6 +16,9 @@ import '../../core/services/native_file_save.dart';
 import '../../core/providers/external_backup_auto_provider.dart';
 import '../../core/services/backup/backup_activity.dart';
 import '../../l10n/app_localizations.dart';
+import '../../theme/app_semantic_colors.dart';
+import 'backup_restart_dialog.dart';
+import 'forward_compat_consent_dialog.dart';
 import 'widgets/backup_encryption_tile.dart';
 import '../../shared/widgets/snackbar.dart';
 import 'backup_restore_error_message.dart';
@@ -85,19 +89,83 @@ Future<bool> runBackupTask(
   return true;
 }
 
-Future<void> runLocalFileBackup(BuildContext context) async {
+Future<void> runLocalFileBackup(
+  BuildContext context, {
+  BackupScope? scope,
+}) async {
   final backup = context.read<BackupProvider>();
   final reminder = context.read<BackupReminderProvider>();
   final config = context.read<SettingsProvider>().webDavConfig;
+  final l10n = AppLocalizations.of(context)!;
+  final configuration = scope == BackupScope.allConfiguration;
   await exportLocalBackup(
     context,
+    title: configuration ? l10n.backupConfigExport : null,
     prepare: (handle) async => backup.exportToFile(
-      config,
+      scope == null ? config : config.copyWith(scope: scope),
       password: await backupPasswordForExport(context),
       onProgress: handle.report,
       cancelToken: handle.cancelToken,
     ),
-    onSaved: reminder.recordBackupCompleted,
+    onSaved: configuration ? null : reminder.recordBackupCompleted,
+  );
+}
+
+Future<void> runAllConfigExport(BuildContext context) =>
+    runLocalFileBackup(context, scope: BackupScope.allConfiguration);
+
+Future<void> runAllConfigImport(BuildContext context) async {
+  final l10n = AppLocalizations.of(context)!;
+  final backup = context.read<BackupProvider>();
+  final config = context.read<SettingsProvider>().webDavConfig;
+  final result = await FilePicker.platform.pickFiles(type: FileType.any);
+  final path = result?.files.single.path;
+  if (path == null || !context.mounted) return;
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      backgroundColor: dialogContext.overlaySurface,
+      title: Text(l10n.backupConfigImportConfirmTitle),
+      content: Text(l10n.backupConfigImportConfirmBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(l10n.backupPageCancel),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(l10n.backupConfigImportConfirmAction),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true || !context.mounted) return;
+  final file = File(path);
+  final decision = await resolveForwardCompatibility(context, file);
+  if (!context.mounted || decision == ForwardCompatDecision.cancelled) return;
+  if (decision == ForwardCompatDecision.unreadable) {
+    showAppSnackBar(context, message: l10n.backupPageSchemaTooNewMessage);
+    return;
+  }
+  final ok = await runBackupTask(
+    context,
+    title: l10n.backupConfigImport,
+    task: (handle) => backup.restoreFromLocalFile(
+      file,
+      config.copyWith(scope: BackupScope.allConfiguration),
+      mode: RestoreMode.overwrite,
+      onProgress: handle.report,
+      cancelToken: handle.cancelToken,
+      onPassword: backupPasswordPrompt(context),
+      onForwardCompatibility: forwardCompatibilityPrompt(context),
+      allowUnverifiedForwardCompatible:
+          decision == ForwardCompatDecision.proceedUnverified,
+    ),
+  );
+  if (!ok || !context.mounted) return;
+  await showBackupRestartRequiredDialog(
+    context,
+    skippedConversations: backup.skippedConversations,
   );
 }
 
@@ -105,8 +173,10 @@ Future<void> exportLocalBackup(
   BuildContext context, {
   required Future<File> Function(BackupTaskHandle handle) prepare,
   Future<void> Function()? onSaved,
+  String? title,
 }) async {
   final l10n = AppLocalizations.of(context)!;
+  final dialogTitle = title ?? l10n.backupPageExportToFile;
   if (BackupActivity.isActive || BackupActivity.externalActive) {
     showAppSnackBar(
       context,
@@ -117,7 +187,7 @@ Future<void> exportLocalBackup(
   }
   await runBackupTask(
     context,
-    title: l10n.backupPageExportToFile,
+    title: dialogTitle,
     errorMessage: (error) => l10n.backupPageExportFailedMessage(
       backupRestoreErrorMessage(l10n, error),
     ),
@@ -165,7 +235,7 @@ Future<void> exportLocalBackup(
             if (!saved) throw const BackupCancelledException();
           } else {
             final path = await FilePicker.platform.saveFile(
-              dialogTitle: l10n.backupPageExportToFile,
+              dialogTitle: dialogTitle,
               fileName: name,
               type: FileType.custom,
               allowedExtensions: [

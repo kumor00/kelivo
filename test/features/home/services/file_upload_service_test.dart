@@ -36,42 +36,39 @@ class _Picker extends FilePicker {
 
 void main() {
   test('picker accepts any file without enabling byte buffering', () async {
-      final picker = _Picker();
-      FilePicker.platform = picker;
-      final service = FileUploadService(
-        getContext: () => throw StateError('Cancelled picker needs no UI'),
-        mediaController: ChatInputBarController(),
-        isImageCropperEnabled: () => false,
-        getImageCompressConfig: () => throw StateError('No images selected'),
-      );
-      await service.onPickFiles();
-      expect(picker.type, FileType.any);
-      expect(picker.extensions, isNull);
-      expect(picker.buffered, isFalse);
-      expect(
-        service.inferMimeByExtension('Dockerfile'),
-        'application/octet-stream',
-      );
-      expect(service.inferMimeByExtension('Voice.M4A'), 'audio/mp4');
-      expect(service.inferMimeByExtension('recording.flac'), 'audio/flac');
-      expect(
-        resolveDocumentAttachmentMime(
-          const DocumentAttachment(
-            path: '/upload/opaque',
-            fileName: 'Voice.M4A',
-            mime: 'application/octet-stream',
-          ),
+    final picker = _Picker();
+    FilePicker.platform = picker;
+    final service = FileUploadService(
+      getContext: () => throw StateError('Cancelled picker needs no UI'),
+      mediaController: ChatInputBarController(),
+      isImageCropperEnabled: () => false,
+      getImageCompressConfig: () => throw StateError('No images selected'),
+    );
+    await service.onPickFiles();
+    expect(picker.type, FileType.any);
+    expect(picker.extensions, isNull);
+    expect(picker.buffered, isFalse);
+    expect(
+      service.inferMimeByExtension('Dockerfile'),
+      'application/octet-stream',
+    );
+    expect(service.inferMimeByExtension('Voice.M4A'), 'audio/mp4');
+    expect(service.inferMimeByExtension('recording.flac'), 'audio/flac');
+    expect(
+      resolveDocumentAttachmentMime(
+        const DocumentAttachment(
+          path: '/upload/opaque',
+          fileName: 'Voice.M4A',
+          mime: 'application/octet-stream',
         ),
-        'audio/mp4',
-      );
-      expect(
-        inferMediaMimeFromSource(
-          'https://example.com/voice.m4a?token=redacted',
-        ),
-        'audio/mp4',
-      );
-    },
-  );
+      ),
+      'audio/mp4',
+    );
+    expect(
+      inferMediaMimeFromSource('https://example.com/voice.m4a?token=redacted'),
+      'audio/mp4',
+    );
+  });
 
   test(
     'regular chats inspect unknown file contents; only delivered files bypass inspection',

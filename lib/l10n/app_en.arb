@@ -1132,6 +1132,38 @@
   "backupPageExportToFileSubtitle": "Save the selected content as a backup file",
   "backupPageImportBackupFile": "Import Backup File",
   "backupPageImportBackupFileSubtitle": "Import a local backup file",
+  "backupConfigSection": "Configuration Import/Export",
+  "@backupConfigSection": {
+    "description": "Section heading on the Backup & Restore page above the one-click actions for exporting or importing every configuration item without chats, files, creations, or memories."
+  },
+  "backupConfigExport": "Export All Configuration",
+  "@backupConfigExport": {
+    "description": "Action row label and export progress title for saving every configuration item except chats, files and images, creations, and memories to a backup file."
+  },
+  "backupConfigExportSubtitle": "Save every configuration item except chats, files and images, creations, and memories to a backup file",
+  "@backupConfigExportSubtitle": {
+    "description": "Subtitle of the Export All Configuration action explaining which configuration categories are included and that chats, files, creations, and memories are excluded."
+  },
+  "backupConfigImport": "Import All Configuration",
+  "@backupConfigImport": {
+    "description": "Action row label and import progress title for restoring every configuration item from a backup file without affecting chats, files, creations, or memories."
+  },
+  "backupConfigImportSubtitle": "Restore every configuration item from a backup file without touching chats, files and images, creations, or memories",
+  "@backupConfigImportSubtitle": {
+    "description": "Subtitle of the Import All Configuration action explaining that only configuration is restored and chats, files, creations, and memories are left untouched."
+  },
+  "backupConfigImportConfirmTitle": "Import all configuration?",
+  "@backupConfigImportConfirmTitle": {
+    "description": "Confirmation dialog title shown after selecting a file in Import All Configuration, before replacing local configuration."
+  },
+  "backupConfigImportConfirmBody": "Configuration in the backup file will replace the matching configuration on this device. Chats, files and images, creations, and memories are not affected.",
+  "@backupConfigImportConfirmBody": {
+    "description": "Confirmation dialog body for Import All Configuration warning that local configuration is replaced while chats, files, creations, and memories stay untouched."
+  },
+  "backupConfigImportConfirmAction": "Import",
+  "@backupConfigImportConfirmAction": {
+    "description": "Confirm button in the Import All Configuration dialog that starts the configuration-only overwrite import."
+  },
   "backupPageImportFromOtherApps": "Import from Other Apps",
   "backupPageImportFromOtherAppsSubtitle": "Newer Chatbox and Cherry Studio 2.x backups, plus ChatGPT, Claude, DeepSeek, Gemini, Grok, Open WebUI, NextChat, and LobeChat. Converts locally in your browser into a Kelivo backup; the file is not uploaded.",
   "@backupPageImportFromOtherAppsSubtitle": {

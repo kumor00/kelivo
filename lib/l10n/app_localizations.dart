@@ -4186,6 +4186,54 @@ abstract class AppLocalizations {
   /// **'Import a local backup file'**
   String get backupPageImportBackupFileSubtitle;
 
+  /// Section heading on the Backup & Restore page above the one-click actions for exporting or importing every configuration item without chats, files, creations, or memories.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration Import/Export'**
+  String get backupConfigSection;
+
+  /// Action row label and export progress title for saving every configuration item except chats, files and images, creations, and memories to a backup file.
+  ///
+  /// In en, this message translates to:
+  /// **'Export All Configuration'**
+  String get backupConfigExport;
+
+  /// Subtitle of the Export All Configuration action explaining which configuration categories are included and that chats, files, creations, and memories are excluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Save every configuration item except chats, files and images, creations, and memories to a backup file'**
+  String get backupConfigExportSubtitle;
+
+  /// Action row label and import progress title for restoring every configuration item from a backup file without affecting chats, files, creations, or memories.
+  ///
+  /// In en, this message translates to:
+  /// **'Import All Configuration'**
+  String get backupConfigImport;
+
+  /// Subtitle of the Import All Configuration action explaining that only configuration is restored and chats, files, creations, and memories are left untouched.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore every configuration item from a backup file without touching chats, files and images, creations, or memories'**
+  String get backupConfigImportSubtitle;
+
+  /// Confirmation dialog title shown after selecting a file in Import All Configuration, before replacing local configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Import all configuration?'**
+  String get backupConfigImportConfirmTitle;
+
+  /// Confirmation dialog body for Import All Configuration warning that local configuration is replaced while chats, files, creations, and memories stay untouched.
+  ///
+  /// In en, this message translates to:
+  /// **'Configuration in the backup file will replace the matching configuration on this device. Chats, files and images, creations, and memories are not affected.'**
+  String get backupConfigImportConfirmBody;
+
+  /// Confirm button in the Import All Configuration dialog that starts the configuration-only overwrite import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get backupConfigImportConfirmAction;
+
   /// Section or option label for importing data from other apps in the backup settings.
   ///
   /// In en, this message translates to:

@@ -2297,6 +2297,34 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yerel bir yedek dosyasını içe aktar';
 
   @override
+  String get backupConfigSection => 'Yapılandırma İçe/Dışa Aktarma';
+
+  @override
+  String get backupConfigExport => 'Tüm Yapılandırmayı Dışa Aktar';
+
+  @override
+  String get backupConfigExportSubtitle =>
+      'Sohbetler, dosyalar ve görseller, oluşturmalar ve anılar dışındaki tüm yapılandırmayı bir yedek dosyasına kaydet';
+
+  @override
+  String get backupConfigImport => 'Tüm Yapılandırmayı İçe Aktar';
+
+  @override
+  String get backupConfigImportSubtitle =>
+      'Sohbetler, dosyalar ve görseller, oluşturmalar ve anılara dokunmadan tüm yapılandırmayı bir yedek dosyasından geri yükle';
+
+  @override
+  String get backupConfigImportConfirmTitle =>
+      'Tüm yapılandırma içe aktarılsın mı?';
+
+  @override
+  String get backupConfigImportConfirmBody =>
+      'Yedek dosyasındaki yapılandırma, bu cihazdaki ilgili yapılandırmanın yerine geçer. Sohbetler, dosyalar ve görseller, oluşturmalar ve anılar etkilenmez.';
+
+  @override
+  String get backupConfigImportConfirmAction => 'İçe Aktar';
+
+  @override
   String get backupPageImportFromOtherApps => 'Diğer Uygulamalardan İçe Aktar';
 
   @override

@@ -289,6 +289,31 @@ class _BackupPageState extends State<BackupPage> {
             ],
           ),
 
+          header(l10n.backupConfigSection),
+          SectionCard(
+            children: [
+              _iosNavRow(
+                context,
+                icon: Lucide.Settings,
+                label: l10n.backupConfigExport,
+                subtitle: l10n.backupConfigExportSubtitle,
+                onTap: busy || vm.busy || s3Vm.busy
+                    ? null
+                    : () => runAllConfigExport(context),
+              ),
+              _iosDivider(context),
+              _iosNavRow(
+                context,
+                icon: Lucide.Import,
+                label: l10n.backupConfigImport,
+                subtitle: l10n.backupConfigImportSubtitle,
+                onTap: busy || vm.busy || s3Vm.busy
+                    ? null
+                    : () => runAllConfigImport(context),
+              ),
+            ],
+          ),
+
           ..._buildMobileLocalBackupSection(context, l10n, vm, header),
 
           header(l10n.backupReminderSectionTitle),
