@@ -23,9 +23,7 @@ import '../pages/log_viewer_page.dart';
 import '../pages/memory_settings_page.dart';
 import '../pages/message_style_settings_page.dart';
 import '../pages/mobile_background_settings_page.dart';
-import '../pages/network_proxy_page.dart';
 import '../pages/phone_control_settings_page.dart';
-import '../pages/sponsor_page.dart';
 import '../pages/storage_space_page.dart';
 import '../pages/chat_archive_page.dart';
 import '../pages/theme_advanced_settings_page.dart';
@@ -72,7 +70,6 @@ Future<void> openMobileSettingsSearchResult(
       const InstructionInjectionPage(),
     SettingsSearchDestination.worldBook => const WorldBookPage(),
     SettingsSearchDestination.memory => const MemorySettingsPage(),
-    SettingsSearchDestination.networkProxy => const NetworkProxyPage(),
     SettingsSearchDestination.backup => const BackupPage(),
     SettingsSearchDestination.archive => const ChatArchivePage(),
     SettingsSearchDestination.storage => const StorageSpacePage(),
@@ -81,7 +78,6 @@ Future<void> openMobileSettingsSearchResult(
     SettingsSearchDestination.toolSchemas => const ToolSchemaSettingsPage(),
     SettingsSearchDestination.logs => const LogViewerPage(),
     SettingsSearchDestination.about => const AboutPage(),
-    SettingsSearchDestination.sponsor => const SponsorPage(),
     SettingsSearchDestination.colorMode || SettingsSearchDestination.hotkeys =>
       throw StateError('This destination is handled by its settings host.'),
   };

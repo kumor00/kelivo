@@ -37,7 +37,6 @@ enum SettingsSearchDestination {
   instructionInjection,
   worldBook,
   memory,
-  networkProxy,
   backup,
   archive,
   storage,
@@ -47,7 +46,6 @@ enum SettingsSearchDestination {
   toolSchemas,
   logs,
   about,
-  sponsor,
 }
 
 extension SettingsSearchDestinationDetails on SettingsSearchDestination {
@@ -86,7 +84,6 @@ extension SettingsSearchDestinationDetails on SettingsSearchDestination {
       l.settingsPageInstructionInjection,
     SettingsSearchDestination.worldBook => l.settingsPageWorldBook,
     SettingsSearchDestination.memory => l.settingsPageMemory,
-    SettingsSearchDestination.networkProxy => l.settingsPageNetworkProxy,
     SettingsSearchDestination.backup => l.settingsPageBackup,
     SettingsSearchDestination.archive => l.chatArchiveTitle,
     SettingsSearchDestination.storage => l.settingsPageChatStorage,
@@ -96,7 +93,6 @@ extension SettingsSearchDestinationDetails on SettingsSearchDestination {
     SettingsSearchDestination.toolSchemas => l.toolSchemaSettingsPageTitle,
     SettingsSearchDestination.logs => l.settingsPageLogs,
     SettingsSearchDestination.about => l.settingsPageAbout,
-    SettingsSearchDestination.sponsor => l.settingsPageSponsor,
   };
 
   IconData get icon => switch (this) {
@@ -128,7 +124,6 @@ extension SettingsSearchDestinationDetails on SettingsSearchDestination {
     SettingsSearchDestination.instructionInjection => LucideIcons.layers,
     SettingsSearchDestination.worldBook => LucideIcons.bookOpen,
     SettingsSearchDestination.memory => LucideIcons.brain,
-    SettingsSearchDestination.networkProxy => LucideIcons.ethernetPort,
     SettingsSearchDestination.backup => LucideIcons.database,
     SettingsSearchDestination.archive => LucideIcons.archive,
     SettingsSearchDestination.storage => LucideIcons.hardDrive,
@@ -138,7 +133,6 @@ extension SettingsSearchDestinationDetails on SettingsSearchDestination {
     SettingsSearchDestination.toolSchemas => LucideIcons.wrench,
     SettingsSearchDestination.logs => LucideIcons.fileText,
     SettingsSearchDestination.about => LucideIcons.info,
-    SettingsSearchDestination.sponsor => LucideIcons.heart,
   };
 
   bool get isDisplaySection => switch (this) {
@@ -488,13 +482,6 @@ class SettingsSearchIndex {
       );
     }
     add(
-      'networkProxy',
-      SettingsSearchDestination.networkProxy,
-      (l) => l.settingsPageNetworkProxy,
-      page: true,
-      keywords: 'network proxy socks http 网络 網路 代理 端口 埠',
-    );
-    add(
       'backup',
       SettingsSearchDestination.backup,
       (l) => l.settingsPageBackup,
@@ -580,20 +567,6 @@ class SettingsSearchIndex {
       SettingsSearchDestination.about,
       (l) => l.appUpdateCheck,
     );
-    add(
-      'appUpdateAuto',
-      SettingsSearchDestination.about,
-      (l) => l.appUpdateAuto,
-    );
-    if (!desktop) {
-      add(
-        'sponsor',
-        SettingsSearchDestination.sponsor,
-        (l) => l.settingsPageSponsor,
-        page: true,
-        keywords: 'sponsor donate 赞助 贊助 支持',
-      );
-    }
 
     // Display rows share their localized labels with the navigation anchors.
     if (desktop) {

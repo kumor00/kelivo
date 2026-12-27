@@ -16,7 +16,7 @@ void main() {
   });
 
   testWidgets(
-    'mobile settings lists Tool Descriptions below Logs and above Sponsor',
+    'mobile settings lists Tool Descriptions below Logs without Sponsor or Network Proxy',
     (tester) async {
       tester.view.physicalSize = const Size(400, 4000);
       tester.view.devicePixelRatio = 1.0;
@@ -46,10 +46,8 @@ void main() {
         labels.indexOf('Tool Descriptions'),
         greaterThan(labels.indexOf('Logs')),
       );
-      expect(
-        labels.indexOf('Sponsor'),
-        greaterThan(labels.indexOf('Tool Descriptions')),
-      );
+      expect(labels, isNot(contains('Sponsor')));
+      expect(labels, isNot(contains('Network Proxy')));
       expect(
         labels.indexOf('Tool Descriptions'),
         greaterThan(labels.indexOf('Search')),
@@ -91,6 +89,7 @@ void main() {
         labels.indexOf('About'),
         greaterThan(labels.indexOf('Tool Descriptions')),
       );
+      expect(labels, isNot(contains('Network Proxy')));
       expect(
         labels.indexOf('Tool Descriptions'),
         greaterThan(labels.indexOf('Search')),

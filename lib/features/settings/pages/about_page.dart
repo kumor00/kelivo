@@ -451,7 +451,7 @@ class _AboutPageState extends State<AboutPage> {
                             behavior: HitTestBehavior.opaque,
                             onTap: _onAppNameTap,
                             child: Text(
-                              'Kelivo',
+                              l10n.aboutPageAppName,
                               key: const ValueKey('about-page-app-name'),
                               style: TextStyle(
                                 fontSize: 16,
@@ -518,34 +518,6 @@ class _AboutPageState extends State<AboutPage> {
                 ),
                 _iosDivider(context),
               ],
-              _iosNavRow(
-                context,
-                icon: Lucide.Earth,
-                label: l10n.aboutPageWebsite,
-                onTap: () async {
-                  final uri = Uri.parse('https://kelivo.psycheas.top/');
-                  if (!await launchUrl(uri, mode: LaunchMode.platformDefault)) {
-                    await launchUrl(uri, mode: LaunchMode.externalApplication);
-                  }
-                },
-              ),
-              _iosDivider(context),
-              _iosNavRowSvgLeading(
-                context,
-                svgAsset: 'assets/icons/github.svg',
-                label: l10n.aboutPageGithub,
-                onTap: () => _openUrl('https://github.com/Chevey339/kelivo'),
-              ),
-              _iosDivider(context),
-              _iosNavRow(
-                context,
-                icon: Lucide.FileText,
-                label: l10n.aboutPageLicense,
-                onTap: () => _openUrl(
-                  'https://github.com/Chevey339/kelivo/blob/master/LICENSE',
-                ),
-              ),
-              _iosDivider(context),
               _iosNavRowSvgLeading(
                 context,
                 svgAsset: 'assets/icons/tencent-qq.svg',

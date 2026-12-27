@@ -5906,7 +5906,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aboutPageKelivoSearchAlreadyUnlocked => '이미 이 문을 열어본 적이 있습니다.';
 
   @override
-  String get aboutPageAppName => 'Kelivo';
+  String get aboutPageAppName => 'AI之家';
 
   @override
   String get aboutPageAppDescription => '오픈소스 AI 어시스턴트';

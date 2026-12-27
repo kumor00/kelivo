@@ -51,7 +51,6 @@ import '../widgets/provider_base_url_field.dart';
 import '../widgets/provider_group_picker_sheet.dart';
 import '../widgets/provider_icon_picker.dart';
 import '../widgets/provider_input_row.dart';
-import '../widgets/provider_sponsor_card.dart';
 import '../widgets/provider_test_details.dart';
 import '../widgets/share_provider_sheet.dart';
 import 'multi_key_manager_page.dart';
@@ -653,7 +652,6 @@ class _ProviderDetailPageState extends State<ProviderDetailPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ProviderSponsorCard(providerKey: widget.keyName, inline: true),
           _Card([
             _identity(fixed),
             _ValueRow(

@@ -10,9 +10,7 @@ import 'package:Kelivo/core/providers/s3_backup_provider.dart';
 import 'package:Kelivo/core/providers/settings_provider.dart';
 import 'package:Kelivo/core/services/chat/chat_service.dart';
 import 'package:Kelivo/desktop/setting/backup_pane.dart';
-import 'package:Kelivo/desktop/setting/network_proxy_pane.dart';
 import 'package:Kelivo/l10n/app_localizations.dart';
-import 'package:Kelivo/shared/widgets/ios_switch.dart';
 import 'package:Kelivo/shared/widgets/section_card.dart';
 import 'package:Kelivo/theme/palettes.dart';
 import 'package:Kelivo/theme/theme_factory.dart';
@@ -115,11 +113,7 @@ void _expectInsetHeading(WidgetTester tester, String title) {
 }
 
 void main() {
-  for (final pane in [
-    const DesktopNetworkProxyPane(),
-    const DesktopBackupPane(),
-    const DesktopHotkeysPane(),
-  ]) {
+  for (final pane in [const DesktopBackupPane(), const DesktopHotkeysPane()]) {
     testWidgets('360px ${pane.runtimeType} keeps settings reachable', (
       tester,
     ) async {
@@ -138,33 +132,6 @@ void main() {
   }
 
   for (final brightness in Brightness.values) {
-    testWidgets(
-      'proxy headings and notes are inset and left aligned ($brightness)',
-      (tester) async {
-        final settings = await _pumpPane(
-          tester,
-          const DesktopNetworkProxyPane(),
-          brightness,
-        );
-        final l10n = AppLocalizations.of(
-          tester.element(find.byType(DesktopNetworkProxyPane)),
-        )!;
-        _expectInsetHeading(tester, l10n.networkProxySettingsHeader);
-        final note = find.text(l10n.networkProxyPriorityNote);
-        final label = find.text(l10n.networkProxyEnableLabel);
-        expect(tester.getTopLeft(note).dx, tester.getTopLeft(label).dx);
-        final testButton = find.ancestor(
-          of: find.text(l10n.networkProxyTestButton),
-          matching: find.byType(AnimatedScale),
-        );
-        expect(tester.getSize(testButton).width, lessThan(180));
-        await tester.tap(find.byType(IosSwitch));
-        await tester.pumpAndSettle();
-        expect(settings.globalProxyEnabled, isTrue);
-        expect(tester.takeException(), isNull);
-      },
-    );
-
     testWidgets(
       'all backup section headings retain their content inset ($brightness)',
       (tester) async {

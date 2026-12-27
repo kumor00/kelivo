@@ -10909,10 +10909,10 @@ abstract class AppLocalizations {
   /// **'You\'ve already been through this door.'**
   String get aboutPageKelivoSearchAlreadyUnlocked;
 
-  /// The app name 'Kelivo' displayed in the about page header and desktop home page.
+  /// The app name 'AI之家' displayed in the about page header and desktop home page.
   ///
   /// In en, this message translates to:
-  /// **'Kelivo'**
+  /// **'AI之家'**
   String get aboutPageAppName;
 
   /// Short tagline under the app name on the about page describing Kelivo as an open-source AI assistant.

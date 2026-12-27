@@ -6113,7 +6113,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu kapıdan zaten geçtiniz.';
 
   @override
-  String get aboutPageAppName => 'Kelivo';
+  String get aboutPageAppName => 'AI之家';
 
   @override
   String get aboutPageAppDescription => 'Açık kaynaklı AI asistanı';

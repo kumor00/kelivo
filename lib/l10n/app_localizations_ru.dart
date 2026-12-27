@@ -6147,7 +6147,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Вы уже проходили через эту дверь.';
 
   @override
-  String get aboutPageAppName => 'Kelivo';
+  String get aboutPageAppName => 'AI之家';
 
   @override
   String get aboutPageAppDescription => 'Открытый ИИ-ассистент';

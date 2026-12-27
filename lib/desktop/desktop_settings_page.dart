@@ -14,7 +14,6 @@ import '../features/provider/widgets/fal_catalog_notice.dart';
 import '../features/provider/widgets/fal_model_picker.dart';
 import '../features/provider/widgets/provider_base_url_field.dart';
 import '../features/provider/widgets/provider_icon_picker.dart';
-import '../features/provider/widgets/provider_sponsor_card.dart';
 import 'macos_window_drag_area.dart';
 import 'desktop_window_controller.dart';
 import '../features/provider/widgets/oauth_connection_info.dart';
@@ -99,7 +98,6 @@ import 'setting/backup_pane.dart';
 import 'setting/scheduled_tasks_pane.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart' show LucideIcons;
 import 'setting/hotkeys_pane.dart';
-import 'setting/network_proxy_pane.dart';
 import 'setting/auto_retry_pane.dart';
 import 'setting/about_pane.dart';
 import 'setting/stats_pane.dart';
@@ -153,7 +151,6 @@ enum _SettingsMenuItem {
   worldBook,
   memory,
   tts,
-  networkProxy,
   backup,
   archive,
   scheduledTasks,
@@ -213,7 +210,6 @@ class _DesktopSettingsPageState extends State<DesktopSettingsPage> {
         _SettingsMenuItem.instructionInjection,
       SettingsSearchDestination.worldBook => _SettingsMenuItem.worldBook,
       SettingsSearchDestination.memory => _SettingsMenuItem.memory,
-      SettingsSearchDestination.networkProxy => _SettingsMenuItem.networkProxy,
       SettingsSearchDestination.backup => _SettingsMenuItem.backup,
       SettingsSearchDestination.archive => _SettingsMenuItem.archive,
       SettingsSearchDestination.scheduledTasks =>
@@ -379,10 +375,6 @@ class _DesktopSettingsPageState extends State<DesktopSettingsPage> {
                       return const DesktopSkillsSettingsPane(
                         key: ValueKey('skills'),
                       );
-                    case _SettingsMenuItem.networkProxy:
-                      return const DesktopNetworkProxyPane(
-                        key: ValueKey('networkProxy'),
-                      );
                     case _SettingsMenuItem.backup:
                       return const DesktopBackupPane(key: ValueKey('backup'));
                     case _SettingsMenuItem.archive:
@@ -495,11 +487,6 @@ class _SettingsMenu extends StatelessWidget {
       ),
       (_SettingsMenuItem.memory, lucide.Lucide.Brain, l10n.settingsPageMemory),
       (_SettingsMenuItem.tts, lucide.Lucide.Volume2, l10n.settingsPageTts),
-      (
-        _SettingsMenuItem.networkProxy,
-        lucide.Lucide.EthernetPort,
-        l10n.settingsPageNetworkProxy,
-      ),
       (
         _SettingsMenuItem.backup,
         lucide.Lucide.Database,
