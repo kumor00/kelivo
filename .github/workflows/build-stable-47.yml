@@ -4,6 +4,10 @@ env:
   FLUTTER_VERSION: '3.47.6'  # Flutter 3.47.6 / Dart 3.13.x
 
 on:
+  # 推送到 master 自动触发（仅构建并上传 Android）
+  push:
+    branches:
+      - master
   # 手动触发
   workflow_dispatch:
     inputs:
@@ -62,7 +66,7 @@ on:
 jobs:
   # Android 构建
   android:
-    if: ${{ github.event.inputs.build_android == 'true' }}
+    if: ${{ github.event_name == 'push' || github.event.inputs.build_android == 'true' }}
     name: 构建 Android
     runs-on: ubuntu-latest
     permissions: write-all
