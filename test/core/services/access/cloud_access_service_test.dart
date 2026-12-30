@@ -10,6 +10,8 @@ void main() {
   test('verify sends the app token and accepts 200', () async {
     final token = '0123456789abcdef0123456789abcdef';
     String? capturedToken;
+    String? capturedAuthorization;
+    String? capturedAuthKey;
     String? capturedPath;
     String? capturedMethod;
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -17,6 +19,8 @@ void main() {
     unawaited(() async {
       await for (final request in server) {
         capturedToken = request.headers.value(kelivoAppTokenHeader);
+        capturedAuthorization = request.headers.value('authorization');
+        capturedAuthKey = request.headers.value('x-auth-key');
         capturedPath = request.uri.path;
         capturedMethod = request.method;
         request.response
@@ -31,6 +35,8 @@ void main() {
     ).verify(token);
     expect(valid, isTrue);
     expect(capturedToken, token);
+    expect(capturedAuthorization, isNull);
+    expect(capturedAuthKey, kelivoTelebotkitEdgeAuthKey);
     expect(capturedPath, kelivoAuthApiPath);
     expect(capturedMethod, 'POST');
   });

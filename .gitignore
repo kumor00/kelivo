@@ -84,3 +84,4 @@ internationalization.md
 /test/goldens/baselines/mcp_*.png
 /test/goldens/baselines/tools_*.png
 /.artideck/
+/.cloudflare/

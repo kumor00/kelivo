@@ -64,10 +64,8 @@ void main() {
     expect(meta.updatedAt, DateTime.parse('2026-12-27T13:00:00.000Z'));
     expect(captured!.method, 'PUT');
     expect(captured!.uri.path, kelivoConfigApiPath);
-    expect(
-      captured!.headers.value('authorization'),
-      kelivoTelebotkitEdgeAuthorization,
-    );
+    expect(captured!.headers.value('authorization'), isNull);
+    expect(captured!.headers.value('x-auth-key'), kelivoTelebotkitEdgeAuthKey);
     expect(
       captured!.headers.value('x-kelivo-token'),
       '0123456789abcdef0123456789abcdef',
@@ -110,10 +108,8 @@ void main() {
       requestHeaders!.value('x-kelivo-token'),
       '0123456789abcdef0123456789abcdef',
     );
-    expect(
-      requestHeaders!.value('authorization'),
-      kelivoTelebotkitEdgeAuthorization,
-    );
+    expect(requestHeaders!.value('authorization'), isNull);
+    expect(requestHeaders!.value('x-auth-key'), kelivoTelebotkitEdgeAuthKey);
   });
 
   test('server error codes surface as CloudConfigException', () async {

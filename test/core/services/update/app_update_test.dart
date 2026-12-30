@@ -236,9 +236,10 @@ void main() {
       );
       expect(await UpdateSource(_network(adapter)).packageSize(urls), 12);
       expect(adapter.requests.map((o) => o.method), ['HEAD', 'HEAD']);
+      expect(adapter.requests.first.headers['authorization'], isNull);
       expect(
-        adapter.requests.first.headers['authorization'],
-        kelivoTelebotkitEdgeAuthorization,
+        adapter.requests.first.headers['x-auth-key'],
+        kelivoTelebotkitEdgeAuthKey,
       );
       expect(
         UpdateSource(_network(_Adapter((_) => body('')))).packageSize(urls),

@@ -1,7 +1,7 @@
 const String kelivoCloudHost = 'updates.telebotkit.cc';
 const String kelivoPublicCloudHost = 'updates.open.telebotkit.cc';
-const String kelivoTelebotkitEdgeAuthorization =
-    'wO4fP3iM1iU0bC7uH2yF9oS6xD1yL1hK3qD7';
+// 边缘校验统一使用最新的 X-Auth-Key 请求头。
+const String kelivoTelebotkitEdgeAuthKey = '9LMzi0OWG2kuomTlRMAMd0hJcXHX9LnE';
 const String kelivoAccessClientId = String.fromEnvironment(
   'KELIVO_CF_ACCESS_CLIENT_ID',
 );
@@ -24,7 +24,7 @@ Map<String, String> kelivoCloudHeaders({
   Map<String, String>? extra,
 }) => {
   ...?extra,
-  'authorization': kelivoTelebotkitEdgeAuthorization,
+  'x-auth-key': kelivoTelebotkitEdgeAuthKey,
   if (kelivoAccessClientId.isNotEmpty)
     'cf-access-client-id': kelivoAccessClientId,
   if (kelivoAccessClientSecret.isNotEmpty)

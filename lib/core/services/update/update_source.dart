@@ -38,7 +38,7 @@ class UpdateHttp {
             'accept-encoding': 'identity',
             ...?headers,
             if (isTelebotkitHost(url.host))
-              'authorization': kelivoTelebotkitEdgeAuthorization,
+              'x-auth-key': kelivoTelebotkitEdgeAuthKey,
           },
           followRedirects: false,
           responseType: ResponseType.stream,
